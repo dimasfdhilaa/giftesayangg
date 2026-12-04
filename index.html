@@ -1,0 +1,924 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5eee3">
+<title>For Esayanggggg ❤️ | From Dimass</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #f5eee3;
+  --paper: #fffdf8;
+  --brown: #76604d;
+  --dark: #44372d;
+  --rose: #bd8c83;
+  --soft: #e9d8c7;
+  --gold: #b79a6a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--dark);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 4px;
+}
+
+#hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 20;
+}
+
+.heart {
+  position: absolute;
+  bottom: -30px;
+  animation: floatUp linear forwards;
+  opacity: .65;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0);
+    opacity: 0;
+  }
+  15% { opacity: .7; }
+  100% {
+    transform: translateY(-110vh) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+.page {
+  max-width: 900px;
+  width: 100%;
+  margin: auto;
+  padding: 0 22px;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  padding: 60px 0;
+}
+
+.hero-content {
+  max-width: 620px;
+  animation: fadeIn 1.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  font-size: 10px;
+  color: var(--rose);
+  font-weight: 600;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 8vw, 75px);
+  font-weight: 500;
+  line-height: 1.15;
+  margin: 25px 0 18px;
+}
+
+.hero h1 span {
+  color: var(--rose);
+  font-style: italic;
+}
+
+.hero p {
+  color: var(--brown);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.divider {
+  width: 55px;
+  height: 1px;
+  background: var(--gold);
+  margin: 28px auto;
+}
+
+.envelope-wrap {
+  margin: 35px auto 20px;
+}
+
+.envelope {
+  font-size: 100px;
+  cursor: pointer;
+  display: inline-block;
+  transition: .4s;
+  animation: pulse 2s infinite;
+  border: none;
+  background: none;
+}
+
+.envelope:hover {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.primary-btn {
+  display: inline-block;
+  border: 1px solid var(--rose);
+  background: var(--rose);
+  color: white;
+  padding: 14px 30px;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: .3s;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.primary-btn:hover {
+  background: transparent;
+  color: var(--rose);
+  transform: translateY(-3px);
+}
+
+.secondary-btn {
+  border: 1px solid var(--soft);
+  color: var(--brown);
+  background: transparent;
+  padding: 12px 23px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: .3s;
+  font-size: 12px;
+}
+
+.secondary-btn:hover {
+  background: var(--soft);
+}
+
+.scroll-note {
+  position: absolute;
+  bottom: 25px;
+  left: 0;
+  right: 0;
+  font-size: 10px;
+  color: var(--brown);
+  letter-spacing: 2px;
+}
+
+.section {
+  padding: 95px 0;
+  text-align: center;
+}
+
+.section-label {
+  color: var(--rose);
+  letter-spacing: 4px;
+  font-size: 10px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 6vw, 45px);
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+
+.section-intro {
+  max-width: 520px;
+  margin: auto;
+  font-size: 13px;
+  line-height: 2;
+  color: var(--brown);
+}
+
+/* LETTER */
+
+.letter-section {
+  background: rgba(255,255,255,.3);
+}
+
+.letter-paper {
+  background: var(--paper);
+  max-width: 650px;
+  margin: 40px auto 0;
+  padding: clamp(25px, 6vw, 55px);
+  text-align: left;
+  border: 1px solid #e9ddce;
+  box-shadow: 0 15px 50px rgba(92,70,52,.06);
+  position: relative;
+}
+
+.letter-paper::before {
+  content: "♡";
+  position: absolute;
+  right: 25px;
+  top: 15px;
+  color: var(--rose);
+  font-size: 27px;
+}
+
+.letter-paper h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  color: var(--rose);
+  margin-bottom: 22px;
+}
+
+.letter-paper p {
+  color: var(--brown);
+  font-size: 13px;
+  line-height: 2.2;
+  margin-bottom: 17px;
+}
+
+.letter-sign {
+  text-align: right;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 21px;
+  color: var(--rose);
+  margin-top: 30px;
+}
+
+/* GALLERY */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 40px;
+}
+
+.photo-card {
+  background: var(--paper);
+  padding: 10px;
+  border: 1px solid #e9ddce;
+  text-align: left;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.photo-card:hover {
+  transform: translateY(-6px);
+}
+
+.photo-frame {
+  height: 260px;
+  background: #eadfd1;
+  position: relative;
+  overflow: hidden;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--brown);
+  font-size: 12px;
+  gap: 10px;
+  background: linear-gradient(135deg,#e8d9c9,#f6ede2);
+}
+
+.photo-placeholder span {
+  font-size: 35px;
+}
+
+.photo-caption {
+  padding: 15px 7px 7px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--brown);
+  font-size: 16px;
+}
+
+/* MUSIC */
+
+.music-card {
+  max-width: 480px;
+  margin: 35px auto 0;
+  padding: 30px;
+  background: var(--paper);
+  border: 1px solid #e9ddce;
+}
+
+.music-icon {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.music-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.music-card p {
+  font-size: 11px;
+  color: var(--brown);
+  margin-bottom: 20px;
+}
+
+.music-status {
+  color: var(--rose);
+  font-size: 11px;
+  margin-top: 13px;
+}
+
+/* SURPRISE */
+
+.surprise-section {
+  background: #eee3d6;
+}
+
+.gift {
+  font-size: 75px;
+  margin: 25px 0;
+  cursor: pointer;
+  display: inline-block;
+  transition: .4s;
+}
+
+.gift:hover {
+  transform: rotate(12deg) scale(1.1);
+}
+
+.secret-message {
+  display: none;
+  max-width: 550px;
+  margin: 30px auto 0;
+  background: var(--paper);
+  padding: 35px 25px;
+  animation: fadeIn 1s ease;
+}
+
+.secret-message h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  color: var(--rose);
+  margin-bottom: 18px;
+}
+
+.secret-message p {
+  font-size: 13px;
+  line-height: 2;
+  color: var(--brown);
+}
+
+/* FOOTER */
+
+footer {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+footer h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  color: var(--rose);
+  margin-bottom: 12px;
+}
+
+footer p {
+  color: var(--brown);
+  font-size: 11px;
+  line-height: 2;
+}
+
+.music-float {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 30;
+  background: var(--paper);
+  border: 1px solid var(--soft);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: var(--rose);
+  cursor: pointer;
+  box-shadow: 0 5px 20px #00000010;
+}
+
+.music-float.playing {
+  animation: spin 5s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(40,30,25,.9);
+  z-index: 50;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+.lightbox img {
+  max-width: 95%;
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+.lightbox button {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 35px;
+  cursor: pointer;
+}
+
+@media(max-width:600px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .photo-frame {
+    height: 300px;
+  }
+
+  .section {
+    padding: 75px 0;
+  }
+
+  .letter-paper {
+    padding: 28px 22px;
+  }
+
+  .hero h1 {
+    font-size: 48px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts" aria-hidden="true"></div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="page hero-content">
+
+    <div class="eyebrow">A little surprise for you</div>
+
+    <h1>For My<br><span>Esayanggggg</span> ♡</h1>
+
+    <p>
+      Ada seseorang yang ingin memberikan sesuatu
+      yang sederhana, tetapi dibuat dengan sepenuh hati.
+      Seseorang itu adalah Dimass.
+    </p>
+
+    <div class="divider"></div>
+
+    <div class="envelope-wrap">
+      <button class="envelope" onclick="openLetter()" aria-label="Buka surat">
+        💌
+      </button>
+    </div>
+
+    <button class="primary-btn" onclick="openLetter()">
+      OPEN YOUR LITTLE GIFT ♡
+    </button>
+
+    <div class="scroll-note">MADE WITH LOVE · FROM DIMASS</div>
+
+  </div>
+</header>
+
+<!-- LETTER -->
+<section class="section letter-section" id="letter">
+  <div class="page">
+
+    <div class="section-label">A letter from my heart</div>
+    <h2>Words I want you to know</h2>
+
+    <p class="section-intro">
+      Ada banyak hal yang mungkin tidak selalu bisa
+      aku ungkapkan secara langsung. Jadi, kali ini
+      biarkan hatiku yang berbicara.
+    </p>
+
+    <article class="letter-paper">
+
+      <h3>Dear Esayanggggg, ♡</h3>
+
+      <p>Hai, sayangku...</p>
+
+      <p>
+        Aku tidak tahu harus mulai dari mana,
+        karena rasanya ada begitu banyak hal
+        yang ingin aku sampaikan kepadamu.
+        Tapi satu hal yang pasti, aku bersyukur
+        karena semesta pernah mempertemukan aku denganmu.
+      </p>
+
+      <p>
+        Terima kasih sudah hadir dalam hidupku.
+        Terima kasih untuk setiap cerita, tawa,
+        perhatian, dan hal-hal kecil yang mungkin
+        terlihat sederhana, tetapi selalu punya
+        tempat tersendiri di hatiku.
+      </p>
+
+      <p>
+        Aku sadar, aku bukan seseorang yang sempurna.
+        Ada kalanya aku salah, ada kalanya aku belum
+        bisa menjadi seperti yang kamu harapkan.
+        Tapi percayalah, aku selalu ingin belajar
+        menjadi lebih baik.
+      </p>
+
+      <p>
+        Aku tidak ingin hanya ada saat semuanya terasa
+        mudah dan menyenangkan. Aku ingin tetap
+        menggenggam tanganmu ketika keadaan tidak
+        selalu baik-baik saja.
+      </p>
+
+      <p>
+        Jika suatu hari kamu merasa lelah, jangan
+        merasa harus menghadapi semuanya sendirian.
+        Aku ingin menjadi tempatmu bercerita,
+        tempatmu pulang, dan seseorang yang selalu
+        berusaha memahami kamu.
+      </p>
+
+      <p>
+        Aku tidak bisa menjanjikan bahwa perjalanan
+        kita akan selalu sempurna. Namun, aku ingin
+        terus memilihmu, menghargaimu, dan menjaga
+        apa yang sedang kita bangun bersama.
+      </p>
+
+      <p>
+        Semoga akan ada lebih banyak cerita,
+        lebih banyak tawa, lebih banyak kenangan,
+        dan lebih banyak alasan untuk tetap bersama.
+      </p>
+
+      <p>
+        Satu hal yang ingin selalu kamu ingat:
+        kamu berharga, kamu istimewa, dan kamu
+        punya seseorang yang sangat menyayangimu.
+      </p>
+
+      <div class="letter-sign">
+        With all my love,<br>
+        Dimass ♡
+      </div>
+
+    </article>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section" id="gallery">
+  <div class="page">
+
+    <div class="section-label">Our memories</div>
+    <h2>Little Moments, Big Memories</h2>
+
+    <p class="section-intro">
+      Setiap foto punya cerita. Setiap cerita punya
+      kenangan. Dan setiap kenangan bersamamu
+      selalu punya tempat di hatiku.
+    </p>
+
+    <div class="gallery-grid">
+
+      <div class="photo-card" onclick="viewPhoto('foto1.jpg')">
+        <div class="photo-frame">
+          <img src="foto1.jpg" alt="Kenangan pertama"
+               onerror="this.style.display='none'">
+          <div class="photo-placeholder">
+            <span>♡</span>
+            Tambahkan foto pertama
+          </div>
+        </div>
+        <div class="photo-caption">A beautiful memory ♡</div>
+      </div>
+
+      <div class="photo-card" onclick="viewPhoto('foto2.jpg')">
+        <div class="photo-frame">
+          <img src="foto2.jpg" alt="Kenangan kedua"
+               onerror="this.style.display='none'">
+          <div class="photo-placeholder">
+            <span>♡</span>
+            Tambahkan foto kedua
+          </div>
+        </div>
+        <div class="photo-caption">My favorite moment</div>
+      </div>
+
+      <div class="photo-card" onclick="viewPhoto('foto3.jpg')">
+        <div class="photo-frame">
+          <img src="foto3.jpg" alt="Kenangan ketiga"
+               onerror="this.style.display='none'">
+          <div class="photo-placeholder">
+            <span>♡</span>
+            Tambahkan foto ketiga
+          </div>
+        </div>
+        <div class="photo-caption">Just you and me</div>
+      </div>
+
+      <div class="photo-card" onclick="viewPhoto('foto4.jpg')">
+        <div class="photo-frame">
+          <img src="foto4.jpg" alt="Kenangan keempat"
+               onerror="this.style.display='none'">
+          <div class="photo-placeholder">
+            <span>♡</span>
+            Tambahkan foto keempat
+          </div>
+        </div>
+        <div class="photo-caption">A memory to keep</div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- MUSIC -->
+<section class="section" id="music">
+  <div class="page">
+
+    <div class="section-label">A song for you</div>
+    <h2>Our Little Love Song</h2>
+
+    <p class="section-intro">
+      Ada lagu yang mungkin akan selalu
+      mengingatkanku kepadamu.
+    </p>
+
+    <div class="music-card">
+
+      <div class="music-icon">🎵</div>
+
+      <h3>A song just for you</h3>
+
+      <p>
+        Press play, close your eyes,
+        and feel the love.
+      </p>
+
+      <button class="primary-btn" onclick="toggleMusic()">
+        ▶ PLAY MUSIC
+      </button>
+
+      <div class="music-status" id="musicStatus">
+        Music is waiting for you ♡
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- SURPRISE -->
+<section class="section surprise-section" id="surprise">
+  <div class="page">
+
+    <div class="section-label">One last thing</div>
+    <h2>A Little Secret For You</h2>
+
+    <p class="section-intro">
+      Sebelum kamu pergi, ada satu hadiah kecil
+      lagi yang belum kamu buka.
+    </p>
+
+    <div class="gift" onclick="openSecret()" role="button"
+         tabindex="0" aria-label="Buka hadiah rahasia"
+         onkeydown="if(event.key==='Enter'||event.key===' ')openSecret()">
+      🎁
+    </div>
+
+    <p style="font-size:12px;color:var(--brown)">
+      Click the gift to reveal your surprise.
+    </p>
+
+    <div class="secret-message" id="secretMessage">
+
+      <h3>I Choose You. Always. ♡</h3>
+
+      <p>
+        Esayanggggg, kalau aku boleh meminta satu hal,
+        aku ingin kita terus punya kesempatan
+        untuk menciptakan kenangan baru.
+      </p>
+
+      <p style="margin-top:15px">
+        Terima kasih sudah menjadi bagian
+        dari cerita Dimass.
+      </p>
+
+      <p style="margin-top:20px;font-size:20px">
+        I LOVE YOU ❤️
+      </p>
+
+      <p style="margin-top:10px">
+        — From Dimass, with love.
+      </p>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <h2>Forever in my heart ♡</h2>
+  <p>
+    This little website is made especially for you.<br>
+    With love, from Dimass to Esayanggggg.<br><br>
+    © Made with love · 2026
+  </p>
+</footer>
+
+<!-- MUSIC BUTTON -->
+<button class="music-float" id="musicFloat"
+        onclick="toggleMusic()" aria-label="Putar atau jeda musik">
+  ♪
+</button>
+
+<!-- AUDIO -->
+<audio id="loveMusic" loop preload="none">
+  <source src="lagu-kita.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PHOTO LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closePhoto()">
+  <button aria-label="Tutup" onclick="closePhoto()">×</button>
+  <img id="lightboxImage" src="" alt="Foto kenangan">
+</div>
+
+<script>
+
+// BUKA SURAT
+function openLetter() {
+  document.getElementById("letter").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+// ANIMASI HATI
+const heartContainer = document.getElementById("hearts");
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+
+  const symbols = ["♡", "♥", "💕", "🤎"];
+  heart.textContent =
+    symbols[Math.floor(Math.random() * symbols.length)];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (12 + Math.random() * 15) + "px";
+  heart.style.animationDuration = (7 + Math.random() * 6) + "s";
+
+  heartContainer.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 14000);
+}
+
+setInterval(createHeart, 850);
+
+// MUSIK
+const music = document.getElementById("loveMusic");
+const musicStatus = document.getElementById("musicStatus");
+const musicFloat = document.getElementById("musicFloat");
+
+async function toggleMusic() {
+  if (music.paused) {
+    try {
+      await music.play();
+      musicStatus.textContent = "Now playing... ♡";
+      musicFloat.classList.add("playing");
+      musicFloat.textContent = "♫";
+    } catch (error) {
+      musicStatus.textContent =
+        "Tambahkan file lagu-kita.mp3 terlebih dahulu ♡";
+    }
+  } else {
+    music.pause();
+    musicStatus.textContent = "Music paused ♡";
+    musicFloat.classList.remove("playing");
+    musicFloat.textContent = "♪";
+  }
+}
+
+// KEJUTAN
+function openSecret() {
+  const secret = document.getElementById("secretMessage");
+
+  secret.style.display = "block";
+
+  secret.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+
+  for (let i = 0; i < 15; i++) {
+    setTimeout(createHeart, i * 100);
+  }
+}
+
+// GALERI FOTO
+function viewPhoto(src) {
+  const image = new Image();
+
+  image.onload = function() {
+    document.getElementById("lightboxImage").src = src;
+    document.getElementById("lightbox").style.display = "flex";
+  };
+
+  image.onerror = function() {
+    alert("Foto belum tersedia. Silakan tambahkan file foto.");
+  };
+
+  image.src = src;
+}
+
+function closePhoto() {
+  document.getElementById("lightbox").style.display = "none";
+}
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closePhoto();
+  }
+});
+
+</script>
+
+</body>
+</html>
