@@ -5,104 +5,501 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f7ebe4">
 <title>Selamat Ulang Tahun, Esayanggggg ♡</title>
+
 <style>
-:root{--cream:#f7ebe4;--paper:#fffaf6;--ink:#47342e;--muted:#8d7369;--rose:#b86f73;--gold:#d4a373;--line:#ebd7cb}
+:root{
+  --cream:#f8e9e5;
+  --paper:#fffaf8;
+  --ink:#513b42;
+  --muted:#987d83;
+  --rose:#bd7888;
+  --gold:#d9ad83;
+  --line:#efd9dc;
+}
+
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden}
-body{background:radial-gradient(circle at 15% 12%,#fbe0d2 0,transparent 48%),radial-gradient(circle at 88% 82%,#f4d7e1 0,transparent 48%),radial-gradient(circle at 50% 50%,#fff6ee 0,var(--cream) 85%);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.82;transition:background 1.2s ease}
-body.evening-mood{background:radial-gradient(circle at 20% 15%,rgba(244,187,168,.35) 0,transparent 52%),radial-gradient(circle at 82% 85%,rgba(218,164,184,.28) 0,transparent 52%),radial-gradient(circle at 50% 45%,#f9ece5 0,#efe0d7 88%)}
+
+body{
+  background:
+    radial-gradient(circle at 15% 12%,#fbe0d2 0,transparent 48%),
+    radial-gradient(circle at 88% 82%,#f4d7e1 0,transparent 48%),
+    radial-gradient(circle at 50% 50%,#fff6ee 0,var(--cream) 85%);
+  color:var(--ink);
+  font-family:Georgia,'Times New Roman',serif;
+  line-height:1.82;
+  transition:background 1.2s ease;
+  letter-spacing:.01em;
+}
+
+body.evening-mood{
+  background:
+    radial-gradient(circle at 20% 15%,rgba(244,187,168,.35) 0,transparent 52%),
+    radial-gradient(circle at 82% 85%,rgba(218,164,184,.28) 0,transparent 52%),
+    radial-gradient(circle at 50% 45%,#f9ece5 0,#efe0d7 88%);
+}
+
 button{font:inherit}
 #app{position:fixed;inset:0;user-select:none;-webkit-user-select:none}
-.bg{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
-.balloon{position:absolute;bottom:-90px;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;opacity:.42;animation:rise linear infinite;box-shadow:inset -6px -8px 14px rgba(255,255,255,.45)}
-.balloon:after{content:"";position:absolute;left:50%;top:100%;width:1px;height:46px;background:rgba(120,90,80,.28)}
-@keyframes rise{to{transform:translate(var(--sway),-120vh)}}
-.spark{position:fixed;border-radius:50%;background:rgba(255,236,204,.88);box-shadow:0 0 11px rgba(224,169,130,.78);pointer-events:none;z-index:1;animation:twinkle ease-in-out infinite}
-@keyframes twinkle{0%,100%{opacity:.18;transform:scale(.8)}50%{opacity:.92;transform:scale(1.25)}}
 
-/* Kelopak jatuh lembut (tidak menutupi teks karena z-index:2 & pointer-events:none) */
-.petal{position:fixed;top:-28px;border-radius:100% 0 100% 0;opacity:0;pointer-events:none;z-index:2;box-shadow:inset 2px 2px 6px rgba(255,255,255,.45);animation:petalFall linear forwards}
+.bg{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  z-index:0;
+  pointer-events:none;
+}
+
+.balloon{
+  position:absolute;
+  bottom:-90px;
+  border-radius:50% 50% 50% 50%/58% 58% 42% 42%;
+  opacity:.42;
+  animation:rise linear infinite;
+  box-shadow:inset -6px -8px 14px rgba(255,255,255,.45);
+}
+
+.balloon:after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:100%;
+  width:1px;
+  height:46px;
+  background:rgba(120,90,80,.28);
+}
+
+@keyframes rise{
+  to{transform:translate(var(--sway),-120vh)}
+}
+
+.spark{
+  position:fixed;
+  border-radius:50%;
+  background:rgba(255,236,204,.88);
+  box-shadow:0 0 11px rgba(224,169,130,.78);
+  pointer-events:none;
+  z-index:1;
+  animation:twinkle ease-in-out infinite;
+}
+
+@keyframes twinkle{
+  0%,100%{opacity:.18;transform:scale(.8)}
+  50%{opacity:.92;transform:scale(1.25)}
+}
+
+.petal{
+  position:fixed;
+  top:-28px;
+  border-radius:100% 0 100% 0;
+  opacity:0;
+  pointer-events:none;
+  z-index:2;
+  box-shadow:inset 2px 2px 6px rgba(255,255,255,.45);
+  animation:petalFall linear forwards;
+}
+
 @keyframes petalFall{
   0%{opacity:0;transform:translate3d(0,0,0) rotate(0deg)}
   14%{opacity:.65}
   85%{opacity:.6}
-  100%{opacity:0;transform:translate3d(var(--drift,45px),108vh,0) rotate(var(--spin,260deg))}
+  100%{
+    opacity:0;
+    transform:translate3d(var(--drift,45px),108vh,0) rotate(var(--spin,260deg))
+  }
 }
 
-.top{position:absolute;top:0;left:0;right:0;z-index:10;padding:calc(12px + env(safe-area-inset-top)) 16px 0;pointer-events:none}
-.track{height:4px;background:rgba(141,115,105,.22);border-radius:4px;overflow:hidden}
-.fill{height:100%;width:0;background:linear-gradient(90deg,#e7b29d,var(--rose));transition:width .45s ease}
-.count{margin-top:6px;font-size:11px;letter-spacing:2px;color:var(--muted);text-align:right}
-.slide{position:absolute;inset:0;z-index:3;display:flex;padding:64px 24px calc(150px + env(safe-area-inset-bottom));overflow-y:auto;opacity:0;visibility:hidden;transform:translateX(24px) scale(.985);transition:opacity .75s cubic-bezier(.22,.8,.26,1),transform .75s cubic-bezier(.22,.8,.26,1),visibility .75s}
+.top{
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  z-index:10;
+  padding:calc(12px + env(safe-area-inset-top)) 16px 0;
+  pointer-events:none;
+}
+
+.track{
+  height:4px;
+  background:rgba(141,115,105,.22);
+  border-radius:4px;
+  overflow:hidden;
+}
+
+.fill{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#e7b29d,var(--rose));
+  transition:width .45s ease;
+}
+
+.count{
+  margin-top:6px;
+  font-size:11px;
+  letter-spacing:2px;
+  color:var(--muted);
+  text-align:right;
+}
+
+.slide{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  display:flex;
+  padding:64px 24px calc(150px + env(safe-area-inset-bottom));
+  overflow-y:auto;
+  opacity:0;
+  visibility:hidden;
+  transform:translateX(24px) scale(.985);
+  transition:
+    opacity .75s cubic-bezier(.22,.8,.26,1),
+    transform .75s cubic-bezier(.22,.8,.26,1),
+    visibility .75s;
+}
+
 .slide.before{transform:translateX(-24px) scale(.985)}
 .slide.active{opacity:1;visibility:visible;transform:none}
-.in{margin:auto;width:100%;max-width:560px;text-align:center}
 
-/* Transisi halus pada surat cinta & pesan kejutan */
-.slide.active .in>*,.slide.active .card>*{animation:fadeUp .85s cubic-bezier(.22,.8,.26,1) both}
-.slide.active .in>*:nth-child(2),.slide.active .card>*:nth-child(2){animation-delay:.18s}
-.slide.active .in>*:nth-child(3),.slide.active .card>*:nth-child(3){animation-delay:.36s}
-.slide.active .in>*:nth-child(4),.slide.active .card>*:nth-child(4){animation-delay:.54s}
-.slide.active .in>*:nth-child(5),.slide.active .card>*:nth-child(5){animation-delay:.72s}
-.slide.letter-slide.active .card{animation:cardGlow 1.1s cubic-bezier(.22,.8,.26,1) both}
-.slide.letter-slide.active .card p{animation:gentleReveal 1.05s ease both}
-@keyframes cardGlow{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes gentleReveal{from{opacity:0;filter:blur(2px);transform:translateY(12px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.in{
+  margin:auto;
+  width:100%;
+  max-width:560px;
+  text-align:center;
+}
 
-.kicker{font-size:11px;letter-spacing:3px;color:var(--rose);text-transform:uppercase}
-h1{font-size:clamp(36px,10.5vw,70px);font-weight:400;line-height:1.12;margin:14px 0}
-h2{font-size:clamp(26px,6.8vw,40px);font-weight:400;margin:10px 0 16px;line-height:1.25}
+.slide.active .in>*,
+.slide.active .card>*{
+  animation:fadeUp .85s cubic-bezier(.22,.8,.26,1) both;
+}
+
+.slide.active .in>*:nth-child(2),
+.slide.active .card>*:nth-child(2){animation-delay:.18s}
+
+.slide.active .in>*:nth-child(3),
+.slide.active .card>*:nth-child(3){animation-delay:.36s}
+
+.slide.active .in>*:nth-child(4),
+.slide.active .card>*:nth-child(4){animation-delay:.54s}
+
+.slide.active .in>*:nth-child(5),
+.slide.active .card>*:nth-child(5){animation-delay:.72s}
+
+.slide.letter-slide.active .card{
+  animation:cardGlow 1.1s cubic-bezier(.22,.8,.26,1) both;
+}
+
+.slide.letter-slide.active .card p{
+  animation:gentleReveal 1.05s ease both;
+}
+
+@keyframes cardGlow{
+  from{opacity:0;transform:translateY(22px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@keyframes gentleReveal{
+  from{opacity:0;filter:blur(2px);transform:translateY(12px)}
+  to{opacity:1;filter:blur(0);transform:translateY(0)}
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:none}
+}
+
+.kicker{
+  font-size:11px;
+  letter-spacing:3.2px;
+  color:var(--rose);
+  text-transform:uppercase;
+}
+
+h1{
+  font-size:clamp(36px,10.5vw,70px);
+  font-weight:400;
+  line-height:1.12;
+  margin:14px 0;
+}
+
+h2{
+  font-size:clamp(26px,6.8vw,40px);
+  font-weight:400;
+  margin:10px 0 16px;
+  line-height:1.25;
+}
+
 p{margin:0 0 15px;font-size:18px}
-.muted{color:var(--muted)}.small{font-size:14px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
 .script{font-style:italic}
-.sign{text-align:right;color:var(--rose);font-style:italic;font-size:21px;margin-top:24px}
-.card{position:relative;background:linear-gradient(180deg,rgba(255,252,248,.97),rgba(255,246,239,.95));border:1px solid var(--line);box-shadow:0 22px 62px rgba(90,64,48,.14),0 0 36px rgba(232,180,160,.16);padding:clamp(26px,6vw,42px);border-radius:12px}
-.card:before{content:"♡";position:absolute;right:18px;top:8px;color:#d8b3a4;font-size:28px}
-.cover{color:#fff;background:linear-gradient(135deg,rgba(48,29,29,.76),rgba(86,52,55,.45)),url('foto05.jpg') center 36%/cover}
-.cover .kicker{color:#f8dfd5}.cover p{color:#fff6f0}.cover .script{color:#f9ded3}
-.gift{font-size:64px;display:inline-block;animation:bounce 1.5s ease-in-out infinite;filter:drop-shadow(0 8px 18px rgba(0,0,0,.18))}
-@keyframes bounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
-.btn{display:inline-block;border:1px solid var(--rose);background:linear-gradient(135deg,#c77c80,var(--rose));color:#fff;padding:13px 30px;border-radius:40px;cursor:pointer;margin-top:12px;box-shadow:0 10px 24px rgba(185,120,120,.38);animation:pulse 2.2s ease-in-out infinite}
+
+.sign{
+  text-align:right;
+  color:var(--rose);
+  font-style:italic;
+  font-size:21px;
+  margin-top:24px;
+}
+
+.card{
+  position:relative;
+  background:linear-gradient(180deg,rgba(255,252,248,.97),rgba(255,246,239,.95));
+  border:1px solid rgba(239,217,220,.95);
+  box-shadow:0 24px 70px rgba(112,67,82,.13),0 0 42px rgba(232,180,190,.18);
+  padding:clamp(26px,6vw,42px);
+  border-radius:12px;
+  backdrop-filter:blur(8px);
+}
+
+.card:before{
+  content:"♡";
+  position:absolute;
+  right:18px;
+  top:8px;
+  color:#d9a7b3;
+  text-shadow:0 2px 12px rgba(189,120,136,.2);
+  font-size:28px;
+}
+
+.cover{
+  color:#fff;
+  background:
+    linear-gradient(135deg,rgba(46,27,37,.72),rgba(105,57,73,.43)),
+    url('foto05.jpg') center 36%/cover;
+}
+
+.cover .kicker{color:#f8dfd5}
+.cover p{color:#fff6f0}
+.cover .script{color:#f9ded3}
+.cover h1{text-shadow:0 3px 24px rgba(0,0,0,.22)}
+
+.gift{
+  font-size:64px;
+  display:inline-block;
+  animation:bounce 1.5s ease-in-out infinite;
+  filter:drop-shadow(0 8px 18px rgba(0,0,0,.18));
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0) rotate(-4deg)}
+  50%{transform:translateY(-14px) rotate(4deg)}
+}
+
+.btn{
+  display:inline-block;
+  border:1px solid var(--rose);
+  background:linear-gradient(135deg,#d89aa5,#b96f83);
+  color:#fff;
+  padding:13px 30px;
+  border-radius:40px;
+  cursor:pointer;
+  margin-top:12px;
+  box-shadow:0 12px 28px rgba(185,111,131,.3);
+  animation:pulse 2.2s ease-in-out infinite;
+}
+
 .btn:disabled{opacity:.5;cursor:not-allowed;animation:none}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 
-/* Layar kunci timer tanggal 12 */
-.unlock-screen{position:fixed;inset:0;z-index:25;display:flex;padding:24px;background:radial-gradient(circle at 15% 12%,#fbe0d2 0,transparent 48%),radial-gradient(circle at 88% 82%,#f4d7e1 0,transparent 48%),radial-gradient(circle at 50% 50%,#fff6ee 0,var(--cream) 85%);opacity:1;visibility:visible;transition:opacity .75s ease,visibility .75s}
-.lock-screen.unlocked{opacity:0;visibility:hidden;pointer-events:none}
-.timer-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0 14px}
-.t-box{background:rgba(255,253,250,.92);border:1px solid var(--line);border-radius:12px;padding:14px 6px;box-shadow:0 8px 22px rgba(90,64,48,.07)}
-.t-num{display:block;font-size:clamp(24px,6.5vw,36px);line-height:1.15;color:var(--rose)}
-.t-lbl{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.btn:focus-visible,
+.choice:focus-visible,
+.nav button:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:4px;
+}
 
-/* Video pembuka */
-.intro-video{width:100%;max-height:min(44dvh,380px);border-radius:12px;background:#1c1210;box-shadow:0 12px 28px rgba(90,64,48,.16);margin:8px 0 14px;display:block}
-.media-note{min-height:20px;margin-top:6px;font-size:13px;color:var(--rose);font-style:italic}
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.05)}
+}
 
-/* Teka-teki */
-.riddle-box{background:rgba(255,248,243,.85);border:1px dashed #d8b3a4;border-radius:10px;padding:18px 20px;margin:16px 0 20px;font-style:italic;color:var(--ink)}
+/* Layar timer */
+.lock-screen{
+  position:fixed;
+  inset:0;
+  z-index:25;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow-y:auto;
+  padding:24px;
+  background:
+    radial-gradient(circle at 15% 12%,#fbe0d2 0,transparent 48%),
+    radial-gradient(circle at 88% 82%,#f4d7e1 0,transparent 48%),
+    radial-gradient(circle at 50% 50%,#fff6ee 0,var(--cream) 85%);
+  opacity:1;
+  visibility:visible;
+  transition:opacity .75s ease,visibility .75s;
+}
+
+.lock-screen.unlocked{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+.timer-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  margin:20px 0 14px;
+}
+
+.t-box{
+  background:rgba(255,253,250,.92);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 6px;
+  box-shadow:0 8px 22px rgba(90,64,48,.07);
+}
+
+.t-num{
+  display:block;
+  font-size:clamp(24px,6.5vw,36px);
+  line-height:1.15;
+  color:var(--rose);
+}
+
+.t-lbl{
+  display:block;
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.intro-video{
+  width:100%;
+  max-height:min(44dvh,380px);
+  border-radius:12px;
+  background:#1c1210;
+  box-shadow:0 12px 28px rgba(90,64,48,.16);
+  margin:8px 0 14px;
+  display:block;
+}
+
+.media-note{
+  min-height:20px;
+  margin-top:6px;
+  font-size:13px;
+  color:var(--rose);
+  font-style:italic;
+}
+
+.riddle-box{
+  background:rgba(255,248,243,.85);
+  border:1px dashed #d8b3a4;
+  border-radius:10px;
+  padding:18px 20px;
+  margin:16px 0 20px;
+  font-style:italic;
+  color:var(--ink);
+}
+
 .choices{display:grid;gap:10px;margin-top:8px}
-.choice{width:100%;text-align:left;background:#fff;border:1px solid var(--line);color:var(--ink);padding:13px 18px;border-radius:12px;cursor:pointer;font-size:16px;transition:transform .2s,border-color .25s,background .25s,box-shadow .25s;box-shadow:0 4px 14px rgba(90,64,48,.06)}
-.choice:hover{border-color:var(--rose);transform:translateY(-1px)}
-.choice.wrong{background:#fdf0ef;border-color:#d88c8c;color:#9e4f4f;animation:shake .38s}
-.choice.right{background:linear-gradient(135deg,#c77c80,var(--rose));border-color:var(--rose);color:#fff;box-shadow:0 8px 22px rgba(185,120,120,.35)}
-.riddle-msg{min-height:24px;margin-top:14px;font-size:14px;color:var(--rose);font-style:italic}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 
-/* Animasi Mekar Bunga (ala video) */
-.bloom-overlay{position:fixed;inset:0;z-index:35;pointer-events:none;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;background:radial-gradient(circle,rgba(255,235,238,.35) 0%,rgba(247,225,228,.85) 100%);transition:opacity .45s ease,visibility .45s}
+.choice{
+  width:100%;
+  text-align:left;
+  background:rgba(255,255,255,.88);
+  border:1px solid #efdde0;
+  color:var(--ink);
+  padding:13px 18px;
+  border-radius:12px;
+  cursor:pointer;
+  font-size:16px;
+  transition:transform .2s,border-color .25s,background .25s,box-shadow .25s;
+  box-shadow:0 4px 14px rgba(90,64,48,.06);
+}
+
+.choice:hover{border-color:var(--rose);transform:translateY(-1px)}
+
+.choice.wrong{
+  background:#fdf0ef;
+  border-color:#d88c8c;
+  color:#9e4f4f;
+  animation:shake .38s;
+}
+
+.choice.right{
+  background:linear-gradient(135deg,#d89aa5,#b96f83);
+  border-color:var(--rose);
+  color:#fff;
+  box-shadow:0 8px 22px rgba(185,120,120,.35);
+}
+
+.riddle-msg{
+  min-height:24px;
+  margin-top:14px;
+  font-size:14px;
+  color:var(--rose);
+  font-style:italic;
+}
+
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-6px)}
+  75%{transform:translateX(6px)}
+}
+
+/* Animasi bunga */
+.bloom-overlay{
+  position:fixed;
+  inset:0;
+  z-index:35;
+  pointer-events:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  visibility:hidden;
+  background:radial-gradient(circle,rgba(255,235,238,.35),rgba(247,225,228,.85));
+  transition:opacity .45s ease,visibility .45s;
+}
+
 .bloom-overlay.active{opacity:1;visibility:visible}
-.bloom-stage{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.petal-layer{position:absolute;border-radius:50%;transform:scale(0) rotate(0deg);opacity:0;pointer-events:none}
-.bloom-overlay.active .petal-layer{animation:bloomExpand 2.3s cubic-bezier(.22,.85,.28,1) forwards}
+
+.bloom-stage{
+  position:relative;
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.petal-layer{
+  position:absolute;
+  border-radius:50%;
+  transform:scale(0) rotate(0deg);
+  opacity:0;
+  pointer-events:none;
+}
+
+.bloom-overlay.active .petal-layer{
+  animation:bloomExpand 2.3s cubic-bezier(.22,.85,.28,1) forwards;
+}
+
 @keyframes bloomExpand{
   0%{transform:scale(.08) rotate(var(--r0,0deg));opacity:0}
   25%{opacity:.95}
   70%{opacity:.92}
   100%{transform:scale(var(--sc,3.6)) rotate(var(--r1,75deg));opacity:0}
 }
-.bloom-flower{position:absolute;font-size:clamp(42px,10vw,86px);transform:translate(var(--tx,0px),var(--ty,0px)) scale(.15) rotate(var(--rot0,-20deg));opacity:0;filter:drop-shadow(0 8px 18px rgba(184,111,115,.22))}
-.bloom-overlay.active .bloom-flower{animation:flowerBurst 2.2s cubic-bezier(.18,.88,.3,1) var(--del,0s) forwards}
+
+.bloom-flower{
+  position:absolute;
+  font-size:clamp(42px,10vw,86px);
+  transform:translate(var(--tx,0px),var(--ty,0px)) scale(.15) rotate(var(--rot0,-20deg));
+  opacity:0;
+  filter:drop-shadow(0 8px 18px rgba(184,111,115,.22));
+}
+
+.bloom-overlay.active .bloom-flower{
+  animation:flowerBurst 2.2s cubic-bezier(.18,.88,.3,1) var(--del,0s) forwards;
+}
+
 @keyframes flowerBurst{
   0%{transform:translate(0,0) scale(.12) rotate(var(--rot0,-20deg));opacity:0}
   22%{opacity:1}
@@ -111,158 +508,483 @@ p{margin:0 0 15px;font-size:18px}
 }
 
 .pw{position:relative;display:inline-block;max-width:100%}
-.photo{background:var(--paper);padding:11px 11px 16px;border:1px solid var(--line);box-shadow:0 18px 46px rgba(90,64,48,.18);display:inline-block;max-width:100%;transform:rotate(var(--rot,-2deg));position:relative;border-radius:4px}
-.photo:before{content:"";position:absolute;top:-12px;left:50%;width:86px;height:22px;transform:translateX(-50%) rotate(-3deg);background:rgba(232,180,160,.72)}
-.photo img{display:block;max-width:100%;max-height:min(44dvh,440px);width:auto;height:auto;object-fit:contain;border-radius:2px}
-.st{position:absolute;font-size:30px;animation:floaty 3.2s ease-in-out infinite;z-index:2}
-@keyframes floaty{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-9px) rotate(8deg)}}
-.cap{margin-top:20px}.cap .num{font-size:10px;letter-spacing:2.4px;color:var(--rose)}.cap h3{font-weight:400;font-size:24px;margin:5px 0}.cap p{font-size:16px;color:var(--muted);margin:0}
-.secret{display:none;margin-top:22px;background:linear-gradient(180deg,rgba(255,253,250,.98),rgba(255,245,238,.95));border:1px solid var(--line);border-radius:10px;padding:26px;font-size:18px;box-shadow:0 16px 40px rgba(90,64,48,.14)}.secret.show{display:block;animation:secretUnfold 1.15s cubic-bezier(.22,.8,.26,1) both}
-@keyframes secretUnfold{from{opacity:0;filter:blur(3px);transform:translateY(16px) scale(.98)}to{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}}
-.nav{position:absolute;left:0;right:0;bottom:0;z-index:12;display:flex;justify-content:space-between;align-items:center;padding:0 18px calc(20px + env(safe-area-inset-bottom));pointer-events:none}
-.nav button{pointer-events:auto;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--rose);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 6px 20px rgba(90,64,48,.12)}
-.music{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:11;width:200px;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 8px 26px rgba(90,64,48,.22);opacity:0;pointer-events:none;transition:opacity .6s}
+
+.photo{
+  background:var(--paper);
+  padding:11px 11px 16px;
+  border:1px solid var(--line);
+  box-shadow:0 20px 55px rgba(112,67,82,.2);
+  display:inline-block;
+  max-width:100%;
+  transform:rotate(var(--rot,-2deg));
+  position:relative;
+  border-radius:4px;
+}
+
+.photo:before{
+  content:"";
+  position:absolute;
+  top:-12px;
+  left:50%;
+  width:86px;
+  height:22px;
+  transform:translateX(-50%) rotate(-3deg);
+  background:rgba(232,180,160,.72);
+}
+
+.photo img{
+  display:block;
+  max-width:100%;
+  max-height:min(44dvh,440px);
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  border-radius:2px;
+}
+
+.st{
+  position:absolute;
+  font-size:30px;
+  animation:floaty 3.2s ease-in-out infinite;
+  z-index:2;
+}
+
+@keyframes floaty{
+  0%,100%{transform:translateY(0) rotate(-8deg)}
+  50%{transform:translateY(-9px) rotate(8deg)}
+}
+
+.cap{margin-top:20px}
+.cap .num{font-size:10px;letter-spacing:2.4px;color:var(--rose)}
+.cap h3{font-weight:400;font-size:24px;margin:5px 0}
+.cap p{font-size:16px;color:var(--muted);margin:0}
+
+.secret{
+  display:none;
+  margin-top:22px;
+  background:linear-gradient(180deg,rgba(255,253,250,.98),rgba(255,245,238,.95));
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:26px;
+  font-size:18px;
+  box-shadow:0 16px 40px rgba(90,64,48,.14);
+}
+
+.secret.show{
+  display:block;
+  animation:secretUnfold 1.15s cubic-bezier(.22,.8,.26,1) both;
+}
+
+@keyframes secretUnfold{
+  from{opacity:0;filter:blur(3px);transform:translateY(16px) scale(.98)}
+  to{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}
+}
+
+.nav{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:12;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 18px calc(20px + env(safe-area-inset-bottom));
+  pointer-events:none;
+}
+
+.nav button{
+  pointer-events:auto;
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  border:1px solid #efd9dc;
+  background:var(--paper);
+  color:#b96f83;
+  font-size:26px;
+  line-height:1;
+  cursor:pointer;
+  box-shadow:0 8px 24px rgba(112,67,82,.13);
+}
+
+.music{
+  position:absolute;
+  left:50%;
+  bottom:calc(14px + env(safe-area-inset-bottom));
+  transform:translateX(-50%);
+  z-index:11;
+  width:200px;
+  border-radius:14px;
+  overflow:hidden;
+  background:#000;
+  box-shadow:0 8px 26px rgba(90,64,48,.22);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .6s;
+}
+
 .music.show{opacity:1;pointer-events:auto}
 .music iframe{display:block;width:200px;height:113px;border:0}
-.mlabel{position:absolute;left:0;right:0;bottom:calc(14px + 118px + env(safe-area-inset-bottom));text-align:center;font-size:11px;letter-spacing:2px;color:var(--muted);opacity:0;transition:opacity .6s;pointer-events:none;z-index:11}
+
+.mlabel{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:calc(14px + 118px + env(safe-area-inset-bottom));
+  text-align:center;
+  font-size:11px;
+  letter-spacing:2px;
+  color:var(--muted);
+  opacity:0;
+  transition:opacity .6s;
+  pointer-events:none;
+  z-index:11;
+}
+
 .mlabel.show{opacity:1}
-.heart,.tapheart{position:fixed;pointer-events:none;z-index:30;color:#c77c80}
-.heart{bottom:-30px;animation:floatUp linear forwards}
-@keyframes floatUp{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
-.tapheart{animation:pop .9s ease-out forwards;font-size:22px}
-@keyframes pop{from{transform:translate(-50%,-50%) scale(.6);opacity:1}to{transform:translate(-50%,-130px) scale(1.5);opacity:0}}
-.conf{position:fixed;top:-20px;width:9px;height:15px;z-index:40;pointer-events:none;animation:confFall linear forwards}
-@keyframes confFall{to{transform:translate3d(var(--dx),112vh,0) rotate(720deg);opacity:.9}}
-@media(max-width:360px){.music,.music iframe{width:176px}.music iframe{height:99px}.mlabel{bottom:calc(14px + 104px + env(safe-area-inset-bottom))}}
+
+.heart,.tapheart{
+  position:fixed;
+  pointer-events:none;
+  z-index:30;
+  color:#c77c80;
+}
+
+.heart{
+  bottom:-30px;
+  animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+  to{transform:translateY(-110vh) rotate(25deg);opacity:0}
+}
+
+.tapheart{
+  animation:pop .9s ease-out forwards;
+  font-size:22px;
+}
+
+@keyframes pop{
+  from{transform:translate(-50%,-50%) scale(.6);opacity:1}
+  to{transform:translate(-50%,-130px) scale(1.5);opacity:0}
+}
+
+.conf{
+  position:fixed;
+  top:-20px;
+  width:9px;
+  height:15px;
+  z-index:40;
+  pointer-events:none;
+  animation:confFall linear forwards;
+}
+
+@keyframes confFall{
+  to{transform:translate3d(var(--dx),112vh,0) rotate(720deg);opacity:.9}
+}
+
+@media(max-width:360px){
+  .music,.music iframe{width:176px}
+  .music iframe{height:99px}
+  .mlabel{bottom:calc(14px + 104px + env(safe-area-inset-bottom))}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
 </style>
 </head>
+
 <body>
 <div id="app">
+
   <div class="bg" id="bg"></div>
-  <div class="top"><div class="track"><div class="fill" id="fill"></div></div><div class="count" id="count"></div></div>
 
-  <!-- LAYAR TIMER KUNCI TANGGAL 12 -->
-  <div class="lock-screen" id="lock-screen"><div class="in"><div class="card">
-    <div style="font-size:44px">🕯️</div>
-    <div class="kicker">Menuju hari spesialmu</div>
-    <h2>Terbuka pas tanggal 12 ♡</h2>
-    <p class="muted small">Seperti cahaya lilin di malam tenang, kejutan ini kusimpan pelan-pelan sampai waktunya tiba.</p>
-    <div class="timer-grid">
-      <div class="t-box"><span class="t-num" id="t-days">00</span><span class="t-lbl">Hari</span></div>
-      <div class="t-box"><span class="t-num" id="t-hours">00</span><span class="t-lbl">Jam</span></div>
-      <div class="t-box"><span class="t-num" id="t-mins">00</span><span class="t-lbl">Menit</span></div>
-      <div class="t-box"><span class="t-num" id="t-secs">00</span><span class="t-lbl">Detik</span></div>
+  <div class="top">
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <div class="count" id="count"></div>
+  </div>
+
+  <!-- TIMER KUNCI -->
+  <div class="lock-screen" id="lock-screen">
+    <div class="in">
+      <div class="card">
+        <div style="font-size:44px">🕯️</div>
+        <div class="kicker">Menuju hari spesialmu</div>
+        <h2>Terbuka pas tanggal 12 ♡</h2>
+        <p class="muted small">
+          Seperti cahaya lilin di malam tenang, kejutan ini kusimpan
+          pelan-pelan sampai waktunya tiba.
+        </p>
+
+        <div class="timer-grid">
+          <div class="t-box">
+            <span class="t-num" id="t-days">00</span>
+            <span class="t-lbl">Hari</span>
+          </div>
+          <div class="t-box">
+            <span class="t-num" id="t-hours">00</span>
+            <span class="t-lbl">Jam</span>
+          </div>
+          <div class="t-box">
+            <span class="t-num" id="t-mins">00</span>
+            <span class="t-lbl">Menit</span>
+          </div>
+          <div class="t-box">
+            <span class="t-num" id="t-secs">00</span>
+            <span class="t-lbl">Detik</span>
+          </div>
+        </div>
+
+        <p class="muted small" id="target-text" style="margin-bottom:4px"></p>
+        <button class="btn" id="enter-unlocked" type="button" disabled>
+          Menunggu tanggal 12...
+        </button>
+      </div>
     </div>
-    <p class="muted small" id="target-text" style="margin-bottom:4px"></p>
-    <button class="btn" id="enter-unlocked" type="button" disabled>Menunggu tanggal 12...</button>
-  </div></div></div>
+  </div>
 
-  <!-- OVERLAY MEKAR BUNGA -->
+  <!-- ANIMASI BUNGA -->
   <div class="bloom-overlay" id="bloom-overlay" aria-hidden="true">
     <div class="bloom-stage" id="bloom-stage"></div>
   </div>
 
-  <!-- SLIDE 0: VIDEO PEMBUKA DI PALING AWAL -->
-  <section class="slide active" id="video-intro"><div class="in"><div class="card">
-    <div class="kicker">Pembuka spesial untukmu 🎬</div>
-    <h2>Tonton sebentar ya, sayangggg...</h2>
-    <p class="muted small">Ada potongan cerita kecil yang ingin kutunjukkan sebelum kita melangkah lebih jauh.</p>
-    <video id="intro-vid" class="intro-video" playsinline controls preload="metadata"></video>
-    <div class="media-note" id="media-note"></div>
-    <button class="btn" id="skip-intro" type="button">Lanjut ke teka-teki ♡</button>
-  </div></div></section>
-
-  <!-- SLIDE 1: TEKA-TEKI -->
-  <section class="slide" data-locked="1"><div class="in"><div class="card">
-    <div style="font-size:42px">🔐</div>
-    <div class="kicker">Teka-teki kecil sebelum masuk</div>
-    <h2>Jawab dulu ya, sayangggg...</h2>
-    <div class="riddle-box">
-      “Ia tidak punya kaki, tapi selalu melangkah maju setiap hari.<br>
-      Hari ini ia bertambah satu angka, dan membuat satu orang spesial di hatiku merayakan hari lahirnya.<br>
-      <strong>Siapakah pemilik hari istimewa ini?</strong>”
+  <!-- VIDEO PEMBUKA -->
+  <section class="slide active" id="video-intro">
+    <div class="in">
+      <div class="card">
+        <div class="kicker">Pembuka spesial untukmu 🎬</div>
+        <h2>Tonton sebentar ya, sayangggg...</h2>
+        <p class="muted small">
+          Ada potongan cerita kecil yang ingin kutunjukkan sebelum kita melangkah lebih jauh.
+        </p>
+        <video id="intro-vid" class="intro-video" playsinline controls preload="metadata"></video>
+        <div class="media-note" id="media-note"></div>
+        <button class="btn" id="skip-intro" type="button">
+          Lanjut ke teka-teki ♡
+        </button>
+      </div>
     </div>
-    <div class="choices" id="choices">
-      <button class="choice" type="button" data-hint="Hampir benar, tapi hari ini kamu yang jadi bintang utamanya ♡">A. Dimass yang paling sayang kamu</button>
-      <button class="choice" type="button" data-correct="1">B. Esayanggggg tercinta, rumah ternyamanku ♡</button>
-      <button class="choice" type="button" data-hint="Bukan dong, cuma ada satu orang di hati Dimass~">C. Orang lewat yang kebetulan mampir</button>
+  </section>
+
+  <!-- TEKA-TEKI -->
+  <section class="slide" data-locked="1">
+    <div class="in">
+      <div class="card">
+        <div style="font-size:42px">🔐</div>
+        <div class="kicker">Teka-teki kecil sebelum masuk</div>
+        <h2>Jawab dulu ya, sayangggg...</h2>
+
+        <div class="riddle-box">
+          “Ia tidak punya kaki, tapi selalu melangkah maju setiap hari.<br>
+          Hari ini ia bertambah satu angka, dan membuat satu orang spesial
+          di hatiku merayakan hari lahirnya.<br>
+          <strong>Siapakah pemilik hari istimewa ini?</strong>”
+        </div>
+
+        <div class="choices" id="choices">
+          <button class="choice" type="button"
+            data-hint="Hampir benar, tapi hari ini kamu yang jadi bintang utamanya ♡">
+            A. Dimass yang paling sayang kamu
+          </button>
+
+          <button class="choice" type="button" data-correct="1">
+            B. Esayanggggg tercinta, rumah ternyamanku ♡
+          </button>
+
+          <button class="choice" type="button"
+            data-hint="Bukan dong, cuma ada satu orang di hati Dimass~">
+            C. Orang lewat yang kebetulan mampir
+          </button>
+        </div>
+
+        <div class="riddle-msg" id="riddle-msg">
+          Pilih jawaban yang paling tepat untuk membuka kunci kadonya ✨
+        </div>
+      </div>
     </div>
-    <div class="riddle-msg" id="riddle-msg">Pilih jawaban yang paling tepat untuk membuka kunci kadonya ✨</div>
-  </div></div></section>
+  </section>
 
-  <!-- SLIDE 2: SAMPUL KADO -->
-  <section class="slide cover"><div class="in">
-    <div class="gift">🎁</div>
-    <div class="kicker">Kunci terbuka • Sebuah ruang kecil penuh cinta</div>
-    <h1>Selamat Ulang Tahun,<br><span class="script">Esayanggggg</span> 🎂</h1>
-    <p>Di antara begitu banyak cara untuk menyayangimu, aku merangkai halaman kecil ini agar setiap kali kamu membukanya, kamu tahu betapa berartinya kamu di hidupku.</p>
-    <button class="btn" id="open-gift" type="button">Buka hadiahnya ♡</button>
-    <p class="small" style="margin-top:16px">Nyalakan suara HP-mu ya, ada lagu yang kupilih khusus untukmu 🔊</p>
-  </div></section>
+  <!-- SAMPUL HADIAH -->
+  <section class="slide cover">
+    <div class="in">
+      <div class="gift">🎁</div>
+      <div class="kicker">Kunci terbuka • Sebuah ruang kecil penuh cinta</div>
+      <h1>
+        Selamat Ulang Tahun,<br>
+        <span class="script">Esayanggggg</span> 🎂
+      </h1>
+      <p>
+        Di antara begitu banyak cara untuk menyayangimu, aku merangkai
+        halaman kecil ini agar setiap kali kamu membukanya, kamu tahu
+        betapa berartinya kamu di hidupku.
+      </p>
+      <button class="btn" id="open-gift" type="button">
+        Buka hadiahnya ♡
+      </button>
+      <p class="small" style="margin-top:16px">
+        Nyalakan suara HP-mu ya, ada lagu yang kupilih khusus untukmu 🔊
+      </p>
+    </div>
+  </section>
 
-  <section class="slide letter-slide" data-mood="evening"><div class="in"><div class="card">
-    <div class="kicker">A letter from my heart 💌</div>
-    <h2>Untuk kamu, rumah ternyamanku.</h2>
-    <p>Hai, sayangggg.</p>
-    <p>Selamat bertambah usia, ya. Di malam yang tenang ketika dunia merayakan hadirmu, aku ingin kamu tahu satu hal sederhana: bertemu denganmu adalah salah satu takdir paling lembut yang pernah singgah di hidupku. ♡</p>
-    <p class="muted small">(ketuk layar untuk lanjut)</p>
-  </div></div></section>
+  <!-- SURAT CINTA -->
+  <section class="slide letter-slide" data-mood="evening">
+    <div class="in">
+      <div class="card">
+        <div class="kicker">A letter from my heart 💌</div>
+        <h2>Untuk kamu, rumah ternyamanku.</h2>
+        <p>Hai, sayangggg.</p>
+        <p>
+          Selamat bertambah usia, ya. Di malam yang tenang ketika dunia
+          merayakan hadirmu, aku ingin kamu tahu satu hal sederhana:
+          bertemu denganmu adalah salah satu takdir paling lembut yang
+          pernah singgah di hidupku. ♡
+        </p>
+        <p class="muted small">(ketuk layar untuk lanjut)</p>
+      </div>
+    </div>
+  </section>
 
-  <section class="slide letter-slide" data-mood="evening"><div class="in"><div class="card">
-    <p>Terima kasih sudah menjadi alasan banyak hari biasa terasa begitu indah. Di balik setiap tawa kecil dan perhatian yang mungkin terlihat sederhana, ada kehangatan yang selalu membuatku jatuh cinta lagi dan lagi. ✨</p>
-  </div></div></section>
+  <section class="slide letter-slide" data-mood="evening">
+    <div class="in">
+      <div class="card">
+        <p>
+          Terima kasih sudah menjadi alasan banyak hari biasa terasa
+          begitu indah. Di balik setiap tawa kecil dan perhatian yang
+          mungkin terlihat sederhana, ada kehangatan yang selalu
+          membuatku jatuh cinta lagi dan lagi. ✨
+        </p>
+      </div>
+    </div>
+  </section>
 
-  <section class="slide letter-slide" data-mood="evening"><div class="in"><div class="card">
-    <p>Aku tahu perjalanan kita tidak selalu mulus dan akan selalu ada hari-hari saat kita lelah atau salah paham. Namun di setiap pasang surut itu, tanganku tetap ingin menggenggammu, mendengarkanmu dengan sabar, dan membangun kembali hangatnya kita.</p>
-  </div></div></section>
+  <section class="slide letter-slide" data-mood="evening">
+    <div class="in">
+      <div class="card">
+        <p>
+          Aku tahu perjalanan kita tidak selalu mulus dan akan selalu
+          ada hari-hari saat kita lelah atau salah paham. Namun di setiap
+          pasang surut itu, tanganku tetap ingin menggenggammu,
+          mendengarkanmu dengan sabar, dan membangun kembali hangatnya kita.
+        </p>
+      </div>
+    </div>
+  </section>
 
-  <section class="slide letter-slide" data-mood="evening"><div class="in"><div class="card">
-    <p>Di usia barumu ini, semoga hatimu selalu lapang, langkahmu selalu ringan, dan setiap doa yang kamu bisikkan pelan-pelan menemukan jalannya untuk terwujud. Aku ingin terus berada di dekatmu—merayakan bahagiamu sekaligus menemanimu di hari-hari berat. 🌸</p>
-    <p>Jika suatu hari kamu merasa lelah atau ragu seberapa besar kamu dicintai, bukalah kembali halaman ini. Selalu ada Dimass yang menyayangimu dengan tulus dan bersyukur memiliki kamu.</p>
-    <div class="sign">Dengan segenap cinta,<br>Dimass ♡</div>
-  </div></div></section>
+  <section class="slide letter-slide" data-mood="evening">
+    <div class="in">
+      <div class="card">
+        <p>
+          Di usia barumu ini, semoga hatimu selalu lapang, langkahmu
+          selalu ringan, dan setiap doa yang kamu bisikkan pelan-pelan
+          menemukan jalannya untuk terwujud. Aku ingin terus berada
+          di dekatmu—merayakan bahagiamu sekaligus menemanimu di hari-hari berat. 🌸
+        </p>
+        <p>
+          Jika suatu hari kamu merasa lelah atau ragu seberapa besar
+          kamu dicintai, bukalah kembali halaman ini. Selalu ada Dimass
+          yang menyayangimu dengan tulus dan bersyukur memiliki kamu.
+        </p>
+        <div class="sign">
+          Dengan segenap cinta,<br>
+          Dimass ♡
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <section class="slide"><div class="in">
-    <div style="font-size:48px">📸</div>
-    <div class="kicker">Our memories</div>
-    <h2>Potongan cerita yang kujaga</h2>
-    <p class="muted">Setiap bingkai menyimpan tawa, hangatnya kebersamaan, dan alasan mengapa aku selalu ingin melangkah lebih jauh bersamamu.</p>
-  </div></div></section>
+  <!-- PEMBUKA GALERI -->
+  <section class="slide">
+    <div class="in">
+      <div style="font-size:48px">📸</div>
+      <div class="kicker">Our memories</div>
+      <h2>Potongan cerita yang kujaga</h2>
+      <p class="muted">
+        Setiap bingkai menyimpan tawa, hangatnya kebersamaan, dan alasan
+        mengapa aku selalu ingin melangkah lebih jauh bersamamu.
+      </p>
+    </div>
+  </section>
 
-  <!-- slide foto disisipkan di sini oleh JavaScript -->
+  <!-- FOTO OTOMATIS DITAMBAHKAN JAVASCRIPT -->
 
-  <section class="slide letter-slide" data-mood="evening" id="surprise"><div class="in">
-    <div style="font-size:48px">🎀</div>
-    <div class="kicker">One little surprise</div>
-    <h2>Ada satu bisikan hati lagi...</h2>
-    <p class="muted">Satu pesan terakhir yang kusimpan di bagian terdalam halaman ini, khusus untukmu.</p>
-    <button class="btn" id="open-secret" type="button">Buka kejutanmu ♡</button>
-    <div class="secret" id="secret"><strong>Esayanggggg,</strong><br>Seandainya waktu bisa diulang berkali-kali, aku tetap akan memilih untuk mengenalmu dan mencintaimu dengan cara yang sama—bahkan lebih dalam. Kamu bukan sekadar seseorang yang singgah, melainkan tujuan yang ingin terus kuperjuangkan. Jangan lupa jaga hatimu dan teruslah bahagia, ya. Aku sayang kamu, hari ini dan seterusnya. ♡<div class="sign">— Dimass</div></div>
-  </div></section>
+  <!-- KEJUTAN TERAKHIR -->
+  <section class="slide letter-slide" data-mood="evening" id="surprise">
+    <div class="in">
+      <div style="font-size:48px">🎀</div>
+      <div class="kicker">One little surprise</div>
+      <h2>Ada satu bisikan hati lagi...</h2>
+      <p class="muted">
+        Satu pesan terakhir yang kusimpan di bagian terdalam halaman ini,
+        khusus untukmu.
+      </p>
+      <button class="btn" id="open-secret" type="button">
+        Buka kejutanmu ♡
+      </button>
 
-  <section class="slide" data-confetti="1"><div class="in">
-    <div style="font-size:64px">🎂</div>
-    <h1 style="font-size:clamp(34px,9vw,60px)">Selamat ulang tahun, <span class="script">sayang</span> ♡</h1>
-    <p class="muted">Semoga tahun ini memelukmu dengan penuh damai, cinta, tawa yang tak habis, dan segala hal baik yang pantas kamu dapatkan. 🎉</p>
-    <button class="btn" id="replay" type="button">Ulangi dari awal</button>
-  </div></section>
+      <div class="secret" id="secret">
+        <strong>Esayanggggg,</strong><br>
+        Seandainya waktu bisa diulang berkali-kali, aku tetap akan
+        memilih untuk mengenalmu dan mencintaimu dengan cara yang sama—
+        bahkan lebih dalam. Kamu bukan sekadar seseorang yang singgah,
+        melainkan tujuan yang ingin terus kuperjuangkan. Jangan lupa
+        jaga hatimu dan teruslah bahagia, ya. Aku sayang kamu, hari ini
+        dan seterusnya. ♡
+        <div class="sign">— Dimass</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PENUTUP -->
+  <section class="slide" data-confetti="1">
+    <div class="in">
+      <div style="font-size:64px">🎂</div>
+      <h1 style="font-size:clamp(34px,9vw,60px)">
+        Selamat ulang tahun, <span class="script">sayang</span> ♡
+      </h1>
+      <p class="muted">
+        Semoga tahun ini memelukmu dengan penuh damai, cinta, tawa
+        yang tak habis, dan segala hal baik yang pantas kamu dapatkan. 🎉
+      </p>
+      <button class="btn" id="replay" type="button">
+        Ulangi dari awal
+      </button>
+    </div>
+  </section>
 
   <div class="mlabel" id="mlabel">♫ LAGU UNTUK KAMU</div>
   <div class="music" id="music"><div id="yt"></div></div>
-  <div class="nav"><button id="prev" type="button" aria-label="Sebelumnya">‹</button><button id="next" type="button" aria-label="Berikutnya">›</button></div>
+
+  <div class="nav">
+    <button id="prev" type="button" aria-label="Sebelumnya">‹</button>
+    <button id="next" type="button" aria-label="Berikutnya">›</button>
+  </div>
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+/* ========================================
+   PENGATURAN WEBSITE
+======================================== */
+
 const SUPABASE_URL = "https://xzjgziedagdwpzkdeoui.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_4VZwO5Xvgv0mWzrAuE8hew_iqFHK8Dd";
+
 const VIDEO_ID = "ZmuI81Ld5cI";
-// Ganti dengan nama lengkap file video di GitHub, contoh: "VID-20261208-WA0175.mp4"
 const INTRO_VIDEO = "VID-20261208-WA0175.mp4";
-// Waktu buka link: tanggal 12 jam 00:00:00 WIB (+07:00)
+
+// Tanggal website dibuka: 12 Desember 2026 pukul 00.00 WIB
 const UNLOCK_DATE = "2026-12-12T00:00:00+07:00";
-// Fallback waktu jaringan (opsional) jika jam perangkat meleset jauh; jika null akan memakai jam perangkat
-const TIME_API_URL = "https://worldtimeapi.org/api/timezone/Asia/Jakarta";
+
+const TIME_API_URL =
+  "https://worldtimeapi.org/api/timezone/Asia/Jakarta";
 
 const PHOTOS = [
   ["foto01.jpg","Selfie Kita","Di sela hari yang sibuk, menatap senyummu selalu memberi rasa teduh yang tak pernah kutemukan di tempat lain."],
@@ -276,417 +998,926 @@ const PHOTOS = [
   ["foto09.jpg","Malam yang Hangat","Di bawah temaram malam yang tenang, kehadiranmu membawa hangat yang menenangkan hati."],
   ["foto10.jpg","Satu Cerita Lagi","Satu foto mungkin hanya menangkap satu detik, tetapi rasa sayangku ingin kujaga sepanjang waktu."]
 ];
+
 const STICKERS = ["🎈","✨","🎀","💖","🌸","🎉","🧸","⭐"];
 const COLORS = ["#e8a5a5","#f2c7a8","#f2d388","#c9a9d9","#a9cdb9","#f0b6cf"];
 const PETAL_COLORS = ["#f6c5cb","#f9d8c8","#f3b6c2","#fce4d6"];
 
+/* ========================================
+   ELEMEN WEBSITE
+======================================== */
+
 const surprise = document.getElementById("surprise");
-const fill = document.getElementById("fill"), count = document.getElementById("count");
-const prevBtn = document.getElementById("prev"), nextBtn = document.getElementById("next");
+const fill = document.getElementById("fill");
+const count = document.getElementById("count");
+
+const prevBtn = document.getElementById("prev");
+const nextBtn = document.getElementById("next");
+
 const bloomOverlay = document.getElementById("bloom-overlay");
 const bloomStage = document.getElementById("bloom-stage");
+
 const introVid = document.getElementById("intro-vid");
 const mediaNote = document.getElementById("media-note");
 
-let slides = [], idx = 0, photoCount = 0, opened = false, unlocked = false, blooming = false, dateReady = false;
-let clockOffsetMs = 0;
-
-/* ---------- cek video pembuka ---------- */
-function setupIntroVideo() {
-  if (!introVid) return;
-  if (!INTRO_VIDEO) {
-    if (mediaNote) mediaNote.textContent = "Nama file video pembuka belum diisi.";
-    return;
-  }
-  introVid.src = INTRO_VIDEO;
-  introVid.addEventListener("error", () => {
-    if (mediaNote) {
-      mediaNote.textContent = "Video pembuka belum termuat. Pastikan nama file \"" + INTRO_VIDEO + "\" sesuai di GitHub.";
-    }
-  });
-  introVid.addEventListener("canplay", () => {
-    if (mediaNote) mediaNote.textContent = "";
-  });
-}
-setupIntroVideo();
-
-/* ---------- timer tanggal 12 + fallback waktu jaringan ---------- */
 const lockScreen = document.getElementById("lock-screen");
+
 const tDays = document.getElementById("t-days");
 const tHours = document.getElementById("t-hours");
 const tMins = document.getElementById("t-mins");
 const tSecs = document.getElementById("t-secs");
+
 const enterBtn = document.getElementById("enter-unlocked");
 const targetText = document.getElementById("target-text");
-const unlockMs = new Date(UNLOCK_DATE).getTime();
 
-if (!Number.isNaN(unlockMs) && targetText) {
-  const fmt = new Intl.DateTimeFormat("id-ID", {
-    timeZone: "Asia/Jakarta",
-    day: "numeric", month: "long", year: "numeric",
-    hour: "2-digit", minute: "2-digit"
+let slides = [];
+let idx = 0;
+let photoCount = 0;
+
+let opened = false;
+let unlocked = false;
+let blooming = false;
+let dateReady = false;
+
+let clockOffsetMs = 0;
+
+/* ========================================
+   VIDEO PEMBUKA
+======================================== */
+
+function setupIntroVideo(){
+  if(!introVid) return;
+
+  if(!INTRO_VIDEO){
+    mediaNote.textContent = "Nama file video pembuka belum diisi.";
+    return;
+  }
+
+  introVid.src = INTRO_VIDEO;
+
+  introVid.addEventListener("error",()=>{
+    mediaNote.textContent =
+      "Video belum termuat. Pastikan file " +
+      INTRO_VIDEO +
+      " sudah diunggah satu folder dengan halaman ini.";
   });
-  targetText.textContent = "Jadwal buka: " + fmt.format(new Date(unlockMs)) + " WIB";
+
+  introVid.addEventListener("canplay",()=>{
+    mediaNote.textContent = "";
+  });
 }
 
-function nowSyncedMs() {
+setupIntroVideo();
+
+/* ========================================
+   TIMER HITUNG MUNDUR
+======================================== */
+
+const unlockMs = new Date(UNLOCK_DATE).getTime();
+
+if(!Number.isNaN(unlockMs) && targetText){
+  const fmt = new Intl.DateTimeFormat("id-ID",{
+    timeZone:"Asia/Jakarta",
+    day:"numeric",
+    month:"long",
+    year:"numeric",
+    hour:"2-digit",
+    minute:"2-digit"
+  });
+
+  targetText.textContent =
+    "Jadwal buka: " +
+    fmt.format(new Date(unlockMs)) +
+    " WIB";
+}
+
+function nowSyncedMs(){
   return Date.now() + clockOffsetMs;
 }
 
-async function syncNetworkClock() {
-  if (!TIME_API_URL) return;
-  try {
-    const ctrl = new AbortController();
-    const tid = setTimeout(() => ctrl.abort(), 3500);
-    const res = await fetch(TIME_API_URL, { cache: "no-store", signal: ctrl.signal });
-    clearTimeout(tid);
-    if (!res.ok) return;
+async function syncNetworkClock(){
+  if(!TIME_API_URL) return;
+
+  const ctrl = new AbortController();
+  const tid = setTimeout(()=>ctrl.abort(),3500);
+
+  try{
+    const res = await fetch(TIME_API_URL,{
+      cache:"no-store",
+      signal:ctrl.signal
+    });
+
+    if(!res.ok) return;
+
     const data = await res.json();
-    if (data && data.datetime) {
+
+    if(data && data.datetime){
       const serverMs = new Date(data.datetime).getTime();
-      if (!Number.isNaN(serverMs)) {
+
+      if(!Number.isNaN(serverMs)){
         clockOffsetMs = serverMs - Date.now();
         updateTimer();
       }
     }
-  } catch (_) {
-    // Fallback otomatis ke jam perangkat lokal jika offline / diblokir jaringan
+  }catch(err){
+    console.warn(
+      "Sinkronisasi waktu gagal; memakai jam perangkat:",
+      err
+    );
+  }finally{
+    clearTimeout(tid);
   }
 }
 
-function pad2(n) { return String(Math.max(0, Math.floor(n))).padStart(2, "0"); }
+function pad2(n){
+  return String(Math.max(0,Math.floor(n))).padStart(2,"0");
+}
 
-function updateTimer() {
-  if (Number.isNaN(unlockMs)) {
+function updateTimer(){
+  if(!enterBtn) return;
+
+  if(Number.isNaN(unlockMs)){
     dateReady = true;
     enterBtn.disabled = false;
     enterBtn.textContent = "Buka kejutan ♡";
     return;
   }
+
   const diff = unlockMs - nowSyncedMs();
-  if (diff <= 0) {
+
+  if(diff <= 0){
     tDays.textContent = "00";
     tHours.textContent = "00";
     tMins.textContent = "00";
     tSecs.textContent = "00";
-    if (!dateReady) {
+
+    if(!dateReady){
       dateReady = true;
       enterBtn.disabled = false;
       enterBtn.textContent = "Sudah tanggal 12! Buka sekarang ♡";
     }
+
     return;
   }
-  const totalSec = Math.floor(diff / 1000);
-  tDays.textContent = pad2(totalSec / 86400);
-  tHours.textContent = pad2((totalSec % 86400) / 3600);
-  tMins.textContent = pad2((totalSec % 3600) / 60);
-  tSecs.textContent = pad2(totalSec % 60);
+
+  const totalSec = Math.floor(diff/1000);
+
+  tDays.textContent = pad2(totalSec/86400);
+  tHours.textContent = pad2((totalSec%86400)/3600);
+  tMins.textContent = pad2((totalSec%3600)/60);
+  tSecs.textContent = pad2(totalSec%60);
 }
 
-enterBtn.addEventListener("click", () => {
-  if (!dateReady) return;
+enterBtn.addEventListener("click",()=>{
+  if(!dateReady) return;
+
   lockScreen.classList.add("unlocked");
+  go(0);
   confetti(60);
 });
 
 updateTimer();
 syncNetworkClock();
-setInterval(updateTimer, 1000);
+setInterval(updateTimer,1000);
 
-/* ---------- musik (mulai saat hadiah dibuka) ---------- */
-let ytPlayer = null, ytReady = false, wantPlay = false;
-function onYouTubeIframeAPIReady() {
-  ytPlayer = new YT.Player("yt", {
-    width: 200, height: 113, videoId: VIDEO_ID,
-    playerVars: { rel: 0, playsinline: 1, loop: 1, playlist: VIDEO_ID },
-    events: {
-      onReady: () => {
+/* ========================================
+   MUSIK YOUTUBE
+======================================== */
+
+let ytPlayer = null;
+let ytReady = false;
+let wantPlay = false;
+
+function onYouTubeIframeAPIReady(){
+  ytPlayer = new YT.Player("yt",{
+    width:200,
+    height:113,
+    videoId:VIDEO_ID,
+
+    playerVars:{
+      rel:0,
+      playsinline:1,
+      loop:1,
+      playlist:VIDEO_ID
+    },
+
+    events:{
+      onReady:()=>{
         ytReady = true;
-        if (wantPlay) {
-          try { ytPlayer.unMute(); ytPlayer.playVideo(); } catch (_) {}
+
+        if(wantPlay){
+          try{
+            ytPlayer.unMute();
+            ytPlayer.playVideo();
+          }catch(_){}
         }
       }
     }
   });
 }
-function startMusic() {
+
+function startMusic(){
   wantPlay = true;
+
   document.getElementById("music").classList.add("show");
   document.getElementById("mlabel").classList.add("show");
-  if (ytReady && ytPlayer) {
-    try { ytPlayer.unMute(); ytPlayer.playVideo(); } catch (_) {}
+
+  if(ytReady && ytPlayer){
+    try{
+      ytPlayer.unMute();
+      ytPlayer.playVideo();
+    }catch(_){}
   }
 }
 
-/* ---------- kelopak jatuh lembut saat baca surat & kejutan ---------- */
-function makePetal() {
+/* ========================================
+   ANIMASI KELOPAK BUNGA
+======================================== */
+
+function makePetal(){
   const p = document.createElement("div");
+
   p.className = "petal";
-  const w = 11 + Math.random() * 10;
+
+  const w = 11 + Math.random()*10;
+
   p.style.width = w + "px";
-  p.style.height = (w * 0.78) + "px";
-  p.style.left = (Math.random() * 98) + "vw";
-  p.style.background = PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)];
-  p.style.setProperty("--drift", ((Math.random() * 110) - 55) + "px");
-  p.style.setProperty("--spin", ((Math.random() > 0.5 ? 1 : -1) * (180 + Math.random() * 220)) + "deg");
-  p.style.animationDuration = (6.5 + Math.random() * 5.5) + "s";
+  p.style.height = (w*.78) + "px";
+  p.style.left = (Math.random()*98) + "vw";
+
+  p.style.background =
+    PETAL_COLORS[
+      Math.floor(Math.random()*PETAL_COLORS.length)
+    ];
+
+  p.style.setProperty(
+    "--drift",
+    ((Math.random()*110)-55) + "px"
+  );
+
+  p.style.setProperty(
+    "--spin",
+    ((Math.random()>.5 ? 1 : -1) *
+    (180 + Math.random()*220)) + "deg"
+  );
+
+  p.style.animationDuration =
+    (6.5 + Math.random()*5.5) + "s";
+
   document.body.appendChild(p);
-  setTimeout(() => p.remove(), 12500);
+
+  setTimeout(()=>p.remove(),12500);
 }
 
-/* ---------- animasi mekar bunga ala video ---------- */
-function playFloralBloom(onDone) {
-  if (blooming) return;
+/* ========================================
+   ANIMASI MEKAR BUNGA
+======================================== */
+
+function playFloralBloom(onDone){
+  if(blooming) return;
+
   blooming = true;
   bloomStage.innerHTML = "";
 
   const rings = [
-    { size: 220, bg: "radial-gradient(circle, rgba(255,214,224,.95) 20%, rgba(244,172,188,.72) 68%, transparent 74%)", sc: 4.2, r0: "0deg", r1: "65deg", delay: "0s" },
-    { size: 190, bg: "radial-gradient(circle, rgba(255,243,232,.92) 15%, rgba(247,196,204,.68) 70%, transparent 76%)", sc: 4.8, r0: "45deg", r1: "-50deg", delay: ".14s" },
-    { size: 170, bg: "radial-gradient(circle, rgba(235,146,162,.75) 18%, rgba(252,216,222,.52) 72%, transparent 78%)", sc: 5.3, r0: "-30deg", r1: "80deg", delay: ".28s" }
+    {
+      size:220,
+      bg:"radial-gradient(circle,rgba(255,214,224,.95) 20%,rgba(244,172,188,.72) 68%,transparent 74%)",
+      sc:4.2,
+      r0:"0deg",
+      r1:"65deg",
+      delay:"0s"
+    },
+    {
+      size:190,
+      bg:"radial-gradient(circle,rgba(255,243,232,.92) 15%,rgba(247,196,204,.68) 70%,transparent 76%)",
+      sc:4.8,
+      r0:"45deg",
+      r1:"-50deg",
+      delay:".14s"
+    },
+    {
+      size:170,
+      bg:"radial-gradient(circle,rgba(235,146,162,.75) 18%,rgba(252,216,222,.52) 72%,transparent 78%)",
+      sc:5.3,
+      r0:"-30deg",
+      r1:"80deg",
+      delay:".28s"
+    }
   ];
 
-  rings.forEach((rg) => {
+  rings.forEach(rg=>{
     const el = document.createElement("div");
+
     el.className = "petal-layer";
     el.style.width = rg.size + "px";
     el.style.height = rg.size + "px";
     el.style.background = rg.bg;
-    el.style.setProperty("--sc", rg.sc);
-    el.style.setProperty("--r0", rg.r0);
-    el.style.setProperty("--r1", rg.r1);
+
+    el.style.setProperty("--sc",rg.sc);
+    el.style.setProperty("--r0",rg.r0);
+    el.style.setProperty("--r1",rg.r1);
+
     el.style.animationDelay = rg.delay;
+
     bloomStage.appendChild(el);
   });
 
-  const flowerIcons = ["🌸", "🌷", "🌹", "🌺", "💐", "💮"];
+  const flowerIcons = ["🌸","🌷","🌹","🌺","💐","💮"];
   const totalFlowers = 28;
-  for (let i = 0; i < totalFlowers; i++) {
+
+  for(let i=0;i<totalFlowers;i++){
     const fl = document.createElement("span");
+
     fl.className = "bloom-flower";
-    fl.textContent = flowerIcons[i % flowerIcons.length];
-    const angle = (i / totalFlowers) * Math.PI * 2 + (i % 2) * 0.18;
-    const dist = 75 + (i % 4) * 78;
-    const tx = Math.cos(angle) * dist;
-    const ty = Math.sin(angle) * dist;
-    fl.style.setProperty("--tx", tx.toFixed(1) + "px");
-    fl.style.setProperty("--ty", ty.toFixed(1) + "px");
-    fl.style.setProperty("--rot0", ((i % 2 ? -1 : 1) * (15 + i * 7)) + "deg");
-    fl.style.setProperty("--rot1", ((i % 2 ? 1 : -1) * (25 + i * 9)) + "deg");
-    fl.style.setProperty("--fsc", (1.15 + (i % 3) * 0.35).toFixed(2));
-    fl.style.setProperty("--del", ((i % 7) * 0.07).toFixed(2) + "s");
+    fl.textContent = flowerIcons[i%flowerIcons.length];
+
+    const angle = (i/totalFlowers)*Math.PI*2 + (i%2)*.18;
+    const dist = 75 + (i%4)*78;
+
+    const tx = Math.cos(angle)*dist;
+    const ty = Math.sin(angle)*dist;
+
+    fl.style.setProperty("--tx",tx.toFixed(1)+"px");
+    fl.style.setProperty("--ty",ty.toFixed(1)+"px");
+
+    fl.style.setProperty(
+      "--rot0",
+      ((i%2 ? -1 : 1)*(15+i*7))+"deg"
+    );
+
+    fl.style.setProperty(
+      "--rot1",
+      ((i%2 ? 1 : -1)*(25+i*9))+"deg"
+    );
+
+    fl.style.setProperty(
+      "--fsc",
+      (1.15+(i%3)*.35).toFixed(2)
+    );
+
+    fl.style.setProperty(
+      "--del",
+      ((i%7)*.07).toFixed(2)+"s"
+    );
+
     bloomStage.appendChild(fl);
   }
 
   bloomOverlay.classList.add("active");
-  setTimeout(() => {
-    if (typeof onDone === "function") onDone();
-  }, 950);
-  setTimeout(() => {
+
+  setTimeout(()=>{
+    if(typeof onDone === "function") onDone();
+  },950);
+
+  setTimeout(()=>{
     bloomOverlay.classList.remove("active");
     blooming = false;
-  }, 2250);
+  },2250);
 }
 
-/* ---------- efek ramai ---------- */
-function makeBalloons() {
+/* ========================================
+   BALON, BINTANG, DAN EFEK
+======================================== */
+
+function makeBalloons(){
   const bg = document.getElementById("bg");
-  for (let i = 0; i < 9; i++) {
-    const b = document.createElement("div"); b.className = "balloon";
-    const w = 26 + Math.random() * 20;
-    b.style.width = w + "px"; b.style.height = w * 1.25 + "px";
-    b.style.left = (Math.random() * 94) + "%";
-    b.style.background = COLORS[i % COLORS.length];
-    b.style.setProperty("--sway", (Math.random() * 60 - 30) + "px");
-    b.style.animationDuration = (16 + Math.random() * 12) + "s";
-    b.style.animationDelay = (-Math.random() * 22) + "s";
+
+  for(let i=0;i<9;i++){
+    const b = document.createElement("div");
+
+    b.className = "balloon";
+
+    const w = 26 + Math.random()*20;
+
+    b.style.width = w+"px";
+    b.style.height = w*1.25+"px";
+    b.style.left = (Math.random()*94)+"%";
+    b.style.background = COLORS[i%COLORS.length];
+
+    b.style.setProperty(
+      "--sway",
+      (Math.random()*60-30)+"px"
+    );
+
+    b.style.animationDuration =
+      (16+Math.random()*12)+"s";
+
+    b.style.animationDelay =
+      (-Math.random()*22)+"s";
+
     bg.appendChild(b);
   }
-  for (let s = 0; s < 16; s++) {
-    const sp = document.createElement("div"); sp.className = "spark";
-    const sz = 4 + Math.random() * 5;
-    sp.style.width = sz + "px"; sp.style.height = sz + "px";
-    sp.style.left = (Math.random() * 100) + "%";
-    sp.style.top = (Math.random() * 100) + "%";
-    sp.style.animationDuration = (2.6 + Math.random() * 3.2) + "s";
-    sp.style.animationDelay = (-Math.random() * 4) + "s";
+
+  for(let s=0;s<16;s++){
+    const sp = document.createElement("div");
+
+    sp.className = "spark";
+
+    const sz = 4+Math.random()*5;
+
+    sp.style.width = sz+"px";
+    sp.style.height = sz+"px";
+    sp.style.left = (Math.random()*100)+"%";
+    sp.style.top = (Math.random()*100)+"%";
+
+    sp.style.animationDuration =
+      (2.6+Math.random()*3.2)+"s";
+
+    sp.style.animationDelay =
+      (-Math.random()*4)+"s";
+
     bg.appendChild(sp);
   }
 }
-function confetti(n) {
-  for (let i = 0; i < n; i++) {
-    const c = document.createElement("div"); c.className = "conf";
-    c.style.left = Math.random() * 100 + "vw";
-    c.style.background = COLORS[Math.floor(Math.random() * COLORS.length)];
-    c.style.setProperty("--dx", (Math.random() * 160 - 80) + "px");
-    c.style.animationDuration = (2.4 + Math.random() * 2.4) + "s";
-    c.style.animationDelay = (Math.random() * .6) + "s";
-    c.style.transform = "rotate(" + Math.random() * 360 + "deg)";
-    if (Math.random() > .5) c.style.borderRadius = "50%";
-    document.body.appendChild(c); setTimeout(() => c.remove(), 6000);
+
+function confetti(n){
+  for(let i=0;i<n;i++){
+    const c = document.createElement("div");
+
+    c.className = "conf";
+    c.style.left = Math.random()*100+"vw";
+
+    c.style.background =
+      COLORS[Math.floor(Math.random()*COLORS.length)];
+
+    c.style.setProperty(
+      "--dx",
+      (Math.random()*160-80)+"px"
+    );
+
+    c.style.animationDuration =
+      (2.4+Math.random()*2.4)+"s";
+
+    c.style.animationDelay =
+      (Math.random()*.6)+"s";
+
+    c.style.transform =
+      "rotate("+Math.random()*360+"deg)";
+
+    if(Math.random()>.5){
+      c.style.borderRadius = "50%";
+    }
+
+    document.body.appendChild(c);
+
+    setTimeout(()=>c.remove(),6000);
   }
 }
-function makeHeart() {
-  const h = document.createElement("div"); h.className = "heart";
-  h.textContent = ["♡", "♥", "✧"][Math.floor(Math.random() * 3)];
-  h.style.left = Math.random() * 100 + "vw";
-  h.style.fontSize = (14 + Math.random() * 20) + "px";
-  h.style.animationDuration = (4 + Math.random() * 4) + "s";
-  document.body.appendChild(h); setTimeout(() => h.remove(), 8500);
-}
-function tapHeart(x, y) {
-  const h = document.createElement("div"); h.className = "tapheart";
-  h.textContent = ["♥", "♡", "✨", "💖"][Math.floor(Math.random() * 4)];
-  h.style.left = x + "px"; h.style.top = y + "px";
-  document.body.appendChild(h); setTimeout(() => h.remove(), 950);
+
+function makeHeart(){
+  const h = document.createElement("div");
+
+  h.className = "heart";
+
+  h.textContent = ["♡","♥","✧"][
+    Math.floor(Math.random()*3)
+  ];
+
+  h.style.left = Math.random()*100+"vw";
+
+  h.style.fontSize =
+    (14+Math.random()*20)+"px";
+
+  h.style.animationDuration =
+    (4+Math.random()*4)+"s";
+
+  document.body.appendChild(h);
+
+  setTimeout(()=>h.remove(),8500);
 }
 
-/* ---------- slide ---------- */
-function photoSlide(url, title, desc, label) {
-  const s = document.createElement("section"); s.className = "slide";
-  const inn = document.createElement("div"); inn.className = "in";
-  const pw = document.createElement("div"); pw.className = "pw";
-  const frame = document.createElement("div"); frame.className = "photo";
-  frame.style.setProperty("--rot", (photoCount % 2 ? 2 : -2) + "deg");
-  const img = document.createElement("img"); img.src = url; img.alt = title;
-  img.addEventListener("error", () => { s.remove(); refresh(); });
-  frame.append(img); pw.append(frame);
-  [["-14px", null, "-14px", null], [null, "-14px", null, "-12px"]].forEach((pos, k) => {
-    const st = document.createElement("span"); st.className = "st";
-    st.textContent = STICKERS[(photoCount * 2 + k) % STICKERS.length];
-    if (pos[0]) st.style.top = pos[0]; if (pos[1]) st.style.bottom = pos[1];
-    if (pos[2]) st.style.left = pos[2]; if (pos[3]) st.style.right = pos[3];
-    st.style.animationDelay = (k * .8) + "s"; pw.append(st);
+function tapHeart(x,y){
+  const h = document.createElement("div");
+
+  h.className = "tapheart";
+
+  h.textContent = ["♥","♡","✨","💖"][
+    Math.floor(Math.random()*4)
+  ];
+
+  h.style.left = x+"px";
+  h.style.top = y+"px";
+
+  document.body.appendChild(h);
+
+  setTimeout(()=>h.remove(),950);
+}
+
+/* ========================================
+   MEMBUAT SLIDE FOTO
+======================================== */
+
+function photoSlide(url,title,desc,label){
+  const s = document.createElement("section");
+  s.className = "slide";
+
+  const inn = document.createElement("div");
+  inn.className = "in";
+
+  const pw = document.createElement("div");
+  pw.className = "pw";
+
+  const frame = document.createElement("div");
+  frame.className = "photo";
+
+  frame.style.setProperty(
+    "--rot",
+    (photoCount%2 ? 2 : -2)+"deg"
+  );
+
+  const img = document.createElement("img");
+
+  img.src = url;
+  img.alt = title;
+
+  img.addEventListener("error",()=>{
+    s.remove();
+    refresh();
   });
-  const cap = document.createElement("div"); cap.className = "cap";
-  const num = document.createElement("span"); num.className = "num"; num.textContent = label;
-  const h3 = document.createElement("h3"); h3.textContent = title;
-  const p = document.createElement("p"); p.textContent = desc;
-  cap.append(num, h3, p);
-  inn.append(pw, cap); s.append(inn);
-  surprise.parentNode.insertBefore(s, surprise);
+
+  frame.append(img);
+  pw.append(frame);
+
+  [
+    ["-14px",null,"-14px",null],
+    [null,"-14px",null,"-12px"]
+  ].forEach((pos,k)=>{
+    const st = document.createElement("span");
+
+    st.className = "st";
+
+    st.textContent =
+      STICKERS[(photoCount*2+k)%STICKERS.length];
+
+    if(pos[0]) st.style.top = pos[0];
+    if(pos[1]) st.style.bottom = pos[1];
+    if(pos[2]) st.style.left = pos[2];
+    if(pos[3]) st.style.right = pos[3];
+
+    st.style.animationDelay = (k*.8)+"s";
+
+    pw.append(st);
+  });
+
+  const cap = document.createElement("div");
+  cap.className = "cap";
+
+  const num = document.createElement("span");
+  num.className = "num";
+  num.textContent = label;
+
+  const h3 = document.createElement("h3");
+  h3.textContent = title;
+
+  const p = document.createElement("p");
+  p.textContent = desc;
+
+  cap.append(num,h3,p);
+  inn.append(pw,cap);
+  s.append(inn);
+
+  surprise.parentNode.insertBefore(s,surprise);
+
   photoCount++;
+
   return s;
 }
-function go(n) {
-  if (!dateReady) return;
-  if (!unlocked && n > 1) return;
-  n = Math.max(0, Math.min(slides.length - 1, n));
-  if (n !== 0 && introVid && !introVid.paused) introVid.pause();
-  if (n > 2 && !opened) { opened = true; startMusic(); confetti(70); }
-  idx = n;
-  slides.forEach((s, i) => { s.classList.toggle("active", i === n); s.classList.toggle("before", i < n); });
-  const activeSlide = slides[n];
-  const isEvening = Boolean(activeSlide && activeSlide.dataset.mood === "evening");
-  document.body.classList.toggle("evening-mood", isEvening);
-  if (isEvening) {
-    for (let i = 0; i < 5; i++) setTimeout(makePetal, i * 260);
+
+/* ========================================
+   NAVIGASI SLIDE
+======================================== */
+
+function go(n){
+  if(!dateReady) return;
+  if(!unlocked && n>1) return;
+
+  n = Math.max(0,Math.min(slides.length-1,n));
+
+  if(n!==0 && introVid && !introVid.paused){
+    introVid.pause();
   }
-  fill.style.width = ((n + 1) / slides.length * 100) + "%";
-  count.textContent = (n + 1) + " / " + slides.length;
-  prevBtn.style.visibility = n <= 2 ? "hidden" : "visible";
-  nextBtn.style.visibility = n <= 2 || n === slides.length - 1 ? "hidden" : "visible";
-  if (activeSlide && activeSlide.dataset.confetti) confetti(90);
+
+  if(n>2 && !opened){
+    opened = true;
+    startMusic();
+    confetti(70);
+  }
+
+  idx = n;
+
+  slides.forEach((s,i)=>{
+    s.classList.toggle("active",i===n);
+    s.classList.toggle("before",i<n);
+  });
+
+  const activeSlide = slides[n];
+
+  const isEvening =
+    Boolean(activeSlide && activeSlide.dataset.mood==="evening");
+
+  document.body.classList.toggle("evening-mood",isEvening);
+
+  if(isEvening){
+    for(let i=0;i<5;i++){
+      setTimeout(makePetal,i*260);
+    }
+  }
+
+  fill.style.width =
+    ((n+1)/slides.length*100)+"%";
+
+  count.textContent =
+    (n+1)+" / "+slides.length;
+
+  prevBtn.style.visibility =
+    n<=2 ? "hidden" : "visible";
+
+  nextBtn.style.visibility =
+    n<=2 || n===slides.length-1
+      ? "hidden"
+      : "visible";
+
+  if(activeSlide && activeSlide.dataset.confetti){
+    confetti(90);
+  }
 }
-function refresh() {
+
+function refresh(){
   const cur = slides[idx];
+
   slides = [...document.querySelectorAll(".slide")];
-  go(slides.includes(cur) ? slides.indexOf(cur) : idx);
+
+  const nextIndex =
+    cur && slides.includes(cur)
+      ? slides.indexOf(cur)
+      : Math.min(idx,slides.length-1);
+
+  go(Math.max(0,nextIndex));
 }
+
+/* ========================================
+   MULAI WEBSITE
+======================================== */
 
 makeBalloons();
-PHOTOS.forEach((p, i) => photoSlide(p[0], p[1], p[2], "MOMEN " + String(i + 1).padStart(2, "0")));
+
+PHOTOS.forEach((p,i)=>{
+  photoSlide(
+    p[0],
+    p[1],
+    p[2],
+    "MOMEN "+String(i+1).padStart(2,"0")
+  );
+});
+
 refresh();
 
-/* ---------- tombol video pembuka ---------- */
-document.getElementById("skip-intro").addEventListener("click", () => {
-  if (!dateReady) return;
-  if (introVid) introVid.pause();
+/* ========================================
+   TOMBOL VIDEO
+======================================== */
+
+document.getElementById("skip-intro").addEventListener("click",()=>{
+  if(!dateReady) return;
+
+  if(introVid) introVid.pause();
+
   go(1);
 });
 
-/* ---------- logika teka-teki + animasi mekar bunga ---------- */
+/* ========================================
+   TEKA-TEKI
+======================================== */
+
 const riddleMsg = document.getElementById("riddle-msg");
-document.querySelectorAll("#choices .choice").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    if (!dateReady || blooming) return;
-    if (btn.dataset.correct) {
+
+document.querySelectorAll("#choices .choice").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    if(!dateReady || blooming) return;
+
+    if(btn.dataset.correct){
       btn.classList.add("right");
-      riddleMsg.textContent = "Benar sekali! Bunga-bunga bermekaran untuk Esayanggggg... ♡";
+
+      riddleMsg.textContent =
+        "Benar sekali! Bunga-bunga bermekaran untuk Esayanggggg... ♡";
+
       unlocked = true;
-      playFloralBloom(() => {
+
+      playFloralBloom(()=>{
         confetti(60);
         go(2);
       });
-    } else {
+
+    }else{
       btn.classList.remove("wrong");
+
       void btn.offsetWidth;
+
       btn.classList.add("wrong");
+
       riddleMsg.textContent = btn.dataset.hint;
     }
   });
 });
 
-document.getElementById("open-gift").addEventListener("click", () => {
-  if (!dateReady || blooming) return;
-  playFloralBloom(() => {
+/* ========================================
+   TOMBOL BUKA HADIAH
+======================================== */
+
+document.getElementById("open-gift").addEventListener("click",()=>{
+  if(!dateReady || blooming) return;
+
+  playFloralBloom(()=>{
     go(3);
   });
 });
-prevBtn.addEventListener("click", () => go(idx - 1));
-nextBtn.addEventListener("click", () => go(idx + 1));
-document.getElementById("replay").addEventListener("click", () => {
+
+/* ========================================
+   TOMBOL NAVIGASI
+======================================== */
+
+prevBtn.addEventListener("click",()=>{
+  go(idx-1);
+});
+
+nextBtn.addEventListener("click",()=>{
+  go(idx+1);
+});
+
+/* ========================================
+   ULANGI WEBSITE
+======================================== */
+
+document.getElementById("replay").addEventListener("click",()=>{
   unlocked = false;
-  document.querySelectorAll("#choices .choice").forEach(b => b.classList.remove("right", "wrong"));
-  riddleMsg.textContent = "Pilih jawaban yang paling tepat untuk membuka kunci kadonya ✨";
+
+  document.querySelectorAll("#choices .choice").forEach(b=>{
+    b.classList.remove("right","wrong");
+  });
+
+  riddleMsg.textContent =
+    "Pilih jawaban yang paling tepat untuk membuka kunci kadonya ✨";
+
   go(0);
 });
-document.getElementById("open-secret").addEventListener("click", () => {
-  document.getElementById("secret").classList.add("show");
-  for (let i = 0; i < 8; i++) setTimeout(makePetal, i * 180);
-  confetti(70);
-  for (let i = 0; i < 18; i++) setTimeout(makeHeart, i * 90);
-});
-document.getElementById("app").addEventListener("click", (e) => {
-  if (e.target.closest("button, a, iframe, video")) return;
-  tapHeart(e.clientX, e.clientY);
-  if (!dateReady || idx === 0 || blooming) return;
-  if (idx === 1 && !unlocked) return;
-  go(e.clientX < window.innerWidth * 0.3 ? idx - 1 : idx + 1);
-});
-let sx = null;
-document.getElementById("app").addEventListener("touchstart", (e) => { sx = e.target.closest("iframe, video") ? null : e.touches[0].clientX; }, { passive: true });
-document.getElementById("app").addEventListener("touchend", (e) => {
-  if (sx === null || !dateReady || blooming || idx === 0 || (idx === 1 && !unlocked)) return;
-  const dx = e.changedTouches[0].clientX - sx; sx = null;
-  if (Math.abs(dx) > 60) go(dx < 0 ? idx + 1 : idx - 1);
-}, { passive: true });
-document.addEventListener("keydown", (e) => {
-  if (!dateReady || blooming || idx === 0 || (idx === 1 && !unlocked)) return;
-  if (e.key === "ArrowRight" || e.key === " ") go(idx + 1);
-  if (e.key === "ArrowLeft") go(idx - 1);
-});
-setInterval(() => { if (Math.random() > .45) makeHeart(); }, 1300);
-setInterval(() => {
-  if (document.body.classList.contains("evening-mood") && Math.random() > .35) makePetal();
-}, 1400);
 
-async function loadNew() {
-  if (!window.supabase) return;
-  try {
-    const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    const { data, error } = await client.from("memories")
-      .select("id,title,description,object_path,created_at").order("created_at", { ascending: false });
-    if (error) throw error;
-    (data || []).forEach((item, i) => {
-      const { data: pub } = client.storage.from("memories").getPublicUrl(item.object_path);
-      photoSlide(pub.publicUrl, item.title || "Kenangan Kita", item.description || "", "KENANGAN BARU · " + String(i + 1).padStart(2, "0"));
+/* ========================================
+   PESAN RAHASIA
+======================================== */
+
+document.getElementById("open-secret").addEventListener("click",()=>{
+  document.getElementById("secret").classList.add("show");
+
+  for(let i=0;i<8;i++){
+    setTimeout(makePetal,i*180);
+  }
+
+  confetti(70);
+
+  for(let i=0;i<18;i++){
+    setTimeout(makeHeart,i*90);
+  }
+});
+
+/* ========================================
+   EFEK KLIK LAYAR
+======================================== */
+
+document.getElementById("app").addEventListener("click",e=>{
+  if(e.target.closest("button,a,iframe,video")) return;
+
+  tapHeart(e.clientX,e.clientY);
+
+  if(!dateReady || idx===0 || blooming) return;
+  if(idx===1 && !unlocked) return;
+
+  go(
+    e.clientX < window.innerWidth*.3
+      ? idx-1
+      : idx+1
+  );
+});
+
+/* ========================================
+   GESTURE SWIPE HP
+======================================== */
+
+let sx = null;
+
+document.getElementById("app").addEventListener(
+  "touchstart",
+  e=>{
+    sx = e.target.closest("iframe,video")
+      ? null
+      : e.touches[0].clientX;
+  },
+  {passive:true}
+);
+
+document.getElementById("app").addEventListener(
+  "touchend",
+  e=>{
+    if(
+      sx===null ||
+      !dateReady ||
+      blooming ||
+      idx===0 ||
+      (idx===1 && !unlocked)
+    ) return;
+
+    const dx = e.changedTouches[0].clientX-sx;
+
+    sx = null;
+
+    if(Math.abs(dx)>60){
+      go(dx<0 ? idx+1 : idx-1);
+    }
+  },
+  {passive:true}
+);
+
+/* ========================================
+   NAVIGASI KEYBOARD
+======================================== */
+
+document.addEventListener("keydown",e=>{
+  if(!dateReady || blooming || idx===0 || (idx===1 && !unlocked)){
+    return;
+  }
+
+  if(e.key==="ArrowRight" || e.key===" "){
+    go(idx+1);
+  }
+
+  if(e.key==="ArrowLeft"){
+    go(idx-1);
+  }
+});
+
+/* ========================================
+   ANIMASI HATI DAN KELOPAK OTOMATIS
+======================================== */
+
+setInterval(()=>{
+  if(Math.random()>.45){
+    makeHeart();
+  }
+},1300);
+
+setInterval(()=>{
+  if(
+    document.body.classList.contains("evening-mood") &&
+    Math.random()>.35
+  ){
+    makePetal();
+  }
+},1400);
+
+/* ========================================
+   SUPABASE: MEMUAT FOTO KENANGAN BARU
+======================================== */
+
+async function loadNew(){
+  if(!window.supabase) return;
+
+  try{
+    const client = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
+
+    const {data,error} = await client
+      .from("memories")
+      .select("id,title,description,object_path,created_at")
+      .order("created_at",{ascending:false});
+
+    if(error) throw error;
+
+    (data||[]).forEach((item,i)=>{
+      const {data:pub} = client
+        .storage
+        .from("memories")
+        .getPublicUrl(item.object_path);
+
+      photoSlide(
+        pub.publicUrl,
+        item.title || "Kenangan Kita",
+        item.description || "",
+        "KENANGAN BARU · "+String(i+1).padStart(2,"0")
+      );
     });
+
     refresh();
-  } catch (err) { console.warn("Foto baru belum bisa dimuat:", err); }
+
+  }catch(err){
+    console.warn("Foto baru belum bisa dimuat:",err);
+  }
 }
-window.addEventListener("load", loadNew);
+
+window.addEventListener("load",loadNew);
+
 </script>
+
 <script src="https://www.youtube.com/iframe_api"></script>
 </body>
-</html>
+    </html>
