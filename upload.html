@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f0e7"><meta name="robots" content="noindex,nofollow">
+<title>Tambah Kenangan ♡</title>
+<style>
+:root{--cream:#f7f0e7;--paper:#fffaf4;--ink:#4c3b35;--muted:#907c70;--rose:#b97878;--line:#eadbd0}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,serif;line-height:1.6}
+main{width:min(620px,92%);margin:7vh auto;background:var(--paper);padding:clamp(22px,5vw,42px);border:1px solid var(--line);box-shadow:0 18px 55px #5a40300d}
+h1{font-weight:400;text-align:center}p{color:var(--muted);text-align:center}
+label{display:block;margin:16px 0 6px}input,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:white;font:inherit;color:var(--ink)}
+button{width:100%;padding:14px;border:0;border-radius:30px;background:var(--rose);color:white;font:inherit;cursor:pointer;margin-top:18px}
+button:disabled{opacity:.6;cursor:wait}
+#status{white-space:pre-wrap;text-align:center;margin-top:16px}.small{font-size:12px}
+</style></head>
+<body><main>
+<h1>Tambah Kenangan ♡</h1>
+<p>Unggah foto baru untuk galeri Dimass dan Esayanggggg.</p>
+<form id="upload-form">
+<label for="photos">Pilih foto (bisa beberapa)</label>
+<input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
+<label for="title">Judul foto</label><input id="title" maxlength="80" placeholder="Contoh: Hari paling bahagia" required>
+<label for="description">Cerita singkat</label><textarea id="description" maxlength="300" rows="3" placeholder="Ceritakan kenangan ini..."></textarea>
+<button id="submit" type="submit">Upload Kenangan ♡</button>
+</form><div id="status" role="status"></div>
+<p class="small">Maksimal 8 MB per foto. Link ini bersifat rahasia; jangan bagikan kepada orang lain.</p>
+</main>
+<script>
+const FUNCTION_URL = "https://xzjgziedagdwpzkdeoui.supabase.co/functions/v1/lovegift-upload";
+const uploadToken = new URLSearchParams(location.search).get("key");
+const form = document.getElementById("upload-form");
+const statusBox = document.getElementById("status");
+const submit = document.getElementById("submit");
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!FUNCTION_URL) { statusBox.textContent = "URL fungsi upload belum diisi."; return; }
+  if (!uploadToken) { statusBox.textContent = "Link upload tidak lengkap. Gunakan link khusus yang diberikan."; return; }
+  const files = [...document.getElementById("photos").files];
+  const title = document.getElementById("title").value.trim();
+  const description = document.getElementById("description").value.trim();
+  if (!files.length) return;
+  if (files.some(f => !["image/jpeg","image/png","image/webp"].includes(f.type) || f.size > 8*1024*1024)) {
+    statusBox.textContent = "Gunakan JPG, PNG, atau WEBP. Ukuran maksimal 8 MB per foto."; return;
+  }
+  submit.disabled = true; submit.textContent = "Sedang mengunggah...";
+  let successes = 0;
+  try {
+    for (const file of files) {
+      const body = new FormData();
+      body.append("file", file);
+      body.append("title", title);
+      body.append("description", description);
+      const response = await fetch(FUNCTION_URL, { method:"POST", headers:{"x-upload-token":uploadToken}, body });
+      const result = await response.json().catch(()=>({}));
+      if (!response.ok) throw new Error(result.error || "Upload gagal.");
+      successes++;
+      statusBox.textContent = `Berhasil mengunggah ${successes} dari ${files.length} foto...`;
+    }
+    statusBox.textContent = `Berhasil! ${successes} foto sudah masuk ke galeri. ♡`;
+    form.reset();
+  } catch (error) {
+    statusBox.textContent = `Upload berhenti setelah ${successes} foto. ${error.message}`;
+  } finally {
+    submit.disabled = false; submit.textContent = "Upload Kenangan ♡";
+  }
+});
+</script></body></html>
