@@ -58,6 +58,27 @@ p{margin:0 0 15px;font-size:18px}
 .riddle-msg{min-height:24px;margin-top:14px;font-size:14px;color:var(--rose);font-style:italic}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 
+/* Animasi Mekar Bunga (ala video) */
+.bloom-overlay{position:fixed;inset:0;z-index:35;pointer-events:none;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;background:radial-gradient(circle,rgba(255,235,238,.35) 0%,rgba(247,225,228,.85) 100%);transition:opacity .45s ease,visibility .45s}
+.bloom-overlay.active{opacity:1;visibility:visible}
+.bloom-stage{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.petal-layer{position:absolute;border-radius:50%;transform:scale(0) rotate(0deg);opacity:0;pointer-events:none}
+.bloom-overlay.active .petal-layer{animation:bloomExpand 2.3s cubic-bezier(.22,.85,.28,1) forwards}
+@keyframes bloomExpand{
+  0%{transform:scale(.08) rotate(var(--r0,0deg));opacity:0}
+  25%{opacity:.95}
+  70%{opacity:.92}
+  100%{transform:scale(var(--sc,3.6)) rotate(var(--r1,75deg));opacity:0}
+}
+.bloom-flower{position:absolute;font-size:clamp(42px,10vw,86px);transform:translate(var(--tx,0px),var(--ty,0px)) scale(.15) rotate(var(--rot0,-20deg));opacity:0;filter:drop-shadow(0 8px 18px rgba(184,111,115,.22))}
+.bloom-overlay.active .bloom-flower{animation:flowerBurst 2.2s cubic-bezier(.18,.88,.3,1) var(--del,0s) forwards}
+@keyframes flowerBurst{
+  0%{transform:translate(0,0) scale(.12) rotate(var(--rot0,-20deg));opacity:0}
+  22%{opacity:1}
+  75%{opacity:.95}
+  100%{transform:translate(var(--tx,0px),var(--ty,0px)) scale(var(--fsc,1.45)) rotate(var(--rot1,25deg));opacity:0}
+}
+
 .pw{position:relative;display:inline-block;max-width:100%}
 .photo{background:var(--paper);padding:11px 11px 16px;border:1px solid var(--line);box-shadow:0 18px 46px rgba(90,64,48,.18);display:inline-block;max-width:100%;transform:rotate(var(--rot,-2deg));position:relative;border-radius:4px}
 .photo:before{content:"";position:absolute;top:-12px;left:50%;width:86px;height:22px;transform:translateX(-50%) rotate(-3deg);background:rgba(232,180,160,.72)}
@@ -87,6 +108,11 @@ p{margin:0 0 15px;font-size:18px}
 <div id="app">
   <div class="bg" id="bg"></div>
   <div class="top"><div class="track"><div class="fill" id="fill"></div></div><div class="count" id="count"></div></div>
+
+  <!-- OVERLAY MEKAR BUNGA -->
+  <div class="bloom-overlay" id="bloom-overlay" aria-hidden="true">
+    <div class="bloom-stage" id="bloom-stage"></div>
+  </div>
 
   <!-- SLIDE 0: TEKA-TEKI PEMBUKA -->
   <section class="slide" data-locked="1"><div class="in"><div class="card">
@@ -191,7 +217,9 @@ const COLORS = ["#e8a5a5","#f2c7a8","#f2d388","#c9a9d9","#a9cdb9","#f0b6cf"];
 const surprise = document.getElementById("surprise");
 const fill = document.getElementById("fill"), count = document.getElementById("count");
 const prevBtn = document.getElementById("prev"), nextBtn = document.getElementById("next");
-let slides = [], idx = 0, photoCount = 0, opened = false, unlocked = false;
+const bloomOverlay = document.getElementById("bloom-overlay");
+const bloomStage = document.getElementById("bloom-stage");
+let slides = [], idx = 0, photoCount = 0, opened = false, unlocked = false, blooming = false;
 
 /* ---------- musik (mulai saat hadiah dibuka) ---------- */
 let ytPlayer = null, ytReady = false, wantPlay = false;
@@ -207,6 +235,60 @@ function startMusic() {
   document.getElementById("music").classList.add("show");
   document.getElementById("mlabel").classList.add("show");
   if (ytReady) ytPlayer.playVideo();
+}
+
+/* ---------- animasi mekar bunga ala video ---------- */
+function playFloralBloom(onDone) {
+  if (blooming) return;
+  blooming = true;
+  bloomStage.innerHTML = "";
+
+  const rings = [
+    { size: 220, bg: "radial-gradient(circle, rgba(255,214,224,.95) 20%, rgba(244,172,188,.72) 68%, transparent 74%)", sc: 4.2, r0: "0deg", r1: "65deg", delay: "0s" },
+    { size: 190, bg: "radial-gradient(circle, rgba(255,243,232,.92) 15%, rgba(247,196,204,.68) 70%, transparent 76%)", sc: 4.8, r0: "45deg", r1: "-50deg", delay: ".14s" },
+    { size: 170, bg: "radial-gradient(circle, rgba(235,146,162,.75) 18%, rgba(252,216,222,.52) 72%, transparent 78%)", sc: 5.3, r0: "-30deg", r1: "80deg", delay: ".28s" }
+  ];
+
+  rings.forEach((rg) => {
+    const el = document.createElement("div");
+    el.className = "petal-layer";
+    el.style.width = rg.size + "px";
+    el.style.height = rg.size + "px";
+    el.style.background = rg.bg;
+    el.style.setProperty("--sc", rg.sc);
+    el.style.setProperty("--r0", rg.r0);
+    el.style.setProperty("--r1", rg.r1);
+    el.style.animationDelay = rg.delay;
+    bloomStage.appendChild(el);
+  });
+
+  const flowerIcons = ["🌸", "🌷", "🌹", "🌺", "💐", "💮"];
+  const totalFlowers = 28;
+  for (let i = 0; i < totalFlowers; i++) {
+    const fl = document.createElement("span");
+    fl.className = "bloom-flower";
+    fl.textContent = flowerIcons[i % flowerIcons.length];
+    const angle = (i / totalFlowers) * Math.PI * 2 + (i % 2) * 0.18;
+    const dist = 75 + (i % 4) * 78;
+    const tx = Math.cos(angle) * dist;
+    const ty = Math.sin(angle) * dist;
+    fl.style.setProperty("--tx", tx.toFixed(1) + "px");
+    fl.style.setProperty("--ty", ty.toFixed(1) + "px");
+    fl.style.setProperty("--rot0", ((i % 2 ? -1 : 1) * (15 + i * 7)) + "deg");
+    fl.style.setProperty("--rot1", ((i % 2 ? 1 : -1) * (25 + i * 9)) + "deg");
+    fl.style.setProperty("--fsc", (1.15 + (i % 3) * 0.35).toFixed(2));
+    fl.style.setProperty("--del", ((i % 7) * 0.07).toFixed(2) + "s");
+    bloomStage.appendChild(fl);
+  }
+
+  bloomOverlay.classList.add("active");
+  setTimeout(() => {
+    if (typeof onDone === "function") onDone();
+  }, 950);
+  setTimeout(() => {
+    bloomOverlay.classList.remove("active");
+    blooming = false;
+  }, 2250);
 }
 
 /* ---------- efek ramai ---------- */
@@ -311,16 +393,19 @@ makeBalloons();
 PHOTOS.forEach((p, i) => photoSlide(p[0], p[1], p[2], "MOMEN " + String(i + 1).padStart(2, "0")));
 refresh();
 
-/* ---------- logika teka-teki ---------- */
+/* ---------- logika teka-teki + animasi mekar bunga ---------- */
 const riddleMsg = document.getElementById("riddle-msg");
 document.querySelectorAll("#choices .choice").forEach((btn) => {
   btn.addEventListener("click", () => {
+    if (blooming) return;
     if (btn.dataset.correct) {
       btn.classList.add("right");
-      riddleMsg.textContent = "Benar sekali! Membuka hadiah spesial untuk Esayanggggg... ♡";
+      riddleMsg.textContent = "Benar sekali! Bunga-bunga bermekaran untuk Esayanggggg... ♡";
       unlocked = true;
-      confetti(60);
-      setTimeout(() => go(1), 850);
+      playFloralBloom(() => {
+        confetti(60);
+        go(1);
+      });
     } else {
       btn.classList.remove("wrong");
       void btn.offsetWidth;
@@ -330,7 +415,12 @@ document.querySelectorAll("#choices .choice").forEach((btn) => {
   });
 });
 
-document.getElementById("open-gift").addEventListener("click", () => go(2));
+document.getElementById("open-gift").addEventListener("click", () => {
+  if (blooming) return;
+  playFloralBloom(() => {
+    go(2);
+  });
+});
 prevBtn.addEventListener("click", () => go(idx - 1));
 nextBtn.addEventListener("click", () => go(idx + 1));
 document.getElementById("replay").addEventListener("click", () => {
@@ -347,18 +437,18 @@ document.getElementById("open-secret").addEventListener("click", () => {
 document.getElementById("app").addEventListener("click", (e) => {
   if (e.target.closest("button, a, iframe")) return;
   tapHeart(e.clientX, e.clientY);
-  if (!unlocked) return;
+  if (!unlocked || blooming) return;
   go(e.clientX < window.innerWidth * 0.3 ? idx - 1 : idx + 1);
 });
 let sx = null;
 document.getElementById("app").addEventListener("touchstart", (e) => { sx = e.target.closest("iframe") ? null : e.touches[0].clientX; }, { passive: true });
 document.getElementById("app").addEventListener("touchend", (e) => {
-  if (sx === null || !unlocked) return;
+  if (sx === null || !unlocked || blooming) return;
   const dx = e.changedTouches[0].clientX - sx; sx = null;
   if (Math.abs(dx) > 60) go(dx < 0 ? idx + 1 : idx - 1);
 }, { passive: true });
 document.addEventListener("keydown", (e) => {
-  if (!unlocked) return;
+  if (!unlocked || blooming) return;
   if (e.key === "ArrowRight" || e.key === " ") go(idx + 1);
   if (e.key === "ArrowLeft") go(idx - 1);
 });
