@@ -48,6 +48,9 @@ p{margin:0 0 15px;font-size:18px}
 .btn{display:inline-block;border:1px solid var(--rose);background:linear-gradient(135deg,#c77c80,var(--rose));color:#fff;padding:13px 30px;border-radius:40px;cursor:pointer;margin-top:12px;box-shadow:0 10px 24px rgba(185,120,120,.38);animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 
+/* Video pembuka */
+.intro-video{width:100%;max-height:min(44dvh,380px);border-radius:12px;background:#1c1210;box-shadow:0 12px 28px rgba(90,64,48,.16);margin:8px 0 14px;display:block}
+
 /* Teka-teki */
 .riddle-box{background:rgba(255,248,243,.85);border:1px dashed #d8b3a4;border-radius:10px;padding:18px 20px;margin:16px 0 20px;font-style:italic;color:var(--ink)}
 .choices{display:grid;gap:10px;margin-top:8px}
@@ -114,7 +117,16 @@ p{margin:0 0 15px;font-size:18px}
     <div class="bloom-stage" id="bloom-stage"></div>
   </div>
 
-  <!-- SLIDE 0: TEKA-TEKI PEMBUKA -->
+  <!-- SLIDE 0: VIDEO PEMBUKA DI PALING AWAL -->
+  <section class="slide active" id="video-intro"><div class="in"><div class="card">
+    <div class="kicker">Pembuka spesial untukmu 🎬</div>
+    <h2>Tonton sebentar ya, sayangggg...</h2>
+    <p class="muted small">Ada potongan cerita kecil sebelum kita mulai.</p>
+    <video id="intro-vid" class="intro-video" playsinline controls preload="metadata"></video>
+    <button class="btn" id="skip-intro" type="button">Lanjut ke teka-teki ♡</button>
+  </div></div></section>
+
+  <!-- SLIDE 1: TEKA-TEKI -->
   <section class="slide" data-locked="1"><div class="in"><div class="card">
     <div style="font-size:42px">🔐</div>
     <div class="kicker">Teka-teki kecil sebelum masuk</div>
@@ -132,7 +144,7 @@ p{margin:0 0 15px;font-size:18px}
     <div class="riddle-msg" id="riddle-msg">Pilih jawaban yang paling tepat untuk membuka kunci kadonya ✨</div>
   </div></div></section>
 
-  <!-- SLIDE 1: SAMPUL KADO -->
+  <!-- SLIDE 2: SAMPUL KADO -->
   <section class="slide cover"><div class="in">
     <div class="gift">🎁</div>
     <div class="kicker">Kunci terbuka • Sebuah ruang kecil penuh cinta</div>
@@ -199,6 +211,8 @@ p{margin:0 0 15px;font-size:18px}
 const SUPABASE_URL = "https://xzjgziedagdwpzkdeoui.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_4VZwO5Xvgv0mWzrAuE8hew_iqFHK8Dd";
 const VIDEO_ID = "ZmuI81Ld5cI";
+// Ganti dengan nama lengkap file video di GitHub, contoh: "VID-20261208-WA0175.mp4"
+const INTRO_VIDEO = "VID-20261208-WA0175.mp4";
 const PHOTOS = [
   ["foto01.jpg","Selfie Kita","Di antara begitu banyak pemandangan indah di dunia, senyummu tetap menjadi satu-satunya yang selalu membuat hatiku teduh."],
   ["foto02.jpg","Sore yang Sederhana","Aku jatuh cinta pada momen-momen sederhana seperti ini—tidak perlu mewah, cukup ada kamu di sisi dan segalanya terasa utuh."],
@@ -219,6 +233,9 @@ const fill = document.getElementById("fill"), count = document.getElementById("c
 const prevBtn = document.getElementById("prev"), nextBtn = document.getElementById("next");
 const bloomOverlay = document.getElementById("bloom-overlay");
 const bloomStage = document.getElementById("bloom-stage");
+const introVid = document.getElementById("intro-vid");
+if (introVid && INTRO_VIDEO) introVid.src = INTRO_VIDEO;
+
 let slides = [], idx = 0, photoCount = 0, opened = false, unlocked = false, blooming = false;
 
 /* ---------- musik (mulai saat hadiah dibuka) ---------- */
@@ -372,15 +389,16 @@ function photoSlide(url, title, desc, label) {
   return s;
 }
 function go(n) {
-  if (!unlocked && n > 0) return;
+  if (!unlocked && n > 1) return;
   n = Math.max(0, Math.min(slides.length - 1, n));
-  if (n > 1 && !opened) { opened = true; startMusic(); confetti(70); }
+  if (n !== 0 && introVid && !introVid.paused) introVid.pause();
+  if (n > 2 && !opened) { opened = true; startMusic(); confetti(70); }
   idx = n;
   slides.forEach((s, i) => { s.classList.toggle("active", i === n); s.classList.toggle("before", i < n); });
   fill.style.width = ((n + 1) / slides.length * 100) + "%";
   count.textContent = (n + 1) + " / " + slides.length;
-  prevBtn.style.visibility = n <= 1 ? "hidden" : "visible";
-  nextBtn.style.visibility = n <= 1 || n === slides.length - 1 ? "hidden" : "visible";
+  prevBtn.style.visibility = n <= 2 ? "hidden" : "visible";
+  nextBtn.style.visibility = n <= 2 || n === slides.length - 1 ? "hidden" : "visible";
   if (slides[n] && slides[n].dataset.confetti) confetti(90);
 }
 function refresh() {
@@ -393,6 +411,12 @@ makeBalloons();
 PHOTOS.forEach((p, i) => photoSlide(p[0], p[1], p[2], "MOMEN " + String(i + 1).padStart(2, "0")));
 refresh();
 
+/* ---------- tombol video pembuka ---------- */
+document.getElementById("skip-intro").addEventListener("click", () => {
+  if (introVid) introVid.pause();
+  go(1);
+});
+
 /* ---------- logika teka-teki + animasi mekar bunga ---------- */
 const riddleMsg = document.getElementById("riddle-msg");
 document.querySelectorAll("#choices .choice").forEach((btn) => {
@@ -404,7 +428,7 @@ document.querySelectorAll("#choices .choice").forEach((btn) => {
       unlocked = true;
       playFloralBloom(() => {
         confetti(60);
-        go(1);
+        go(2);
       });
     } else {
       btn.classList.remove("wrong");
@@ -418,7 +442,7 @@ document.querySelectorAll("#choices .choice").forEach((btn) => {
 document.getElementById("open-gift").addEventListener("click", () => {
   if (blooming) return;
   playFloralBloom(() => {
-    go(2);
+    go(3);
   });
 });
 prevBtn.addEventListener("click", () => go(idx - 1));
@@ -435,20 +459,21 @@ document.getElementById("open-secret").addEventListener("click", () => {
   for (let i = 0; i < 18; i++) setTimeout(makeHeart, i * 90);
 });
 document.getElementById("app").addEventListener("click", (e) => {
-  if (e.target.closest("button, a, iframe")) return;
+  if (e.target.closest("button, a, iframe, video")) return;
   tapHeart(e.clientX, e.clientY);
-  if (!unlocked || blooming) return;
+  if (idx === 0 || blooming) return;
+  if (idx === 1 && !unlocked) return;
   go(e.clientX < window.innerWidth * 0.3 ? idx - 1 : idx + 1);
 });
 let sx = null;
-document.getElementById("app").addEventListener("touchstart", (e) => { sx = e.target.closest("iframe") ? null : e.touches[0].clientX; }, { passive: true });
+document.getElementById("app").addEventListener("touchstart", (e) => { sx = e.target.closest("iframe, video") ? null : e.touches[0].clientX; }, { passive: true });
 document.getElementById("app").addEventListener("touchend", (e) => {
-  if (sx === null || !unlocked || blooming) return;
+  if (sx === null || blooming || idx === 0 || (idx === 1 && !unlocked)) return;
   const dx = e.changedTouches[0].clientX - sx; sx = null;
   if (Math.abs(dx) > 60) go(dx < 0 ? idx + 1 : idx - 1);
 }, { passive: true });
 document.addEventListener("keydown", (e) => {
-  if (!unlocked || blooming) return;
+  if (blooming || idx === 0 || (idx === 1 && !unlocked)) return;
   if (e.key === "ArrowRight" || e.key === " ") go(idx + 1);
   if (e.key === "ArrowLeft") go(idx - 1);
 });
