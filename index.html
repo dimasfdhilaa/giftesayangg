@@ -2,139 +2,219 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f7f0e7">
-<title>Untuk Esayanggggg ♡</title>
+<title>Selamat Ulang Tahun, Esayanggggg ♡</title>
 <style>
-:root{--cream:#f7f0e7;--paper:#fffaf4;--ink:#4c3b35;--muted:#907c70;--rose:#b97878;--line:#eadbd0;--gold:#b69a70}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.7}button{font:inherit}
-.wrap{width:min(1080px,90%);margin:auto}.topbar{position:absolute;top:0;left:0;width:100%;padding:22px 5%;display:flex;justify-content:space-between;align-items:center;color:#fff;z-index:2;font-size:13px;letter-spacing:2px}.topbar a{color:inherit;text-decoration:none}
-.hero{min-height:92vh;display:grid;place-items:center;text-align:center;padding:110px 20px 80px;color:#fff;background:linear-gradient(120deg,rgba(43,29,27,.68),rgba(43,29,27,.30)),url('foto05.jpg') center 36%/cover;position:relative}
-.hero:after{content:"";position:absolute;inset:auto 0 0;height:130px;background:linear-gradient(transparent,var(--cream))}
-.eyebrow{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:#f4dcd2}h1{font-size:clamp(42px,8vw,86px);font-weight:400;line-height:1.08;margin:18px 0}.hero p{max-width:560px;margin:0 auto 28px;font-size:17px;color:#fff4ed}.script{font-style:italic;color:#f5d9ce}
-.btn{display:inline-block;border:1px solid #e8cfc2;color:#fff;text-decoration:none;padding:12px 25px;border-radius:40px;background:rgba(255,255,255,.12);cursor:pointer;transition:.25s}.btn:hover{background:#fff;color:var(--ink)}
-section{padding:88px 0}.section-head{text-align:center;margin-bottom:38px}.kicker{font-size:11px;letter-spacing:3px;color:var(--rose);text-transform:uppercase}h2{font-size:clamp(30px,5vw,46px);font-weight:400;margin:8px 0 12px}.section-head p{color:var(--muted);max-width:580px;margin:auto}
-.letter-box{max-width:760px;margin:auto;background:var(--paper);padding:clamp(28px,6vw,60px);border:1px solid var(--line);box-shadow:0 18px 55px #5a40300d;position:relative}.letter-box:before{content:"♡";position:absolute;right:25px;top:10px;color:#d8b7a9;font-size:34px}.letter-box p{font-size:17px}.sign{text-align:right;color:var(--rose);font-style:italic;font-size:21px;margin-top:30px}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}.photo-card{background:var(--paper);border:1px solid var(--line);overflow:hidden;box-shadow:0 10px 35px #5a40300a}.photo-button{display:block;width:100%;height:360px;border:0;padding:0;background:#eee;position:relative;cursor:zoom-in;overflow:hidden}.photo-button img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.photo-button:hover img{transform:scale(1.04)}.zoom{position:absolute;right:15px;bottom:15px;background:#fffdf0dd;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;color:var(--ink)}.photo-copy{padding:18px 22px 24px}.photo-number{font-size:10px;letter-spacing:2px;color:var(--rose)}.photo-copy h3{font-weight:400;font-size:23px;margin:5px 0}.photo-copy p{margin:0;color:var(--muted);font-size:15px}
-.music-card{max-width:650px;margin:auto;text-align:center;background:#fffaf4;border:1px solid var(--line);padding:30px}.music-card p{color:var(--muted)}.video-frame{aspect-ratio:16/9;width:100%;border:0;margin-top:15px}
-.surprise{text-align:center;background:#efe2d7}.surprise-inner{max-width:650px;margin:auto}.surprise-message{display:none;margin:28px auto 0;background:var(--paper);padding:28px;border:1px solid var(--line);font-size:18px}.surprise-message.show{display:block;animation:appear .7s ease}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-footer{text-align:center;padding:35px 15px;color:var(--muted);font-size:13px}.heart{position:fixed;bottom:-30px;color:#c98787;pointer-events:none;z-index:5;animation:floatUp linear forwards}@keyframes floatUp{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
-.lightbox{display:none;position:fixed;inset:0;background:#1f1715ed;z-index:20;align-items:center;justify-content:center;padding:20px}.lightbox.open{display:flex}.lightbox img{max-width:min(90vw,900px);max-height:85vh;object-fit:contain}.close{position:absolute;top:20px;right:25px;color:white;background:none;border:0;font-size:36px;cursor:pointer}
-@media(max-width:680px){.gallery{grid-template-columns:1fr}.photo-button{height:390px}.hero{min-height:82vh}section{padding:65px 0}.topbar{font-size:10px}}
+:root{--cream:#f7f0e7;--paper:#fffaf4;--ink:#4c3b35;--muted:#907c70;--rose:#b97878;--line:#eadbd0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.7}
+button{font:inherit}
+#app{position:fixed;inset:0;user-select:none;-webkit-user-select:none}
+.top{position:absolute;top:0;left:0;right:0;z-index:10;padding:calc(12px + env(safe-area-inset-top)) 16px 0;pointer-events:none}
+.track{height:3px;background:rgba(144,124,112,.28);border-radius:3px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--rose);transition:width .4s}
+.count{margin-top:6px;font-size:11px;letter-spacing:2px;color:var(--muted);text-align:right}
+.slide{position:absolute;inset:0;display:flex;padding:64px 24px calc(96px + env(safe-area-inset-bottom));overflow-y:auto;opacity:0;visibility:hidden;transform:translateX(26px);transition:opacity .45s,transform .45s,visibility .45s}
+.slide.before{transform:translateX(-26px)}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.in{margin:auto;width:100%;max-width:560px;text-align:center}
+.kicker{font-size:11px;letter-spacing:3px;color:var(--rose);text-transform:uppercase}
+h1{font-size:clamp(38px,11vw,72px);font-weight:400;line-height:1.1;margin:16px 0}
+h2{font-size:clamp(28px,7vw,42px);font-weight:400;margin:10px 0 14px;line-height:1.2}
+p{margin:0 0 14px;font-size:18px}
+.muted{color:var(--muted)}
+.script{font-style:italic}
+.sign{text-align:right;color:var(--rose);font-style:italic;font-size:21px;margin-top:22px}
+.card{background:var(--paper);border:1px solid var(--line);box-shadow:0 18px 55px #5a40300d;padding:clamp(24px,6vw,40px)}
+.cover{color:#fff;background:linear-gradient(120deg,rgba(43,29,27,.7),rgba(43,29,27,.38)),url('foto05.jpg') center 36%/cover}
+.cover .kicker{color:#f4dcd2}.cover p{color:#fff4ed}.cover .script{color:#f5d9ce}
+.btn{display:inline-block;border:1px solid var(--rose);background:var(--rose);color:#fff;padding:12px 26px;border-radius:40px;cursor:pointer;margin-top:10px}
+.photo{background:var(--paper);padding:10px;border:1px solid var(--line);box-shadow:0 14px 40px #5a403018;display:inline-block;max-width:100%}
+.photo img{display:block;max-width:100%;max-height:min(52dvh,520px);width:auto;height:auto;object-fit:contain}
+.cap{margin-top:18px}.cap .num{font-size:10px;letter-spacing:2px;color:var(--rose)}.cap h3{font-weight:400;font-size:24px;margin:4px 0}.cap p{font-size:16px;color:var(--muted);margin:0}
+.video{aspect-ratio:16/9;width:100%;border:0;margin-top:12px}
+.secret{display:none;margin-top:22px;background:var(--paper);border:1px solid var(--line);padding:24px;font-size:18px}.secret.show{display:block;animation:appear .7s ease}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.nav{position:absolute;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:0 18px calc(20px + env(safe-area-inset-bottom));pointer-events:none}
+.nav button{pointer-events:auto;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--rose);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 6px 20px #5a403014}
+.hint{position:absolute;left:0;right:0;bottom:calc(32px + env(safe-area-inset-bottom));text-align:center;font-size:12px;letter-spacing:2px;color:var(--muted);opacity:0;transition:opacity .4s;pointer-events:none;z-index:9}.hint.show{opacity:1}
+.heart{position:fixed;bottom:-30px;color:#c98787;pointer-events:none;z-index:20;animation:floatUp linear forwards}
+@keyframes floatUp{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
 </style>
 </head>
 <body>
-<nav class="topbar"><span>DIMASS ♡ ESAYANGGGGG</span><a href="#kenangan">OUR LITTLE STORY ↓</a></nav>
-<header class="hero">
-  <div><div class="eyebrow">A little website, made with love</div><h1>Untuk <span class="script">Esayanggggg</span></h1>
-  <p>Aku mungkin tidak selalu pandai mengungkapkan semuanya lewat kata-kata. Jadi, kali ini aku ingin menyimpan sedikit rasa sayangku di halaman kecil ini.</p>
-  <a class="btn" href="#surat">Buka surat kecilku ♡</a></div>
-</header>
-<main>
-<section id="surat"><div class="wrap"><div class="section-head"><div class="kicker">A letter from me</div><h2>Untuk kamu, sayang.</h2><p>Ada beberapa hal yang ingin aku bilang, meski mungkin tidak akan pernah cukup ditulis dalam satu halaman.</p></div>
-<div class="letter-box">
-<p>Hai, sayangggg.</p>
-<p>Aku cuma mau bilang terima kasih karena sudah hadir dan menjadi bagian dari hari-hariku. Terima kasih untuk setiap tawa, cerita, perhatian, dan hal-hal sederhana yang mungkin terlihat biasa, tetapi selalu punya arti buat aku.</p>
-<p>Aku tahu hubungan bukan tentang hari-hari yang selalu sempurna. Akan ada saat kita lelah, berbeda pendapat, atau belum saling memahami. Tapi aku ingin kita tetap memilih untuk saling mendengarkan, saling menjaga, dan memperbaiki apa pun yang perlu diperbaiki.</p>
-<p>Aku tidak bisa menjanjikan semuanya akan selalu mudah. Namun, aku ingin terus belajar menjadi seseorang yang bisa membuatmu merasa dihargai, didengar, dan disayangi. Semoga kita punya lebih banyak cerita, lebih banyak tawa, dan lebih banyak alasan untuk bersyukur karena dipertemukan.</p>
-<p>Kalau suatu hari kamu merasa kurang disayang, buka lagi halaman ini. Ingat, ada Dimass yang selalu bersyukur pernah dipertemukan dengan kamu.</p>
-<div class="sign">Dengan banyak sayang,<br>Dimass ♡</div>
-</div></div></section>
-<section id="kenangan"><div class="wrap"><div class="section-head"><div class="kicker">Our memories</div><h2>Potongan cerita kita</h2><p>Sepuluh foto, sepuluh cerita kecil, dan satu orang yang selalu ingin aku bahagiakan.</p></div>
-<div class="gallery" id="memories-gallery"><p style="grid-column:1/-1;text-align:center;color:var(--muted)">Memuat kenangan...</p></div></div></section>
-<section id="musik"><div class="wrap"><div class="section-head"><div class="kicker">Our song</div><h2>Putar lagu ini</h2><p>Temani sebentar waktu kamu membaca halaman kecil dariku.</p></div>
-<div class="music-card"><div style="font-size:34px;color:#b97878">♫</div><strong>Lagu untuk Esayanggggg</strong><p>Tekan play untuk mendengarkan.</p><iframe class="video-frame" src="https://www.youtube.com/embed/pPPQHwF9F_I?rel=0" title="Lagu untuk Esayanggggg" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-</div></section>
-<section class="surprise" id="surprise"><div class="wrap surprise-inner"><div class="kicker">One little surprise</div><h2>Ada satu hal lagi...</h2><p>Aku menyimpan satu pesan kecil khusus buat kamu. Coba tekan tombol di bawah ini.</p><button class="btn" style="background:#b97878;color:white;border-color:#b97878" onclick="revealSurprise()">Buka kejutanmu ♡</button>
-<div class="surprise-message" id="secret"><strong>Esayanggggg,</strong><br>Kalau aku boleh mengulang satu hal, aku tetap ingin bertemu kamu dan mengenalmu lagi. Bukan karena perjalanan kita selalu mudah, tetapi karena kamu adalah seseorang yang ingin terus aku perjuangkan. Jangan lupa bahagia, ya. Aku sayang kamu. ♡<br><span class="sign">— Dimass</span></div></div></section>
-</main>
-<footer>Dibuat dengan sepenuh hati oleh Dimass untuk Esayanggggg · ♡</footer>
-<div class="lightbox" id="lightbox" onclick="closeLightbox(event)"><button class="close" aria-label="Tutup" onclick="closeLightbox(event)">×</button><img id="lightbox-img" src="" alt="Foto kenangan"></div>
-<script>
-function revealSurprise(){document.getElementById('secret').classList.add('show');for(let i=0;i<18;i++)setTimeout(makeHeart,i*90)}
-function makeHeart(){const h=document.createElement('div');h.className='heart';h.textContent=['♡','♥','✧'][Math.floor(Math.random()*3)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*20)+'px';h.style.animationDuration=(4+Math.random()*4)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),8500)}
-setInterval(()=>{if(Math.random()>.45)makeHeart()},1300);
-function openLightbox(src,title){document.getElementById('lightbox-img').src=src;document.getElementById('lightbox-img').alt=title;document.getElementById('lightbox').classList.add('open')}
-function closeLightbox(e){if(e.target.id==='lightbox'||e.target.className==='close')document.getElementById('lightbox').classList.remove('open')}
-</script>
+<div id="app">
+  <div class="top"><div class="track"><div class="fill" id="fill"></div></div><div class="count" id="count"></div></div>
 
-<!-- LOVEGIFT-SUPABASE:START -->
+  <section class="slide cover"><div class="in">
+    <div class="kicker">Happy Birthday</div>
+    <h1>Selamat Ulang Tahun,<br><span class="script">Esayanggggg</span></h1>
+    <p>Aku mungkin tidak selalu pandai mengungkapkan semuanya lewat kata-kata. Jadi hari ini, aku menyimpan sedikit rasa sayangku di halaman kecil ini.</p>
+  </div></section>
+
+  <section class="slide"><div class="in"><div class="card">
+    <div class="kicker">A letter from me</div>
+    <h2>Untuk kamu, sayang.</h2>
+    <p>Hai, sayangggg.</p>
+    <p>Hari ini hari spesialmu, dan aku ingin jadi salah satu orang yang pertama bilang: selamat ulang tahun. ♡</p>
+  </div></div></section>
+
+  <section class="slide"><div class="in"><div class="card">
+    <p>Terima kasih sudah hadir dan menjadi bagian dari hari-hariku. Terima kasih untuk setiap tawa, cerita, perhatian, dan hal-hal sederhana yang mungkin terlihat biasa, tetapi selalu punya arti buat aku.</p>
+  </div></div></section>
+
+  <section class="slide"><div class="in"><div class="card">
+    <p>Aku tahu hubungan bukan tentang hari-hari yang selalu sempurna. Akan ada saat kita lelah atau belum saling memahami. Tapi aku ingin kita tetap memilih untuk saling mendengarkan, saling menjaga, dan memperbaiki apa pun yang perlu diperbaiki.</p>
+  </div></div></section>
+
+  <section class="slide"><div class="in"><div class="card">
+    <p>Di usia barumu, semoga kamu selalu sehat, bahagia, dan dikelilingi hal-hal baik. Semoga satu per satu impianmu terwujud, dan semoga aku boleh terus ada di sampingmu untuk melihatnya.</p>
+    <p>Kalau suatu hari kamu merasa kurang disayang, buka lagi halaman ini. Ingat, ada Dimass yang selalu bersyukur pernah dipertemukan dengan kamu.</p>
+    <div class="sign">Dengan banyak sayang,<br>Dimass ♡</div>
+  </div></div></section>
+
+  <section class="slide"><div class="in">
+    <div class="kicker">Our song</div>
+    <h2>Lagu untuk hari spesialmu</h2>
+    <p class="muted" style="font-size:16px">Tekan play dulu, lalu ketuk tombol ‹ › di bawah untuk lanjut.</p>
+    <iframe class="video" src="https://www.youtube.com/embed/pPPQHwF9F_I?rel=0" title="Lagu untuk Esayanggggg" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div></section>
+
+  <section class="slide"><div class="in">
+    <div class="kicker">Our memories</div>
+    <h2>Potongan cerita kita</h2>
+    <p class="muted">Foto demi foto, cerita kecil demi cerita kecil, dan satu orang yang selalu ingin aku bahagiakan.</p>
+  </div></section>
+
+  <!-- slide foto disisipkan di sini oleh JavaScript -->
+
+  <section class="slide" id="surprise"><div class="in">
+    <div class="kicker">One little surprise</div>
+    <h2>Ada satu hal lagi...</h2>
+    <p class="muted">Aku menyimpan satu pesan kecil khusus buat kamu. Coba tekan tombol di bawah ini.</p>
+    <button class="btn" id="open-secret" type="button">Buka kejutanmu ♡</button>
+    <div class="secret" id="secret"><strong>Esayanggggg,</strong><br>Kalau aku boleh mengulang satu hal, aku tetap ingin bertemu kamu dan mengenalmu lagi. Bukan karena perjalanan kita selalu mudah, tetapi karena kamu adalah seseorang yang ingin terus aku perjuangkan. Jangan lupa bahagia, ya. Aku sayang kamu. ♡<div class="sign">— Dimass</div></div>
+  </div></section>
+
+  <section class="slide"><div class="in">
+    <div class="kicker">The end, for now</div>
+    <h1 style="font-size:clamp(34px,9vw,60px)">Selamat ulang tahun, <span class="script">sayang</span> ♡</h1>
+    <p class="muted">Semoga hari ini penuh senyum dan tawa.</p>
+    <button class="btn" id="replay" type="button">Ulangi dari awal</button>
+  </div></section>
+
+  <div class="hint" id="hint">KETUK LAYAR UNTUK LANJUT</div>
+  <div class="nav"><button id="prev" type="button" aria-label="Sebelumnya">‹</button><button id="next" type="button" aria-label="Berikutnya">›</button></div>
+</div>
+
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* Anon/publishable key aman di frontend selama RLS aktif. JANGAN pakai service role key. */
 const SUPABASE_URL = "https://xzjgziedagdwpzkdeoui.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_4VZwO5Xvgv0mWzrAuE8hew_iqFHK8Dd";
-const LEGACY_PHOTOS = [{"url": "foto01.jpg", "title": "Selfie Kita", "description": "Di antara banyak hal yang bisa kulihat, senyummu tetap jadi salah satu pemandangan favoritku."}, {"url": "foto02.jpg", "title": "Sore yang Sederhana", "description": "Aku suka momen sederhana seperti ini. Tidak harus pergi jauh atau melakukan hal istimewa, selama ada kamu, semuanya terasa berarti."}, {"url": "foto03.jpg", "title": "Senyum Kecil", "description": "Semoga aku selalu punya alasan untuk tersenyum, dan salah satu alasan terbesarku adalah kamu."}, {"url": "foto04.jpg", "title": "Photobox Pertama", "description": "Kita mungkin punya banyak tingkah lucu, tapi justru hal-hal kecil seperti ini yang ingin kusimpan lama."}, {"url": "foto05.jpg", "title": "Dekat denganmu", "description": "Kalau boleh memilih tempat ternyaman, aku ingin selalu berada di dekatmu."}, {"url": "foto06.jpg", "title": "Manis dengan Caramu", "description": "Ada banyak hal indah di dunia ini, tetapi melihatmu bahagia selalu punya tempat tersendiri di hatiku."}, {"url": "foto07.jpg", "title": "Dunia Kecil Kita", "description": "Kita tidak harus selalu sempurna. Cukup saling menggenggam, saling memahami, dan terus belajar bersama."}, {"url": "foto08.jpg", "title": "Paling Gemas", "description": "Aku ingin tetap punya banyak cerita konyol bersamamu, bahkan ketika waktu terus berjalan."}, {"url": "foto09.jpg", "title": "Malam yang Hangat", "description": "Di bawah lampu malam sekalipun, kamu tetap punya cara sendiri untuk membuat hariku terasa hangat."}, {"url": "foto10.jpg", "title": "Satu Cerita Lagi", "description": "Satu foto mungkin hanya beberapa detik, tetapi kenangan bersamamu ingin kusimpan selama mungkin."}];
+const PHOTOS = [
+  ["foto01.jpg","Selfie Kita","Di antara banyak hal yang bisa kulihat, senyummu tetap jadi salah satu pemandangan favoritku."],
+  ["foto02.jpg","Sore yang Sederhana","Aku suka momen sederhana seperti ini. Tidak harus pergi jauh atau melakukan hal istimewa, selama ada kamu, semuanya terasa berarti."],
+  ["foto03.jpg","Senyum Kecil","Semoga aku selalu punya alasan untuk tersenyum, dan salah satu alasan terbesarku adalah kamu."],
+  ["foto04.jpg","Photobox Pertama","Kita mungkin punya banyak tingkah lucu, tapi justru hal-hal kecil seperti ini yang ingin kusimpan lama."],
+  ["foto05.jpg","Dekat denganmu","Kalau boleh memilih tempat ternyaman, aku ingin selalu berada di dekatmu."],
+  ["foto06.jpg","Manis dengan Caramu","Ada banyak hal indah di dunia ini, tetapi melihatmu bahagia selalu punya tempat tersendiri di hatiku."],
+  ["foto07.jpg","Dunia Kecil Kita","Kita tidak harus selalu sempurna. Cukup saling menggenggam, saling memahami, dan terus belajar bersama."],
+  ["foto08.jpg","Paling Gemas","Aku ingin tetap punya banyak cerita konyol bersamamu, bahkan ketika waktu terus berjalan."],
+  ["foto09.jpg","Malam yang Hangat","Di bawah lampu malam sekalipun, kamu tetap punya cara sendiri untuk membuat hariku terasa hangat."],
+  ["foto10.jpg","Satu Cerita Lagi","Satu foto mungkin hanya beberapa detik, tetapi kenangan bersamamu ingin kusimpan selama mungkin."]
+];
 
-function getSupabaseClient() {
-  if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !window.supabase) return null;
-  try { return window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }
-  catch (e) { console.warn("Supabase tidak aktif:", e); return null; }
+const surprise = document.getElementById("surprise");
+const fill = document.getElementById("fill"), count = document.getElementById("count");
+const prevBtn = document.getElementById("prev"), nextBtn = document.getElementById("next");
+const hint = document.getElementById("hint");
+let slides = [], idx = 0;
+
+function photoSlide(url, title, desc, label) {
+  const s = document.createElement("section"); s.className = "slide";
+  const inn = document.createElement("div"); inn.className = "in";
+  const frame = document.createElement("div"); frame.className = "photo";
+  const img = document.createElement("img"); img.src = url; img.alt = title;
+  img.addEventListener("error", () => { s.remove(); refresh(); });
+  frame.append(img);
+  const cap = document.createElement("div"); cap.className = "cap";
+  const num = document.createElement("span"); num.className = "num"; num.textContent = label;
+  const h3 = document.createElement("h3"); h3.textContent = title;
+  const p = document.createElement("p"); p.textContent = desc;
+  cap.append(num, h3, p);
+  inn.append(frame, cap); s.append(inn);
+  surprise.parentNode.insertBefore(s, surprise);
+  return s;
 }
 
-function buildCard(item, i) {
-  const article = document.createElement("article");
-  article.className = "photo-card";
-  const button = document.createElement("button");
-  button.className = "photo-button";
-  button.type = "button";
-  button.setAttribute("aria-label", "Lihat " + item.title);
-  button.addEventListener("click", () => {
-    if (typeof openLightbox === "function") openLightbox(item.url, item.title);
-  });
-  const img = document.createElement("img");
-  img.src = item.url; img.alt = item.title; img.loading = "lazy";
-  img.addEventListener("error", () => article.remove());
-  const zoom = document.createElement("span"); zoom.className = "zoom"; zoom.textContent = "＋";
-  button.append(img, zoom);
-  const copy = document.createElement("div"); copy.className = "photo-copy";
-  const num = document.createElement("span"); num.className = "photo-number";
-  num.textContent = item.label + " · " + String(i + 1).padStart(2, "0");
-  const h3 = document.createElement("h3"); h3.textContent = item.title;
-  const p = document.createElement("p"); p.textContent = item.description;
-  copy.append(num, h3, p);
-  article.append(button, copy);
-  return article;
+function go(n) {
+  n = Math.max(0, Math.min(slides.length - 1, n)); idx = n;
+  slides.forEach((s, i) => { s.classList.toggle("active", i === n); s.classList.toggle("before", i < n); });
+  fill.style.width = ((n + 1) / slides.length * 100) + "%";
+  count.textContent = (n + 1) + " / " + slides.length;
+  prevBtn.style.visibility = n === 0 ? "hidden" : "visible";
+  nextBtn.style.visibility = n === slides.length - 1 ? "hidden" : "visible";
+  hint.classList.toggle("show", n === 0);
+}
+function refresh() {
+  const cur = slides[idx];
+  slides = [...document.querySelectorAll(".slide")];
+  go(slides.includes(cur) ? slides.indexOf(cur) : idx);
 }
 
-async function loadMemories() {
-  const gallery = document.getElementById("memories-gallery");
-  if (!gallery) return;
-  const cards = LEGACY_PHOTOS.map(p => ({ ...p, label: "MOMEN" }));
+PHOTOS.forEach((p, i) => photoSlide(p[0], p[1], p[2], "MOMEN " + String(i + 1).padStart(2, "0")));
+refresh();
 
-  const client = getSupabaseClient();
-  if (client) {
-    try {
-      const { data, error } = await client
-        .from("memories")
-        .select("id,title,description,object_path,created_at")
-        .order("created_at", { ascending: false });
-      if (error) throw error;
-      for (const item of (data || [])) {
-        const { data: pub } = client.storage.from("memories").getPublicUrl(item.object_path);
-        cards.push({
-          url: pub.publicUrl,
-          title: item.title || "Kenangan Kita",
-          description: item.description || "",
-          label: "KENANGAN BARU"
-        });
-      }
-    } catch (err) {
-      console.warn("Foto baru dari Supabase belum bisa dimuat:", err);
-    }
-  }
+prevBtn.addEventListener("click", () => go(idx - 1));
+nextBtn.addEventListener("click", () => go(idx + 1));
+document.getElementById("replay").addEventListener("click", () => go(0));
+document.getElementById("open-secret").addEventListener("click", () => {
+  document.getElementById("secret").classList.add("show");
+  for (let i = 0; i < 18; i++) setTimeout(makeHeart, i * 90);
+});
+document.getElementById("app").addEventListener("click", (e) => {
+  if (e.target.closest("button, a, iframe")) return;
+  go(e.clientX < window.innerWidth * 0.3 ? idx - 1 : idx + 1);
+});
+let sx = null;
+document.getElementById("app").addEventListener("touchstart", (e) => { sx = e.target.closest("iframe") ? null : e.touches[0].clientX; }, { passive: true });
+document.getElementById("app").addEventListener("touchend", (e) => {
+  if (sx === null) return;
+  const dx = e.changedTouches[0].clientX - sx; sx = null;
+  if (Math.abs(dx) > 60) go(dx < 0 ? idx + 1 : idx - 1);
+}, { passive: true });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight" || e.key === " ") go(idx + 1);
+  if (e.key === "ArrowLeft") go(idx - 1);
+});
 
-  gallery.innerHTML = "";
-  if (!cards.length) {
-    gallery.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--muted)">Belum ada foto kenangan.</p>';
-    return;
-  }
-  cards.forEach((item, i) => gallery.append(buildCard(item, i)));
+function makeHeart() {
+  const h = document.createElement("div"); h.className = "heart";
+  h.textContent = ["♡", "♥", "✧"][Math.floor(Math.random() * 3)];
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.fontSize = (14 + Math.random() * 20) + "px";
+  h.style.animationDuration = (4 + Math.random() * 4) + "s";
+  document.body.appendChild(h); setTimeout(() => h.remove(), 8500);
 }
-/* Skrip ini berada di akhir <body>, jadi DOMContentLoaded bisa saja sudah lewat. */
-if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loadMemories);
-else loadMemories();
+setInterval(() => { if (Math.random() > .45) makeHeart(); }, 1300);
+
+async function loadNew() {
+  if (!window.supabase) return;
+  try {
+    const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const { data, error } = await client.from("memories")
+      .select("id,title,description,object_path,created_at").order("created_at", { ascending: false });
+    if (error) throw error;
+    (data || []).forEach((item, i) => {
+      const { data: pub } = client.storage.from("memories").getPublicUrl(item.object_path);
+      photoSlide(pub.publicUrl, item.title || "Kenangan Kita", item.description || "", "KENANGAN BARU · " + String(i + 1).padStart(2, "0"));
+    });
+    refresh();
+  } catch (err) { console.warn("Foto baru belum bisa dimuat:", err); }
+}
+window.addEventListener("load", loadNew);
 </script>
-<!-- LOVEGIFT-SUPABASE:END -->
-
-</body></html>
+</body>
+</html>
