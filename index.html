@@ -9,60 +9,91 @@
 :root{--cream:#f7f0e7;--paper:#fffaf4;--ink:#4c3b35;--muted:#907c70;--rose:#b97878;--line:#eadbd0}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden}
-body{background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.7}
+body{background:radial-gradient(circle at 15% 10%,#fde8dd 0,transparent 45%),radial-gradient(circle at 90% 85%,#f3dfe6 0,transparent 45%),var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.7}
 button{font:inherit}
 #app{position:fixed;inset:0;user-select:none;-webkit-user-select:none}
+.bg{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.balloon{position:absolute;bottom:-90px;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;opacity:.5;animation:rise linear infinite}
+.balloon:after{content:"";position:absolute;left:50%;top:100%;width:1px;height:46px;background:rgba(120,90,80,.35)}
+@keyframes rise{to{transform:translate(var(--sway),-120vh)}}
 .top{position:absolute;top:0;left:0;right:0;z-index:10;padding:calc(12px + env(safe-area-inset-top)) 16px 0;pointer-events:none}
-.track{height:3px;background:rgba(144,124,112,.28);border-radius:3px;overflow:hidden}
-.fill{height:100%;width:0;background:var(--rose);transition:width .4s}
+.track{height:4px;background:rgba(144,124,112,.25);border-radius:4px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#e8b4a0,var(--rose));transition:width .4s}
 .count{margin-top:6px;font-size:11px;letter-spacing:2px;color:var(--muted);text-align:right}
-.slide{position:absolute;inset:0;display:flex;padding:64px 24px calc(96px + env(safe-area-inset-bottom));overflow-y:auto;opacity:0;visibility:hidden;transform:translateX(26px);transition:opacity .45s,transform .45s,visibility .45s}
-.slide.before{transform:translateX(-26px)}
+.slide{position:absolute;inset:0;z-index:1;display:flex;padding:64px 24px calc(150px + env(safe-area-inset-bottom));overflow-y:auto;opacity:0;visibility:hidden;transform:translateX(26px) scale(.98);transition:opacity .5s,transform .5s,visibility .5s}
+.slide.before{transform:translateX(-26px) scale(.98)}
 .slide.active{opacity:1;visibility:visible;transform:none}
 .in{margin:auto;width:100%;max-width:560px;text-align:center}
+.slide.active .in>*,.slide.active .card>*{animation:fadeUp .75s both}
+.slide.active .in>*:nth-child(2),.slide.active .card>*:nth-child(2){animation-delay:.12s}
+.slide.active .in>*:nth-child(3),.slide.active .card>*:nth-child(3){animation-delay:.24s}
+.slide.active .in>*:nth-child(4),.slide.active .card>*:nth-child(4){animation-delay:.36s}
+.slide.active .in>*:nth-child(5),.slide.active .card>*:nth-child(5){animation-delay:.48s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .kicker{font-size:11px;letter-spacing:3px;color:var(--rose);text-transform:uppercase}
-h1{font-size:clamp(38px,11vw,72px);font-weight:400;line-height:1.1;margin:16px 0}
+h1{font-size:clamp(36px,10.5vw,70px);font-weight:400;line-height:1.1;margin:14px 0}
 h2{font-size:clamp(28px,7vw,42px);font-weight:400;margin:10px 0 14px;line-height:1.2}
 p{margin:0 0 14px;font-size:18px}
-.muted{color:var(--muted)}
+.muted{color:var(--muted)}.small{font-size:14px}
 .script{font-style:italic}
 .sign{text-align:right;color:var(--rose);font-style:italic;font-size:21px;margin-top:22px}
-.card{background:var(--paper);border:1px solid var(--line);box-shadow:0 18px 55px #5a40300d;padding:clamp(24px,6vw,40px)}
-.cover{color:#fff;background:linear-gradient(120deg,rgba(43,29,27,.7),rgba(43,29,27,.38)),url('foto05.jpg') center 36%/cover}
+.card{position:relative;background:var(--paper);border:1px solid var(--line);box-shadow:0 18px 55px #5a40301a;padding:clamp(24px,6vw,40px);border-radius:6px}
+.card:before{content:"♡";position:absolute;right:16px;top:6px;color:#d8b7a9;font-size:28px}
+.cover{color:#fff;background:linear-gradient(120deg,rgba(43,29,27,.72),rgba(43,29,27,.4)),url('foto05.jpg') center 36%/cover}
 .cover .kicker{color:#f4dcd2}.cover p{color:#fff4ed}.cover .script{color:#f5d9ce}
-.btn{display:inline-block;border:1px solid var(--rose);background:var(--rose);color:#fff;padding:12px 26px;border-radius:40px;cursor:pointer;margin-top:10px}
-.photo{background:var(--paper);padding:10px;border:1px solid var(--line);box-shadow:0 14px 40px #5a403018;display:inline-block;max-width:100%}
-.photo img{display:block;max-width:100%;max-height:min(52dvh,520px);width:auto;height:auto;object-fit:contain}
-.cap{margin-top:18px}.cap .num{font-size:10px;letter-spacing:2px;color:var(--rose)}.cap h3{font-weight:400;font-size:24px;margin:4px 0}.cap p{font-size:16px;color:var(--muted);margin:0}
-.video{aspect-ratio:16/9;width:100%;border:0;margin-top:12px}
-.secret{display:none;margin-top:22px;background:var(--paper);border:1px solid var(--line);padding:24px;font-size:18px}.secret.show{display:block;animation:appear .7s ease}
-@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.nav{position:absolute;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:0 18px calc(20px + env(safe-area-inset-bottom));pointer-events:none}
-.nav button{pointer-events:auto;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--rose);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 6px 20px #5a403014}
-.hint{position:absolute;left:0;right:0;bottom:calc(32px + env(safe-area-inset-bottom));text-align:center;font-size:12px;letter-spacing:2px;color:var(--muted);opacity:0;transition:opacity .4s;pointer-events:none;z-index:9}.hint.show{opacity:1}
-.heart{position:fixed;bottom:-30px;color:#c98787;pointer-events:none;z-index:20;animation:floatUp linear forwards}
+.gift{font-size:64px;display:inline-block;animation:bounce 1.4s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+.btn{display:inline-block;border:1px solid var(--rose);background:var(--rose);color:#fff;padding:13px 28px;border-radius:40px;cursor:pointer;margin-top:10px;box-shadow:0 8px 22px #b9787855;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.pw{position:relative;display:inline-block;max-width:100%}
+.photo{background:var(--paper);padding:10px 10px 14px;border:1px solid var(--line);box-shadow:0 16px 44px #5a403026;display:inline-block;max-width:100%;transform:rotate(var(--rot,-2deg));position:relative}
+.photo:before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:22px;transform:translateX(-50%) rotate(-3deg);background:rgba(232,180,160,.65)}
+.photo img{display:block;max-width:100%;max-height:min(44dvh,440px);width:auto;height:auto;object-fit:contain}
+.st{position:absolute;font-size:30px;animation:floaty 3s ease-in-out infinite;z-index:2}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-9px) rotate(8deg)}}
+.cap{margin-top:20px}.cap .num{font-size:10px;letter-spacing:2px;color:var(--rose)}.cap h3{font-weight:400;font-size:24px;margin:4px 0}.cap p{font-size:16px;color:var(--muted);margin:0}
+.secret{display:none;margin-top:22px;background:var(--paper);border:1px solid var(--line);padding:24px;font-size:18px}.secret.show{display:block}
+.nav{position:absolute;left:0;right:0;bottom:0;z-index:12;display:flex;justify-content:space-between;align-items:center;padding:0 18px calc(20px + env(safe-area-inset-bottom));pointer-events:none}
+.nav button{pointer-events:auto;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--rose);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 6px 20px #5a403018}
+.music{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:11;width:200px;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 8px 26px #5a403033;opacity:0;pointer-events:none;transition:opacity .6s}
+.music.show{opacity:1;pointer-events:auto}
+.music iframe{display:block;width:200px;height:113px;border:0}
+.mlabel{position:absolute;left:0;right:0;bottom:calc(14px + 118px + env(safe-area-inset-bottom));text-align:center;font-size:11px;letter-spacing:2px;color:var(--muted);opacity:0;transition:opacity .6s;pointer-events:none;z-index:11}
+.mlabel.show{opacity:1}
+.heart,.tapheart{position:fixed;pointer-events:none;z-index:30;color:#c98787}
+.heart{bottom:-30px;animation:floatUp linear forwards}
 @keyframes floatUp{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+.tapheart{animation:pop .9s ease-out forwards;font-size:22px}
+@keyframes pop{from{transform:translate(-50%,-50%) scale(.6);opacity:1}to{transform:translate(-50%,-130px) scale(1.5);opacity:0}}
+.conf{position:fixed;top:-20px;width:9px;height:15px;z-index:40;pointer-events:none;animation:confFall linear forwards}
+@keyframes confFall{to{transform:translate3d(var(--dx),112vh,0) rotate(720deg);opacity:.9}}
+@media(max-width:360px){.music,.music iframe{width:176px}.music iframe{height:99px}.mlabel{bottom:calc(14px + 104px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
 <div id="app">
+  <div class="bg" id="bg"></div>
   <div class="top"><div class="track"><div class="fill" id="fill"></div></div><div class="count" id="count"></div></div>
 
   <section class="slide cover"><div class="in">
-    <div class="kicker">Happy Birthday</div>
-    <h1>Selamat Ulang Tahun,<br><span class="script">Esayanggggg</span></h1>
+    <div class="gift">🎁</div>
+    <div class="kicker">Ada hadiah kecil buat kamu</div>
+    <h1>Selamat Ulang Tahun,<br><span class="script">Esayanggggg</span> 🎂</h1>
     <p>Aku mungkin tidak selalu pandai mengungkapkan semuanya lewat kata-kata. Jadi hari ini, aku menyimpan sedikit rasa sayangku di halaman kecil ini.</p>
+    <button class="btn" id="open-gift" type="button">Buka hadiahnya ♡</button>
+    <p class="small" style="margin-top:16px">Nyalakan suara HP-mu ya 🔊</p>
   </div></section>
 
   <section class="slide"><div class="in"><div class="card">
-    <div class="kicker">A letter from me</div>
+    <div class="kicker">A letter from me 💌</div>
     <h2>Untuk kamu, sayang.</h2>
     <p>Hai, sayangggg.</p>
     <p>Hari ini hari spesialmu, dan aku ingin jadi salah satu orang yang pertama bilang: selamat ulang tahun. ♡</p>
+    <p class="muted small">(ketuk layar untuk lanjut)</p>
   </div></div></section>
 
   <section class="slide"><div class="in"><div class="card">
-    <p>Terima kasih sudah hadir dan menjadi bagian dari hari-hariku. Terima kasih untuk setiap tawa, cerita, perhatian, dan hal-hal sederhana yang mungkin terlihat biasa, tetapi selalu punya arti buat aku.</p>
+    <p>Terima kasih sudah hadir dan menjadi bagian dari hari-hariku. Terima kasih untuk setiap tawa, cerita, perhatian, dan hal-hal sederhana yang mungkin terlihat biasa, tetapi selalu punya arti buat aku. ✨</p>
   </div></div></section>
 
   <section class="slide"><div class="in"><div class="card">
@@ -70,19 +101,13 @@ p{margin:0 0 14px;font-size:18px}
   </div></div></section>
 
   <section class="slide"><div class="in"><div class="card">
-    <p>Di usia barumu, semoga kamu selalu sehat, bahagia, dan dikelilingi hal-hal baik. Semoga satu per satu impianmu terwujud, dan semoga aku boleh terus ada di sampingmu untuk melihatnya.</p>
+    <p>Di usia barumu, semoga kamu selalu sehat, bahagia, dan dikelilingi hal-hal baik. Semoga satu per satu impianmu terwujud, dan semoga aku boleh terus ada di sampingmu untuk melihatnya. 🌸</p>
     <p>Kalau suatu hari kamu merasa kurang disayang, buka lagi halaman ini. Ingat, ada Dimass yang selalu bersyukur pernah dipertemukan dengan kamu.</p>
     <div class="sign">Dengan banyak sayang,<br>Dimass ♡</div>
   </div></div></section>
 
   <section class="slide"><div class="in">
-    <div class="kicker">Our song</div>
-    <h2>Lagu untuk hari spesialmu</h2>
-    <p class="muted" style="font-size:16px">Tekan play dulu, lalu ketuk tombol ‹ › di bawah untuk lanjut.</p>
-    <iframe class="video" src="https://www.youtube.com/embed/pPPQHwF9F_I?rel=0" title="Lagu untuk Esayanggggg" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-  </div></section>
-
-  <section class="slide"><div class="in">
+    <div style="font-size:48px">📸</div>
     <div class="kicker">Our memories</div>
     <h2>Potongan cerita kita</h2>
     <p class="muted">Foto demi foto, cerita kecil demi cerita kecil, dan satu orang yang selalu ingin aku bahagiakan.</p>
@@ -91,6 +116,7 @@ p{margin:0 0 14px;font-size:18px}
   <!-- slide foto disisipkan di sini oleh JavaScript -->
 
   <section class="slide" id="surprise"><div class="in">
+    <div style="font-size:48px">🎀</div>
     <div class="kicker">One little surprise</div>
     <h2>Ada satu hal lagi...</h2>
     <p class="muted">Aku menyimpan satu pesan kecil khusus buat kamu. Coba tekan tombol di bawah ini.</p>
@@ -98,14 +124,15 @@ p{margin:0 0 14px;font-size:18px}
     <div class="secret" id="secret"><strong>Esayanggggg,</strong><br>Kalau aku boleh mengulang satu hal, aku tetap ingin bertemu kamu dan mengenalmu lagi. Bukan karena perjalanan kita selalu mudah, tetapi karena kamu adalah seseorang yang ingin terus aku perjuangkan. Jangan lupa bahagia, ya. Aku sayang kamu. ♡<div class="sign">— Dimass</div></div>
   </div></section>
 
-  <section class="slide"><div class="in">
-    <div class="kicker">The end, for now</div>
+  <section class="slide" data-confetti="1"><div class="in">
+    <div style="font-size:64px">🎂</div>
     <h1 style="font-size:clamp(34px,9vw,60px)">Selamat ulang tahun, <span class="script">sayang</span> ♡</h1>
-    <p class="muted">Semoga hari ini penuh senyum dan tawa.</p>
+    <p class="muted">Semoga hari ini penuh senyum, tawa, dan hal-hal yang bikin kamu bahagia. 🎉</p>
     <button class="btn" id="replay" type="button">Ulangi dari awal</button>
   </div></section>
 
-  <div class="hint" id="hint">KETUK LAYAR UNTUK LANJUT</div>
+  <div class="mlabel" id="mlabel">♫ LAGU UNTUK KAMU</div>
+  <div class="music" id="music"><div id="yt"></div></div>
   <div class="nav"><button id="prev" type="button" aria-label="Sebelumnya">‹</button><button id="next" type="button" aria-label="Berikutnya">›</button></div>
 </div>
 
@@ -113,6 +140,7 @@ p{margin:0 0 14px;font-size:18px}
 <script>
 const SUPABASE_URL = "https://xzjgziedagdwpzkdeoui.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_4VZwO5Xvgv0mWzrAuE8hew_iqFHK8Dd";
+const VIDEO_ID = "pPPQHwF9F_I";
 const PHOTOS = [
   ["foto01.jpg","Selfie Kita","Di antara banyak hal yang bisa kulihat, senyummu tetap jadi salah satu pemandangan favoritku."],
   ["foto02.jpg","Sore yang Sederhana","Aku suka momen sederhana seperti ini. Tidak harus pergi jauh atau melakukan hal istimewa, selama ada kamu, semuanya terasa berarti."],
@@ -125,38 +153,110 @@ const PHOTOS = [
   ["foto09.jpg","Malam yang Hangat","Di bawah lampu malam sekalipun, kamu tetap punya cara sendiri untuk membuat hariku terasa hangat."],
   ["foto10.jpg","Satu Cerita Lagi","Satu foto mungkin hanya beberapa detik, tetapi kenangan bersamamu ingin kusimpan selama mungkin."]
 ];
+const STICKERS = ["🎈","✨","🎀","💖","🌸","🎉","🧸","⭐"];
+const COLORS = ["#e8a5a5","#f2c7a8","#f2d388","#c9a9d9","#a9cdb9","#f0b6cf"];
 
 const surprise = document.getElementById("surprise");
 const fill = document.getElementById("fill"), count = document.getElementById("count");
 const prevBtn = document.getElementById("prev"), nextBtn = document.getElementById("next");
-const hint = document.getElementById("hint");
-let slides = [], idx = 0;
+let slides = [], idx = 0, photoCount = 0, opened = false;
 
+/* ---------- musik (mulai saat hadiah dibuka) ---------- */
+let ytPlayer = null, ytReady = false, wantPlay = false;
+function onYouTubeIframeAPIReady() {
+  ytPlayer = new YT.Player("yt", {
+    width: 200, height: 113, videoId: VIDEO_ID,
+    playerVars: { rel: 0, playsinline: 1, loop: 1, playlist: VIDEO_ID },
+    events: { onReady: () => { ytReady = true; if (wantPlay) ytPlayer.playVideo(); } }
+  });
+}
+function startMusic() {
+  wantPlay = true;
+  document.getElementById("music").classList.add("show");
+  document.getElementById("mlabel").classList.add("show");
+  if (ytReady) ytPlayer.playVideo();
+}
+
+/* ---------- efek ramai ---------- */
+function makeBalloons() {
+  const bg = document.getElementById("bg");
+  for (let i = 0; i < 9; i++) {
+    const b = document.createElement("div"); b.className = "balloon";
+    const w = 26 + Math.random() * 20;
+    b.style.width = w + "px"; b.style.height = w * 1.25 + "px";
+    b.style.left = (Math.random() * 94) + "%";
+    b.style.background = COLORS[i % COLORS.length];
+    b.style.setProperty("--sway", (Math.random() * 60 - 30) + "px");
+    b.style.animationDuration = (16 + Math.random() * 12) + "s";
+    b.style.animationDelay = (-Math.random() * 22) + "s";
+    bg.appendChild(b);
+  }
+}
+function confetti(n) {
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement("div"); c.className = "conf";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.background = COLORS[Math.floor(Math.random() * COLORS.length)];
+    c.style.setProperty("--dx", (Math.random() * 160 - 80) + "px");
+    c.style.animationDuration = (2.4 + Math.random() * 2.4) + "s";
+    c.style.animationDelay = (Math.random() * .6) + "s";
+    c.style.transform = "rotate(" + Math.random() * 360 + "deg)";
+    if (Math.random() > .5) c.style.borderRadius = "50%";
+    document.body.appendChild(c); setTimeout(() => c.remove(), 6000);
+  }
+}
+function makeHeart() {
+  const h = document.createElement("div"); h.className = "heart";
+  h.textContent = ["♡", "♥", "✧"][Math.floor(Math.random() * 3)];
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.fontSize = (14 + Math.random() * 20) + "px";
+  h.style.animationDuration = (4 + Math.random() * 4) + "s";
+  document.body.appendChild(h); setTimeout(() => h.remove(), 8500);
+}
+function tapHeart(x, y) {
+  const h = document.createElement("div"); h.className = "tapheart";
+  h.textContent = ["♥", "♡", "✨", "💖"][Math.floor(Math.random() * 4)];
+  h.style.left = x + "px"; h.style.top = y + "px";
+  document.body.appendChild(h); setTimeout(() => h.remove(), 950);
+}
+
+/* ---------- slide ---------- */
 function photoSlide(url, title, desc, label) {
   const s = document.createElement("section"); s.className = "slide";
   const inn = document.createElement("div"); inn.className = "in";
+  const pw = document.createElement("div"); pw.className = "pw";
   const frame = document.createElement("div"); frame.className = "photo";
+  frame.style.setProperty("--rot", (photoCount % 2 ? 2 : -2) + "deg");
   const img = document.createElement("img"); img.src = url; img.alt = title;
   img.addEventListener("error", () => { s.remove(); refresh(); });
-  frame.append(img);
+  frame.append(img); pw.append(frame);
+  [["-14px", null, "-14px", null], [null, "-14px", null, "-12px"]].forEach((pos, k) => {
+    const st = document.createElement("span"); st.className = "st";
+    st.textContent = STICKERS[(photoCount * 2 + k) % STICKERS.length];
+    if (pos[0]) st.style.top = pos[0]; if (pos[1]) st.style.bottom = pos[1];
+    if (pos[2]) st.style.left = pos[2]; if (pos[3]) st.style.right = pos[3];
+    st.style.animationDelay = (k * .8) + "s"; pw.append(st);
+  });
   const cap = document.createElement("div"); cap.className = "cap";
   const num = document.createElement("span"); num.className = "num"; num.textContent = label;
   const h3 = document.createElement("h3"); h3.textContent = title;
   const p = document.createElement("p"); p.textContent = desc;
   cap.append(num, h3, p);
-  inn.append(frame, cap); s.append(inn);
+  inn.append(pw, cap); s.append(inn);
   surprise.parentNode.insertBefore(s, surprise);
+  photoCount++;
   return s;
 }
-
 function go(n) {
-  n = Math.max(0, Math.min(slides.length - 1, n)); idx = n;
+  n = Math.max(0, Math.min(slides.length - 1, n));
+  if (n > 0 && !opened) { opened = true; startMusic(); confetti(70); }
+  idx = n;
   slides.forEach((s, i) => { s.classList.toggle("active", i === n); s.classList.toggle("before", i < n); });
   fill.style.width = ((n + 1) / slides.length * 100) + "%";
   count.textContent = (n + 1) + " / " + slides.length;
   prevBtn.style.visibility = n === 0 ? "hidden" : "visible";
-  nextBtn.style.visibility = n === slides.length - 1 ? "hidden" : "visible";
-  hint.classList.toggle("show", n === 0);
+  nextBtn.style.visibility = n === 0 || n === slides.length - 1 ? "hidden" : "visible";
+  if (slides[n] && slides[n].dataset.confetti) confetti(90);
 }
 function refresh() {
   const cur = slides[idx];
@@ -164,18 +264,22 @@ function refresh() {
   go(slides.includes(cur) ? slides.indexOf(cur) : idx);
 }
 
+makeBalloons();
 PHOTOS.forEach((p, i) => photoSlide(p[0], p[1], p[2], "MOMEN " + String(i + 1).padStart(2, "0")));
 refresh();
 
+document.getElementById("open-gift").addEventListener("click", () => go(1));
 prevBtn.addEventListener("click", () => go(idx - 1));
 nextBtn.addEventListener("click", () => go(idx + 1));
 document.getElementById("replay").addEventListener("click", () => go(0));
 document.getElementById("open-secret").addEventListener("click", () => {
   document.getElementById("secret").classList.add("show");
+  confetti(70);
   for (let i = 0; i < 18; i++) setTimeout(makeHeart, i * 90);
 });
 document.getElementById("app").addEventListener("click", (e) => {
   if (e.target.closest("button, a, iframe")) return;
+  tapHeart(e.clientX, e.clientY);
   go(e.clientX < window.innerWidth * 0.3 ? idx - 1 : idx + 1);
 });
 let sx = null;
@@ -189,15 +293,6 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight" || e.key === " ") go(idx + 1);
   if (e.key === "ArrowLeft") go(idx - 1);
 });
-
-function makeHeart() {
-  const h = document.createElement("div"); h.className = "heart";
-  h.textContent = ["♡", "♥", "✧"][Math.floor(Math.random() * 3)];
-  h.style.left = Math.random() * 100 + "vw";
-  h.style.fontSize = (14 + Math.random() * 20) + "px";
-  h.style.animationDuration = (4 + Math.random() * 4) + "s";
-  document.body.appendChild(h); setTimeout(() => h.remove(), 8500);
-}
 setInterval(() => { if (Math.random() > .45) makeHeart(); }, 1300);
 
 async function loadNew() {
@@ -216,5 +311,6 @@ async function loadNew() {
 }
 window.addEventListener("load", loadNew);
 </script>
+<script src="https://www.youtube.com/iframe_api"></script>
 </body>
 </html>
