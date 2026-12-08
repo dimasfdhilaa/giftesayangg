@@ -265,7 +265,7 @@ p{margin:0 0 15px;font-size:18px}
   color:#fff;
   background:
     linear-gradient(135deg,rgba(46,27,37,.72),rgba(105,57,73,.43)),
-    url('268613.jpg') center 36%/cover;
+    url('IMG-20261208-WA0199.jpg') center 36%/cover;
 }
 
 .cover .kicker{color:#f8dfd5}
@@ -985,29 +985,35 @@ const UNLOCK_AT = "2026-12-08T22:10:00+07:00";
 const TIME_API_URL =
   "https://worldtimeapi.org/api/timezone/Asia/Jakarta";
 
-// Total 20 foto sesuai urutan kiriman
-const PHOTOS = [
-  ["268614.jpg","Senyum Manis di Meja","Senyummu yang lebar dan ekspresi iseng kecilmu selalu bikin suasana langsung cair dan hangat."],
-  ["268613.jpg","Bibir Gemas & Senyum Hangat","Tatapan lembut dan pose bibir gemasmu di sebelahku ini selalu sukses bikin hati adem."],
-  ["268612.jpg","Malam Lampu Kota","Di bawah lampu jalan malam, berdiri berdua dengan outfit serasi terasa seperti dunia milik kita."],
-  ["268611.jpg","Ekspresi Usil Berdua","Muka usil dan cemberut lucu kita di sudut ruangan—momen receh yang justru paling bikin kangen."],
-  ["268610.jpg","Lirik-Lirikan Gemas","Kelakuan isengmu yang menjulurkan lidah dan tatapan jahilku—selalu ada saja cara bikin ketawa."],
-  ["268609.jpg","Obrolan Malam yang Tenang","Duduk santai di bawah langit malam sambil ngobrol ringan, sederhana tapi menenangkan."],
-  ["268608.jpg","Pantulan Cermin Cembung","Berdua di balik cermin cembung dengan gaya jari hati—bingkai unik yang menyimpan banyak cerita."],
-  ["268607.jpg","Dekat & Akrab","Berdekatan seperti ini selalu terasa nyaman, seolah segala capek di kepala ikut menghilang."],
-  ["268606.jpg","Salam Dua Jari Ceria","Pose dua jari penuh tawa kecil—bukti kalau hal sesederhana ini bisa bikin hari terasa lebih cerah."],
-  ["268605.jpg","Di Bawah Teduh Pepohonan","Di bawah rindangnya daun dan cahaya sore, kehadiranmu selalu terasa seperti tempat berteduh."],
-  ["268604.jpg","Rangkulan Hangat di Depan Cermin","Rangkulan lengan dan senyum manismu di depan cermin berhias bunga—hangat, akrab, dan bikin betah."],
-  ["268603.jpg","Jempol Manis Berkacamata","Bingkai kacamata dengan jempol teracung dan senyum teduh di bawah langit—sederhana tapi bikin jatuh cinta lagi."],
-  ["268602.jpg","Outfit Serasi di Ruang Hangat","Berdua di depan cermin panjang dengan nuansa putih dan denim—momen jalan bareng yang selalu membekas."],
-  ["268601.jpg","Pantulan Berlapis Penuh Tawa","Pose bibir gemasmu dan tawaku di pantulan cermin—lucu, spontan, dan penuh kehangatan."],
-  ["268600.jpg","Senyum Tenang di Pinggir Jalan","Di tengah suasana malam yang ramai, senyummu tetap jadi hal paling menenangkan untuk dipandang."],
-  ["268599.jpg","Kenangan Kecil di Dalam Tas","Foto kecil kita tersimpan rapi di saku tas—pengingat manis kalau kamu selalu ikut ke mana pun kulangkah."],
-  ["268598.jpg","Hijab Hitam & Tatapan Lembut","Balutan hijab hitam dengan senyum tipis yang manis—tenang, anggun, dan selalu bikin hati adem."],
-  ["268597.jpg","Iseng Berdua di Malam Hari","Kompak menjulurkan lidah dengan ekspresi usil—tingkah kocak yang bikin setiap pertemuan jadi seru."],
-  ["268596.jpg","Cermin Bulat Penuh Cerita","Di balik cermin bulat merah dengan senyum ceria—satu bingkai penuh tawa dan kebersamaan kita."],
-  ["268595.jpg","Senyum Lebar di Bawah Teduh","Senyum lebar kita berdua di sudut halaman berhias bata ekspos—cerah, hangat, dan penuh rasa syukur."]
+// Kumpulan caption yang disesuaikan dengan vibe foto-foto yang sudah dikirim
+const CAPTIONS = [
+  ["Senyum Manis di Meja","Senyummu yang lebar dan ekspresi iseng kecilmu selalu bikin suasana langsung cair dan hangat."],
+  ["Bibir Gemas & Senyum Hangat","Tatapan lembut dan pose bibir gemasmu di sebelahku ini selalu sukses bikin hati adem."],
+  ["Malam Lampu Kota","Di bawah lampu jalan malam, berdiri berdua dengan outfit serasi terasa seperti dunia milik kita."],
+  ["Ekspresi Usil Berdua","Muka usil dan cemberut lucu kita di sudut ruangan—momen receh yang justru paling bikin kangen."],
+  ["Lirik-Lirikan Gemas","Kelakuan isengmu yang menjulurkan lidah dan tatapan jahilku—selalu ada saja cara bikin ketawa."],
+  ["Obrolan Malam yang Tenang","Duduk santai di bawah langit malam sambil ngobrol ringan, sederhana tapi menenangkan."],
+  ["Pantulan Cermin Cembung","Berdua di balik cermin cembung dengan gaya jari hati—bingkai unik yang menyimpan banyak cerita."],
+  ["Dekat & Akrab","Berdekatan seperti ini selalu terasa nyaman, seolah segala capek di kepala ikut menghilang."],
+  ["Salam Dua Jari Ceria","Pose dua jari penuh tawa kecil—bukti kalau hal sesederhana ini bisa bikin hari terasa lebih cerah."],
+  ["Di Bawah Teduh Pepohonan","Di bawah rindangnya daun dan cahaya sore, kehadiranmu selalu terasa seperti tempat berteduh."],
+  ["Rangkulan Hangat di Depan Cermin","Rangkulan lengan dan senyum manismu di depan cermin berhias bunga—hangat, akrab, dan bikin betah."],
+  ["Jempol Manis Berkacamata","Bingkai kacamata dengan jempol teracung dan senyum teduh di bawah langit—sederhana tapi bikin jatuh cinta lagi."],
+  ["Outfit Serasi di Ruang Hangat","Berdua di depan cermin panjang dengan nuansa putih dan denim—momen jalan bareng yang selalu membekas."],
+  ["Pantulan Berlapis Penuh Tawa","Pose bibir gemasmu dan tawaku di pantulan cermin—lucu, spontan, dan penuh kehangatan."],
+  ["Senyum Tenang di Pinggir Jalan","Di tengah suasana malam yang ramai, senyummu tetap jadi hal paling menenangkan untuk dipandang."],
+  ["Kenangan Kecil di Dalam Tas","Foto kecil kita tersimpan rapi di saku tas—pengingat manis kalau kamu selalu ikut ke mana pun kulangkah."],
+  ["Hijab Hitam & Tatapan Lembut","Balutan hijab hitam dengan senyum tipis yang manis—tenang, anggun, dan selalu bikin hati adem."],
+  ["Iseng Berdua di Malam Hari","Kompak menjulurkan lidah dengan ekspresi usil—tingkah kocak yang bikin setiap pertemuan jadi seru."],
+  ["Cermin Bulat Penuh Cerita","Di balik cermin bulat merah dengan senyum ceria—satu bingkai penuh tawa dan kebersamaan kita."],
+  ["Senyum Lebar di Bawah Teduh","Senyum lebar kita berdua di sudut halaman berhias bata ekspos—cerah, hangat, dan penuh rasa syukur."]
 ];
+
+// Rentang nama file WA di GitHub (IMG-20261208-WA0190.jpg s.d. IMG-20261208-WA0230.jpg)
+const WA_PREFIX = "IMG-20261208-WA";
+const WA_START = 190;
+const WA_END = 230;
+const MAX_PHOTOS = 20;
 
 const STICKERS = ["🎈","✨","🎀","💖","🌸","🎉","🧸","⭐"];
 const COLORS = ["#e8a5a5","#f2c7a8","#f2d388","#c9a9d9","#a9cdb9","#f0b6cf"];
@@ -1043,6 +1049,7 @@ const targetText = document.getElementById("target-text");
 let slides = [];
 let idx = 0;
 let photoCount = 0;
+let loadedPhotos = 0;
 
 let opened = false;
 let unlocked = false;
@@ -1541,18 +1548,6 @@ function photoSlide(url,title,desc,label){
   img.src = url;
   img.alt = title;
 
-  img.addEventListener("error",()=>{
-    img.style.display = "none";
-    const errBox = document.createElement("div");
-    errBox.style.padding = "36px 20px";
-    errBox.style.color = "#987d83";
-    errBox.style.fontSize = "14px";
-    errBox.innerHTML =
-      "Foto <strong>" + url + "</strong> belum ditemukan.<br>" +
-      "Pastikan file ada di folder yang sama & nama filenya persis.";
-    frame.append(errBox);
-  });
-
   frame.append(img);
   pw.append(frame);
 
@@ -1599,6 +1594,48 @@ function photoSlide(url,title,desc,label){
   photoCount++;
 
   return s;
+}
+
+function loadAvailableWaPhotos(){
+  const candidates = [];
+  for(let n = WA_START; n <= WA_END; n++){
+    candidates.push(WA_PREFIX + String(n).padStart(4,"0") + ".jpg");
+  }
+
+  let cursor = 0;
+
+  function checkNext(){
+    if(loadedPhotos >= MAX_PHOTOS || cursor >= candidates.length){
+      refresh();
+      return;
+    }
+
+    const fileName = candidates[cursor++];
+    const probe = new Image();
+
+    probe.onload = ()=>{
+      if(loadedPhotos < MAX_PHOTOS){
+        const capItem = CAPTIONS[loadedPhotos % CAPTIONS.length];
+        photoSlide(
+          fileName,
+          capItem[0],
+          capItem[1],
+          "MOMEN " + String(loadedPhotos + 1).padStart(2,"0")
+        );
+        loadedPhotos++;
+        refresh();
+      }
+      checkNext();
+    };
+
+    probe.onerror = ()=>{
+      checkNext();
+    };
+
+    probe.src = fileName;
+  }
+
+  checkNext();
 }
 
 /* ========================================
@@ -1678,17 +1715,8 @@ function refresh(){
 ======================================== */
 
 makeBalloons();
-
-PHOTOS.forEach((p,i)=>{
-  photoSlide(
-    p[0],
-    p[1],
-    p[2],
-    "MOMEN "+String(i+1).padStart(2,"0")+" / 20"
-  );
-});
-
 refresh();
+loadAvailableWaPhotos();
 
 /* ========================================
    TOMBOL VIDEO
