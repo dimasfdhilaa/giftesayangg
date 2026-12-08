@@ -1,100 +1,136 @@
+#!/usr/bin/env python3
+"""
+build_lovegift.py - menyiapkan galeri Supabase untuk website LoveGift.
+
+Dijalankan SEKALI di komputermu (bukan di Vercel). Vercel cukup menyajikan
+file statis hasilnya.
+
+Contoh (dari folder repo):
+    python build_lovegift.py --url https://xxxx.supabase.co --anon-key eyJ...
+
+Opsi:
+    --source   file HTML asli (default: index.html di folder repo)
+    --out      folder repo tujuan (default: folder saat ini)
+    --images   nama folder foto (default: images)
+"""
+import argparse
+import json
+import os
+import re
+import sys
 from pathlib import Path
-import zipfile, textwrap, re, os
+from urllib.parse import quote
 
-base = Path("/mnt/data/lovegift_supabase_github")
-(base / "supabase" / "functions" / "lovegift-upload").mkdir(parents=True, exist_ok=True)
+START = "<!-- LOVEGIFT-SUPABASE:START -->"
+END = "<!-- LOVEGIFT-SUPABASE:END -->"
 
-# Read the supplied original HTML
-src_path = Path("/mnt/data/Teks yang ditempel (1)(2).txt")
-html = src_path.read_text(encoding="utf-8")
+# Judul & cerita untuk foto lama. File lain di folder images tetap tampil
+# dengan judul default.
+LEGACY_META = {
+    "foto01.jpg": ("Selfie Kita", "Di antara banyak hal yang bisa kulihat, senyummu tetap jadi salah satu pemandangan favoritku."),
+    "foto02.jpg": ("Sore yang Sederhana", "Aku suka momen sederhana seperti ini. Selama ada kamu, semuanya terasa berarti."),
+    "foto03.jpg": ("Senyum Kecil", "Semoga aku selalu punya alasan untuk tersenyum, dan salah satunya adalah kamu."),
+    "foto04.jpg": ("Photobox Pertama", "Hal-hal kecil seperti ini ingin kusimpan lama."),
+    "foto05.jpg": ("Dekat denganmu", "Kalau boleh memilih tempat ternyaman, aku ingin selalu berada di dekatmu."),
+    "foto06.jpg": ("Manis dengan Caramu", "Melihatmu bahagia selalu punya tempat tersendiri di hatiku."),
+    "foto07.jpg": ("Dunia Kecil Kita", "Cukup saling menggenggam, saling memahami, dan terus belajar bersama."),
+    "foto08.jpg": ("Paling Gemas", "Aku ingin tetap punya banyak cerita konyol bersamamu."),
+    "foto09.jpg": ("Malam yang Hangat", "Kamu selalu punya cara membuat hariku terasa hangat."),
+    "foto10.jpg": ("Satu Cerita Lagi", "Kenangan bersamamu ingin kusimpan selama mungkin."),
+}
+IMG_EXT = {".jpg", ".jpeg", ".png", ".webp"}
 
-# Replace gallery static content with dynamic container, keeping the existing visual styling.
-start = html.index('<div class="gallery">')
-end = html.index('</div></div></section>', start)
-html = html[:start] + '<div class="gallery" id="memories-gallery"><p style="grid-column:1/-1;text-align:center;color:var(--muted)">Memuat kenangan...</p></div>' + html[end+7:] # preserve closing wrap/section carefully
-# Check structure around gallery and repair expected closing tags
-# The replacement removed the gallery closing div and left two closing divs; add gallery close.
-html = html.replace('id="memories-gallery"><p style="grid-column:1/-1;text-align:center;color:var(--muted)">Memuat kenangan...</p></div></div></section>',
-                    'id="memories-gallery"><p style="grid-column:1/-1;text-align:center;color:var(--muted)">Memuat kenangan...</p></div></div></div></section>')
+GALLERY_PLACEHOLDER = (
+    '<div class="gallery" id="memories-gallery">'
+    '<p style="grid-column:1/-1;text-align:center;color:var(--muted)">Memuat kenangan...</p>'
+    "</div>"
+)
 
-# Add Supabase JS CDN and config before existing script
-inject = """
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+CLIENT_JS = r"""
+<!-- LOVEGIFT-SUPABASE:START -->
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/*
-  ISI DUA NILAI INI DENGAN PROJECT SUPABASE MILIKMU.
-  Anon/Publishable key aman untuk frontend jika RLS sudah benar.
-*/
-const SUPABASE_URL = "ISI_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "ISI_SUPABASE_ANON_KEY";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+/* Anon/publishable key aman di frontend selama RLS aktif. JANGAN pakai service role key. */
+const SUPABASE_URL = __URL__;
+const SUPABASE_ANON_KEY = __KEY__;
+const LEGACY_PHOTOS = __LEGACY__;
+
+function getSupabaseClient() {
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !window.supabase) return null;
+  try { return window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }
+  catch (e) { console.warn("Supabase tidak aktif:", e); return null; }
+}
+
+function buildCard(item, i) {
+  const article = document.createElement("article");
+  article.className = "photo-card";
+  const button = document.createElement("button");
+  button.className = "photo-button";
+  button.type = "button";
+  button.setAttribute("aria-label", "Lihat " + item.title);
+  button.addEventListener("click", () => {
+    if (typeof openLightbox === "function") openLightbox(item.url, item.title);
+  });
+  const img = document.createElement("img");
+  img.src = item.url; img.alt = item.title; img.loading = "lazy";
+  img.addEventListener("error", () => article.remove()); // foto tidak ada -> kartu disembunyikan
+  const zoom = document.createElement("span"); zoom.className = "zoom"; zoom.textContent = "＋";
+  button.append(img, zoom);
+  const copy = document.createElement("div"); copy.className = "photo-copy";
+  const num = document.createElement("span"); num.className = "photo-number";
+  num.textContent = item.label + " · " + String(i + 1).padStart(2, "0");
+  const h3 = document.createElement("h3"); h3.textContent = item.title;
+  const p = document.createElement("p"); p.textContent = item.description;
+  copy.append(num, h3, p);
+  article.append(button, copy);
+  return article;
+}
 
 async function loadMemories() {
   const gallery = document.getElementById("memories-gallery");
-  try {
-    const { data, error } = await supabaseClient
-      .from("memories")
-      .select("id,title,description,object_path,created_at")
-      .order("created_at", { ascending: false });
-    if (error) throw error;
+  if (!gallery) return;
+  const cards = LEGACY_PHOTOS.map(p => ({ ...p, label: "KENANGAN LAMA" }));
 
-    const legacy = [
-      ["foto01.jpg","Selfie Kita","Di antara banyak hal yang bisa kulihat, senyummu tetap jadi salah satu pemandangan favoritku."],
-      ["foto02.jpg","Sore yang Sederhana","Aku suka momen sederhana seperti ini. Selama ada kamu, semuanya terasa berarti."],
-      ["foto03.jpg","Senyum Kecil","Semoga aku selalu punya alasan untuk tersenyum, dan salah satunya adalah kamu."],
-      ["foto04.jpg","Photobox Pertama","Hal-hal kecil seperti ini ingin kusimpan lama."],
-      ["foto05.jpg","Dekat denganmu","Kalau boleh memilih tempat ternyaman, aku ingin selalu berada di dekatmu."],
-      ["foto06.jpg","Manis dengan Caramu","Melihatmu bahagia selalu punya tempat tersendiri di hatiku."],
-      ["foto07.jpg","Dunia Kecil Kita","Cukup saling menggenggam, saling memahami, dan terus belajar bersama."],
-      ["foto08.jpg","Paling Gemas","Aku ingin tetap punya banyak cerita konyol bersamamu."],
-      ["foto09.jpg","Malam yang Hangat","Kamu selalu punya cara membuat hariku terasa hangat."],
-      ["foto10.jpg","Satu Cerita Lagi","Kenangan bersamamu ingin kusimpan selama mungkin."]
-    ];
-    const cards = [];
-    for (const [file,title,description] of legacy) {
-      cards.push({url:`images/${file}`, title, description, label:"KENANGAN LAMA"});
+  const client = getSupabaseClient();
+  if (client) {
+    try {
+      const { data, error } = await client
+        .from("memories")
+        .select("id,title,description,object_path,created_at")
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      for (const item of (data || [])) {
+        const { data: pub } = client.storage.from("memories").getPublicUrl(item.object_path);
+        cards.push({
+          url: pub.publicUrl,
+          title: item.title || "Kenangan Kita",
+          description: item.description || "",
+          label: "KENANGAN BARU"
+        });
+      }
+    } catch (err) {
+      console.warn("Foto baru dari Supabase belum bisa dimuat:", err);
     }
-    for (const item of (data || [])) {
-      const { data: publicData } = supabaseClient.storage.from("memories").getPublicUrl(item.object_path);
-      cards.push({url:publicData.publicUrl, title:item.title || "Kenangan Kita", description:item.description || "", label:"KENANGAN BARU"});
-    }
-    gallery.innerHTML = "";
-    cards.forEach((item, i) => {
-      const article = document.createElement("article");
-      article.className = "photo-card";
-      const button = document.createElement("button");
-      button.className = "photo-button";
-      button.type = "button";
-      button.setAttribute("aria-label", "Lihat " + item.title);
-      button.addEventListener("click", () => openLightbox(item.url, item.title));
-      const img = document.createElement("img");
-      img.src = item.url; img.alt = item.title; img.loading = "lazy";
-      const zoom = document.createElement("span"); zoom.className = "zoom"; zoom.textContent = "＋";
-      button.append(img, zoom);
-      const copy = document.createElement("div"); copy.className = "photo-copy";
-      const num = document.createElement("span"); num.className = "photo-number"; num.textContent = item.label + " · " + String(i+1).padStart(2,"0");
-      const h3 = document.createElement("h3"); h3.textContent = item.title;
-      const p = document.createElement("p"); p.textContent = item.description;
-      copy.append(num,h3,p); article.append(button,copy); gallery.append(article);
-    });
-    if (!cards.length) gallery.innerHTML = "<p>Belum ada foto kenangan.</p>";
-  } catch (err) {
-    console.error(err);
-    gallery.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--muted)">Galeri belum dapat dimuat. Periksa konfigurasi Supabase.</p>';
   }
+
+  gallery.innerHTML = "";
+  if (!cards.length) {
+    gallery.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--muted)">Belum ada foto kenangan.</p>';
+    return;
+  }
+  cards.forEach((item, i) => gallery.append(buildCard(item, i)));
 }
 document.addEventListener("DOMContentLoaded", loadMemories);
 </script>
+<!-- LOVEGIFT-SUPABASE:END -->
 """
-html = html.replace('<script>\nfunction revealSurprise()', inject + '\n<script>\nfunction revealSurprise()')
 
-(base / "index.html").write_text(html, encoding="utf-8")
-
-upload_html = r'''<!DOCTYPE html>
+UPLOAD_HTML = r'''<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f0e7"><title>Tambah Kenangan ♡</title>
+<meta name="theme-color" content="#f7f0e7"><meta name="robots" content="noindex,nofollow">
+<title>Tambah Kenangan ♡</title>
 <style>
 :root{--cream:#f7f0e7;--paper:#fffaf4;--ink:#4c3b35;--muted:#907c70;--rose:#b97878;--line:#eadbd0}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,serif;line-height:1.6}
@@ -102,6 +138,7 @@ main{width:min(620px,92%);margin:7vh auto;background:var(--paper);padding:clamp(
 h1{font-weight:400;text-align:center}p{color:var(--muted);text-align:center}
 label{display:block;margin:16px 0 6px}input,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:white;font:inherit;color:var(--ink)}
 button{width:100%;padding:14px;border:0;border-radius:30px;background:var(--rose);color:white;font:inherit;cursor:pointer;margin-top:18px}
+button:disabled{opacity:.6;cursor:wait}
 #status{white-space:pre-wrap;text-align:center;margin-top:16px}.small{font-size:12px}
 </style></head>
 <body><main>
@@ -117,18 +154,18 @@ button{width:100%;padding:14px;border:0;border-radius:30px;background:var(--rose
 <p class="small">Maksimal 8 MB per foto. Link ini bersifat rahasia; jangan bagikan kepada orang lain.</p>
 </main>
 <script>
-const FUNCTION_URL = "ISI_URL_SUPABASE_FUNCTION";
-const params = new URLSearchParams(location.search);
-const uploadToken = params.get("key");
+const FUNCTION_URL = __FUNCTION_URL__;
+const uploadToken = new URLSearchParams(location.search).get("key");
 const form = document.getElementById("upload-form");
 const statusBox = document.getElementById("status");
 const submit = document.getElementById("submit");
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (!FUNCTION_URL) { statusBox.textContent = "URL fungsi upload belum diisi."; return; }
+  if (!uploadToken) { statusBox.textContent = "Link upload tidak lengkap. Gunakan link khusus yang diberikan."; return; }
   const files = [...document.getElementById("photos").files];
   const title = document.getElementById("title").value.trim();
   const description = document.getElementById("description").value.trim();
-  if (!uploadToken) { statusBox.textContent = "Link upload tidak lengkap. Gunakan link khusus yang diberikan."; return; }
   if (!files.length) return;
   if (files.some(f => !["image/jpeg","image/png","image/webp"].includes(f.type) || f.size > 8*1024*1024)) {
     statusBox.textContent = "Gunakan JPG, PNG, atau WEBP. Ukuran maksimal 8 MB per foto."; return;
@@ -141,11 +178,7 @@ form.addEventListener("submit", async (event) => {
       body.append("file", file);
       body.append("title", title);
       body.append("description", description);
-      const response = await fetch(FUNCTION_URL, {
-        method:"POST",
-        headers:{"x-upload-token":uploadToken},
-        body
-      });
+      const response = await fetch(FUNCTION_URL, { method:"POST", headers:{"x-upload-token":uploadToken}, body });
       const result = await response.json().catch(()=>({}));
       if (!response.ok) throw new Error(result.error || "Upload gagal.");
       successes++;
@@ -160,9 +193,8 @@ form.addEventListener("submit", async (event) => {
   }
 });
 </script></body></html>'''
-(base / "upload.html").write_text(upload_html, encoding="utf-8")
 
-edge = r'''import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+EDGE_TS = r'''import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -183,9 +215,10 @@ Deno.serve(async (req) => {
     return json({ error: "Link upload tidak valid." }, 401);
   }
 
-  const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-  const supabase = createClient(supabaseUrl, serviceKey);
+  const supabase = createClient(
+    Deno.env.get("SUPABASE_URL")!,
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+  );
 
   try {
     const form = await req.formData();
@@ -200,12 +233,12 @@ Deno.serve(async (req) => {
     const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
     const objectPath = `${crypto.randomUUID()}.${ext}`;
     const { error: uploadError } = await supabase.storage.from("memories").upload(objectPath, file, {
-      contentType: file.type, upsert: false
+      contentType: file.type, upsert: false,
     });
     if (uploadError) throw uploadError;
 
     const { error: insertError } = await supabase.from("memories").insert({
-      title, description, object_path: objectPath
+      title, description, object_path: objectPath,
     });
     if (insertError) {
       await supabase.storage.from("memories").remove([objectPath]);
@@ -216,10 +249,10 @@ Deno.serve(async (req) => {
     console.error(error);
     return json({ error: "Tidak dapat menyimpan foto. Periksa konfigurasi server." }, 500);
   }
-});'''
-(base / "supabase" / "functions" / "lovegift-upload" / "index.ts").write_text(edge, encoding="utf-8")
+});
+'''
 
-sql = r'''-- Jalankan di Supabase SQL Editor
+SETUP_SQL = r'''-- Jalankan di Supabase SQL Editor
 create table if not exists public.memories (
   id bigint generated by default as identity primary key,
   title text not null default 'Kenangan Kita',
@@ -230,7 +263,6 @@ create table if not exists public.memories (
 
 alter table public.memories enable row level security;
 
--- Pengunjung website boleh membaca metadata galeri saja.
 drop policy if exists "Public can read memories" on public.memories;
 create policy "Public can read memories"
 on public.memories for select
@@ -238,7 +270,7 @@ to anon, authenticated
 using (true);
 
 -- Tidak ada policy insert/update/delete untuk anon.
--- Penulisan dilakukan hanya oleh Edge Function menggunakan service role.
+-- Penulisan hanya oleh Edge Function (service role).
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('memories', 'memories', true, 8388608, array['image/jpeg','image/png','image/webp'])
@@ -247,56 +279,103 @@ on conflict (id) do update set
   file_size_limit = 8388608,
   allowed_mime_types = array['image/jpeg','image/png','image/webp'];
 '''
-(base / "supabase" / "setup.sql").write_text(sql, encoding="utf-8")
 
-readme = """# Love Gift + Supabase (GitHub Pages)
-
-## Isi folder
-- `index.html`: website utama, galeri memuat foto lama dan foto dari Supabase.
-- `upload.html`: halaman upload melalui link khusus tanpa login.
-- `supabase/setup.sql`: SQL tabel dan bucket.
-- `supabase/functions/lovegift-upload/index.ts`: backend upload aman.
-
-## 1. Jalankan SQL
-Buka Supabase > SQL Editor, tempel isi `supabase/setup.sql`, lalu Run.
-
-## 2. Deploy Edge Function
-Instal Supabase CLI dan login, lalu dari folder project jalankan:
-```bash
-supabase functions deploy lovegift-upload
-supabase secrets set UPLOAD_TOKEN="BUAT_TOKEN_PANJANG_ACAK_MINIMAL_32_KARAKTER"
-```
-Pastikan project sudah terhubung dengan `supabase link --project-ref PROJECT_REF`.
-Edge Function memakai `SUPABASE_URL` dan `SUPABASE_SERVICE_ROLE_KEY` dari environment Supabase secara server-side. Jangan pernah memasukkan service role key ke HTML.
-
-## 3. Isi konfigurasi index.html
-Ganti:
-- `ISI_SUPABASE_PROJECT_URL` dengan Project URL.
-- `ISI_SUPABASE_ANON_KEY` dengan anon/public key (atau publishable key yang kompatibel).
-
-## 4. Isi konfigurasi upload.html
-Ganti `ISI_URL_SUPABASE_FUNCTION` dengan:
-`https://PROJECT_REF.supabase.co/functions/v1/lovegift-upload`
-
-## 5. Buat link upload rahasia
-Gunakan token yang sama dengan `UPLOAD_TOKEN`:
-`https://USERNAME.github.io/NAMA-REPO/upload.html?key=TOKEN_RAHASIA`
-
-Jangan bagikan token ini. Siapa pun yang memiliki URL tersebut dapat mengunggah foto. Karena token berada di URL, token dapat terlihat di riwayat browser; bila bocor, buat token baru dan perbarui secret Edge Function serta link upload.
-
-## 6. Upload ke GitHub
-Commit/push `index.html`, `upload.html`, dan folder `supabase` ke repository. Aktifkan GitHub Pages seperti biasa. Upload foto berikutnya cukup dari link upload, tidak perlu GitHub.
-
-## Catatan
-- Bucket `memories` bersifat public agar foto dapat ditampilkan di galeri.
-- Metadata foto bisa dibaca publik; upload hanya melalui Edge Function yang memeriksa token.
-- File ini belum mengaktifkan penghapusan foto dari halaman upload. Penghapusan perlu endpoint terpisah dengan validasi token yang sama; jangan memberi izin delete publik langsung ke Storage.
+CONFIG_TOML = """[functions.lovegift-upload]
+verify_jwt = false
 """
-(base / "README-PANDUAN.txt").write_text(readme, encoding="utf-8")
 
-zip_path = Path("/mnt/data/lovegift_supabase_github.zip")
-with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
-    for p in base.rglob("*"):
-        if p.is_file():
-            z.write(p, p.relative_to(base.parent))
-print(zip_path)
+
+def js_literal(value):
+    """JSON aman untuk ditaruh di dalam <script>."""
+    return json.dumps(value, ensure_ascii=False).replace("</", "<\\/")
+
+
+def find_div_end(html, start):
+    """Cari akhir elemen <div> yang dimulai di `start` (menghitung div bersarang)."""
+    depth = 0
+    for m in re.finditer(r"<(/?)div\b[^>]*>", html[start:], re.I):
+        depth += -1 if m.group(1) else 1
+        if depth == 0:
+            return start + m.end()
+    raise ValueError("Tag <div> galeri tidak tertutup di HTML sumber.")
+
+
+def patch_gallery(html):
+    if 'id="memories-gallery"' in html:
+        return html  # sudah dipatch sebelumnya
+    m = re.search(r'<div\b[^>]*class="[^"]*\bgallery\b[^"]*"[^>]*>', html, re.I)
+    if not m:
+        sys.exit('ERROR: <div class="gallery"> tidak ditemukan di HTML sumber.')
+    end = find_div_end(html, m.start())
+    return html[: m.start()] + GALLERY_PLACEHOLDER + html[end:]
+
+
+def scan_legacy(images_dir):
+    if not images_dir.is_dir():
+        print(f"PERINGATAN: folder '{images_dir}' tidak ada. Foto lama tidak akan tampil.")
+        return []
+
+    def natural(p):
+        return [int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", p.name)]
+
+    items = []
+    for p in sorted(images_dir.iterdir(), key=natural):
+        if p.suffix.lower() not in IMG_EXT or not p.is_file():
+            continue
+        if p.suffix != p.suffix.lower():
+            print(f"PERINGATAN: '{p.name}' berekstensi huruf besar. Ganti ke huruf kecil agar aman di Vercel/Linux.")
+        title, desc = LEGACY_META.get(p.name.lower(), ("Kenangan Kita", ""))
+        items.append({"url": f"{images_dir.name}/{quote(p.name)}", "title": title, "description": desc})
+    return items
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--source", default=None)
+    ap.add_argument("--out", default=".")
+    ap.add_argument("--images", default="images")
+    ap.add_argument("--url", default=os.environ.get("SUPABASE_URL", ""))
+    ap.add_argument("--anon-key", default=os.environ.get("SUPABASE_ANON_KEY", ""))
+    a = ap.parse_args()
+
+    out = Path(a.out).resolve()
+    source = Path(a.source) if a.source else out / "index.html"
+    if not source.is_file():
+        sys.exit(f"ERROR: file sumber tidak ditemukan: {source}\nGunakan --source NAMA_FILE.html")
+
+    supa_url = a.url.strip().rstrip("/")
+    anon = a.anon_key.strip()
+    if not supa_url or not anon:
+        print("INFO: --url / --anon-key kosong. Halaman tetap jalan dengan foto lama saja; "
+              "jalankan ulang skrip setelah Supabase siap.")
+
+    html = source.read_text(encoding="utf-8")
+    html = patch_gallery(html)
+    html = re.sub(re.escape(START) + r".*?" + re.escape(END), "", html, flags=re.S)  # bersihkan injeksi lama
+
+    legacy = scan_legacy(out / a.images)
+    block = (CLIENT_JS.replace("__URL__", js_literal(supa_url))
+                      .replace("__KEY__", js_literal(anon))
+                      .replace("__LEGACY__", js_literal(legacy)))
+    if re.search(r"</body>", html, re.I):
+        html = re.sub(r"</body>", lambda _: block + "\n</body>", html, count=1, flags=re.I)
+    else:
+        html += block
+
+    func_url = f"{supa_url}/functions/v1/lovegift-upload" if supa_url else ""
+    files = {
+        out / "index.html": html,
+        out / "upload.html": UPLOAD_HTML.replace("__FUNCTION_URL__", js_literal(func_url)),
+        out / "supabase" / "setup.sql": SETUP_SQL,
+        out / "supabase" / "config.toml": CONFIG_TOML,
+        out / "supabase" / "functions" / "lovegift-upload" / "index.ts": EDGE_TS,
+    }
+    for path, content in files.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+        print("ditulis:", path.relative_to(out))
+    print(f"\nFoto lama terdeteksi: {len(legacy)}")
+
+
+if __name__ == "__main__":
+    main()
