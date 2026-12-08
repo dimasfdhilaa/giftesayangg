@@ -16,15 +16,15 @@ button:disabled{opacity:.6;cursor:wait}
 </style></head>
 <body><main>
 <h1>Tambah Kenangan ♡</h1>
-<p>Unggah foto baru untuk galeri Dimass dan Esayanggggg.</p>
+<p>Unggah foto atau video baru untuk galeri Dimass dan Esayanggggg.</p>
 <form id="upload-form">
-<label for="photos">Pilih foto (bisa beberapa)</label>
-<input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
-<label for="title">Judul foto</label><input id="title" maxlength="80" placeholder="Contoh: Hari paling bahagia" required>
+<label for="photos">Pilih foto atau video (bisa beberapa)</label>
+<input id="photos" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime" multiple required>
+<label for="title">Judul kenangan</label><input id="title" maxlength="80" placeholder="Contoh: Hari paling bahagia" required>
 <label for="description">Cerita singkat</label><textarea id="description" maxlength="300" rows="3" placeholder="Ceritakan kenangan ini..."></textarea>
 <button id="submit" type="submit">Upload Kenangan ♡</button>
 </form><div id="status" role="status"></div>
-<p class="small">Maksimal 8 MB per foto. Link ini bersifat rahasia; jangan bagikan kepada orang lain.</p>
+<p class="small">Maksimal 8 MB per foto dan 50 MB per video. Link ini bersifat rahasia; jangan bagikan kepada orang lain.</p>
 </main>
 <script>
 const FUNCTION_URL = "https://xzjgziedagdwpzkdeoui.supabase.co/functions/v1/lovegift-upload";
@@ -32,6 +32,18 @@ const uploadToken = new URLSearchParams(location.search).get("key");
 const form = document.getElementById("upload-form");
 const statusBox = document.getElementById("status");
 const submit = document.getElementById("submit");
+
+const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
+const VIDEO_TYPES = ["video/mp4", "video/webm", "video/quicktime"];
+const MAX_IMAGE_SIZE = 8 * 1024 * 1024;
+const MAX_VIDEO_SIZE = 50 * 1024 * 1024;
+
+function isValidMedia(file) {
+  if (IMAGE_TYPES.includes(file.type)) return file.size <= MAX_IMAGE_SIZE;
+  if (VIDEO_TYPES.includes(file.type)) return file.size <= MAX_VIDEO_SIZE;
+  return false;
+}
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!FUNCTION_URL) { statusBox.textContent = "URL fungsi upload belum diisi."; return; }
@@ -40,8 +52,9 @@ form.addEventListener("submit", async (event) => {
   const title = document.getElementById("title").value.trim();
   const description = document.getElementById("description").value.trim();
   if (!files.length) return;
-  if (files.some(f => !["image/jpeg","image/png","image/webp"].includes(f.type) || f.size > 8*1024*1024)) {
-    statusBox.textContent = "Gunakan JPG, PNG, atau WEBP. Ukuran maksimal 8 MB per foto."; return;
+  if (files.some(f => !isValidMedia(f))) {
+    statusBox.textContent = "Gunakan JPG, PNG, WEBP (maks. 8 MB) atau MP4, WEBM, MOV (maks. 50 MB).";
+    return;
   }
   submit.disabled = true; submit.textContent = "Sedang mengunggah...";
   let successes = 0;
@@ -51,16 +64,17 @@ form.addEventListener("submit", async (event) => {
       body.append("file", file);
       body.append("title", title);
       body.append("description", description);
+      body.append("media_type", file.type.startsWith("video/") ? "video" : "image");
       const response = await fetch(FUNCTION_URL, { method:"POST", headers:{"x-upload-token":uploadToken}, body });
       const result = await response.json().catch(()=>({}));
       if (!response.ok) throw new Error(result.error || "Upload gagal.");
       successes++;
-      statusBox.textContent = `Berhasil mengunggah ${successes} dari ${files.length} foto...`;
+      statusBox.textContent = `Berhasil mengunggah ${successes} dari ${files.length} file...`;
     }
-    statusBox.textContent = `Berhasil! ${successes} foto sudah masuk ke galeri. ♡`;
+    statusBox.textContent = `Berhasil! ${successes} kenangan sudah masuk ke galeri. ♡`;
     form.reset();
   } catch (error) {
-    statusBox.textContent = `Upload berhenti setelah ${successes} foto. ${error.message}`;
+    statusBox.textContent = `Upload berhenti setelah ${successes} file. ${error.message}`;
   } finally {
     submit.disabled = false; submit.textContent = "Upload Kenangan ♡";
   }
