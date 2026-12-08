@@ -980,7 +980,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_4VZwO5Xvgv0mWzrAuE8hew_iqFHK8Dd";
 const VIDEO_ID = "ZmuI81Ld5cI";
 const INTRO_VIDEO = "VID-20261208-WA0175.mp4";
 
-// Jadwal buka (08 Desember 2026)
+// Jadwal buka (sesuaikan jam/tanggal jika perlu)
 const UNLOCK_AT = "2026-12-08T22:10:00+07:00";
 const TIME_API_URL =
   "https://worldtimeapi.org/api/timezone/Asia/Jakarta";
@@ -1542,8 +1542,15 @@ function photoSlide(url,title,desc,label){
   img.alt = title;
 
   img.addEventListener("error",()=>{
-    s.remove();
-    refresh();
+    img.style.display = "none";
+    const errBox = document.createElement("div");
+    errBox.style.padding = "36px 20px";
+    errBox.style.color = "#987d83";
+    errBox.style.fontSize = "14px";
+    errBox.innerHTML =
+      "Foto <strong>" + url + "</strong> belum ditemukan.<br>" +
+      "Pastikan file ada di folder yang sama & nama filenya persis.";
+    frame.append(errBox);
   });
 
   frame.append(img);
