@@ -3,64 +3,66 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#f7f0e7">
+<meta name="theme-color" content="#f7ebe4">
 <title>Selamat Ulang Tahun, Esayanggggg ♡</title>
 <style>
-:root{--cream:#f7f0e7;--paper:#fffaf4;--ink:#4c3b35;--muted:#907c70;--rose:#b97878;--line:#eadbd0}
+:root{--cream:#f7ebe4;--paper:#fffaf6;--ink:#47342e;--muted:#8d7369;--rose:#b86f73;--gold:#d4a373;--line:#ebd7cb}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden}
-body{background:radial-gradient(circle at 15% 10%,#fde8dd 0,transparent 45%),radial-gradient(circle at 90% 85%,#f3dfe6 0,transparent 45%),var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.7}
+body{background:radial-gradient(circle at 15% 12%,#fbe0d2 0,transparent 48%),radial-gradient(circle at 88% 82%,#f4d7e1 0,transparent 48%),radial-gradient(circle at 50% 50%,#fff6ee 0,var(--cream) 85%);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.78}
 button{font:inherit}
 #app{position:fixed;inset:0;user-select:none;-webkit-user-select:none}
 .bg{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
-.balloon{position:absolute;bottom:-90px;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;opacity:.5;animation:rise linear infinite}
-.balloon:after{content:"";position:absolute;left:50%;top:100%;width:1px;height:46px;background:rgba(120,90,80,.35)}
+.balloon{position:absolute;bottom:-90px;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;opacity:.42;animation:rise linear infinite;box-shadow:inset -6px -8px 14px rgba(255,255,255,.45)}
+.balloon:after{content:"";position:absolute;left:50%;top:100%;width:1px;height:46px;background:rgba(120,90,80,.28)}
 @keyframes rise{to{transform:translate(var(--sway),-120vh)}}
+.spark{position:fixed;border-radius:50%;background:rgba(255,236,204,.85);box-shadow:0 0 10px rgba(224,169,130,.75);pointer-events:none;z-index:1;animation:twinkle ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.18;transform:scale(.8)}50%{opacity:.9;transform:scale(1.25)}}
 .top{position:absolute;top:0;left:0;right:0;z-index:10;padding:calc(12px + env(safe-area-inset-top)) 16px 0;pointer-events:none}
-.track{height:4px;background:rgba(144,124,112,.25);border-radius:4px;overflow:hidden}
-.fill{height:100%;width:0;background:linear-gradient(90deg,#e8b4a0,var(--rose));transition:width .4s}
+.track{height:4px;background:rgba(141,115,105,.22);border-radius:4px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#e7b29d,var(--rose));transition:width .45s ease}
 .count{margin-top:6px;font-size:11px;letter-spacing:2px;color:var(--muted);text-align:right}
-.slide{position:absolute;inset:0;z-index:1;display:flex;padding:64px 24px calc(150px + env(safe-area-inset-bottom));overflow-y:auto;opacity:0;visibility:hidden;transform:translateX(26px) scale(.98);transition:opacity .5s,transform .5s,visibility .5s}
+.slide{position:absolute;inset:0;z-index:1;display:flex;padding:64px 24px calc(150px + env(safe-area-inset-bottom));overflow-y:auto;opacity:0;visibility:hidden;transform:translateX(26px) scale(.98);transition:opacity .55s ease,transform .55s ease,visibility .55s}
 .slide.before{transform:translateX(-26px) scale(.98)}
 .slide.active{opacity:1;visibility:visible;transform:none}
 .in{margin:auto;width:100%;max-width:560px;text-align:center}
-.slide.active .in>*,.slide.active .card>*{animation:fadeUp .75s both}
-.slide.active .in>*:nth-child(2),.slide.active .card>*:nth-child(2){animation-delay:.12s}
-.slide.active .in>*:nth-child(3),.slide.active .card>*:nth-child(3){animation-delay:.24s}
-.slide.active .in>*:nth-child(4),.slide.active .card>*:nth-child(4){animation-delay:.36s}
-.slide.active .in>*:nth-child(5),.slide.active .card>*:nth-child(5){animation-delay:.48s}
+.slide.active .in>*,.slide.active .card>*{animation:fadeUp .8s both}
+.slide.active .in>*:nth-child(2),.slide.active .card>*:nth-child(2){animation-delay:.14s}
+.slide.active .in>*:nth-child(3),.slide.active .card>*:nth-child(3){animation-delay:.28s}
+.slide.active .in>*:nth-child(4),.slide.active .card>*:nth-child(4){animation-delay:.42s}
+.slide.active .in>*:nth-child(5),.slide.active .card>*:nth-child(5){animation-delay:.56s}
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .kicker{font-size:11px;letter-spacing:3px;color:var(--rose);text-transform:uppercase}
-h1{font-size:clamp(36px,10.5vw,70px);font-weight:400;line-height:1.1;margin:14px 0}
-h2{font-size:clamp(28px,7vw,42px);font-weight:400;margin:10px 0 14px;line-height:1.2}
-p{margin:0 0 14px;font-size:18px}
+h1{font-size:clamp(36px,10.5vw,70px);font-weight:400;line-height:1.12;margin:14px 0}
+h2{font-size:clamp(28px,7vw,42px);font-weight:400;margin:10px 0 16px;line-height:1.22}
+p{margin:0 0 15px;font-size:18px}
 .muted{color:var(--muted)}.small{font-size:14px}
 .script{font-style:italic}
-.sign{text-align:right;color:var(--rose);font-style:italic;font-size:21px;margin-top:22px}
-.card{position:relative;background:var(--paper);border:1px solid var(--line);box-shadow:0 18px 55px #5a40301a;padding:clamp(24px,6vw,40px);border-radius:6px}
-.card:before{content:"♡";position:absolute;right:16px;top:6px;color:#d8b7a9;font-size:28px}
-.cover{color:#fff;background:linear-gradient(120deg,rgba(43,29,27,.72),rgba(43,29,27,.4)),url('foto05.jpg') center 36%/cover}
-.cover .kicker{color:#f4dcd2}.cover p{color:#fff4ed}.cover .script{color:#f5d9ce}
-.gift{font-size:64px;display:inline-block;animation:bounce 1.4s ease-in-out infinite}
+.sign{text-align:right;color:var(--rose);font-style:italic;font-size:21px;margin-top:24px}
+.card{position:relative;background:linear-gradient(180deg,rgba(255,252,248,.96),rgba(255,247,241,.94));border:1px solid var(--line);box-shadow:0 20px 60px rgba(90,64,48,.13);padding:clamp(26px,6vw,42px);border-radius:10px}
+.card:before{content:"♡";position:absolute;right:18px;top:8px;color:#d8b3a4;font-size:28px}
+.cover{color:#fff;background:linear-gradient(135deg,rgba(48,29,29,.76),rgba(86,52,55,.45)),url('foto05.jpg') center 36%/cover}
+.cover .kicker{color:#f8dfd5}.cover p{color:#fff6f0}.cover .script{color:#f9ded3}
+.gift{font-size:64px;display:inline-block;animation:bounce 1.5s ease-in-out infinite;filter:drop-shadow(0 8px 18px rgba(0,0,0,.18))}
 @keyframes bounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
-.btn{display:inline-block;border:1px solid var(--rose);background:var(--rose);color:#fff;padding:13px 28px;border-radius:40px;cursor:pointer;margin-top:10px;box-shadow:0 8px 22px #b9787855;animation:pulse 2s ease-in-out infinite}
+.btn{display:inline-block;border:1px solid var(--rose);background:linear-gradient(135deg,#c77c80,var(--rose));color:#fff;padding:13px 30px;border-radius:40px;cursor:pointer;margin-top:12px;box-shadow:0 10px 24px rgba(185,120,120,.38);animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 .pw{position:relative;display:inline-block;max-width:100%}
-.photo{background:var(--paper);padding:10px 10px 14px;border:1px solid var(--line);box-shadow:0 16px 44px #5a403026;display:inline-block;max-width:100%;transform:rotate(var(--rot,-2deg));position:relative}
-.photo:before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:22px;transform:translateX(-50%) rotate(-3deg);background:rgba(232,180,160,.65)}
-.photo img{display:block;max-width:100%;max-height:min(44dvh,440px);width:auto;height:auto;object-fit:contain}
-.st{position:absolute;font-size:30px;animation:floaty 3s ease-in-out infinite;z-index:2}
+.photo{background:var(--paper);padding:11px 11px 16px;border:1px solid var(--line);box-shadow:0 18px 46px rgba(90,64,48,.18);display:inline-block;max-width:100%;transform:rotate(var(--rot,-2deg));position:relative;border-radius:4px}
+.photo:before{content:"";position:absolute;top:-12px;left:50%;width:86px;height:22px;transform:translateX(-50%) rotate(-3deg);background:rgba(232,180,160,.72)}
+.photo img{display:block;max-width:100%;max-height:min(44dvh,440px);width:auto;height:auto;object-fit:contain;border-radius:2px}
+.st{position:absolute;font-size:30px;animation:floaty 3.2s ease-in-out infinite;z-index:2}
 @keyframes floaty{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-9px) rotate(8deg)}}
-.cap{margin-top:20px}.cap .num{font-size:10px;letter-spacing:2px;color:var(--rose)}.cap h3{font-weight:400;font-size:24px;margin:4px 0}.cap p{font-size:16px;color:var(--muted);margin:0}
-.secret{display:none;margin-top:22px;background:var(--paper);border:1px solid var(--line);padding:24px;font-size:18px}.secret.show{display:block}
+.cap{margin-top:20px}.cap .num{font-size:10px;letter-spacing:2.4px;color:var(--rose)}.cap h3{font-weight:400;font-size:24px;margin:5px 0}.cap p{font-size:16px;color:var(--muted);margin:0}
+.secret{display:none;margin-top:22px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:24px;font-size:18px;box-shadow:0 14px 36px rgba(90,64,48,.12)}.secret.show{display:block;animation:fadeUp .7s both}
 .nav{position:absolute;left:0;right:0;bottom:0;z-index:12;display:flex;justify-content:space-between;align-items:center;padding:0 18px calc(20px + env(safe-area-inset-bottom));pointer-events:none}
-.nav button{pointer-events:auto;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--rose);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 6px 20px #5a403018}
-.music{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:11;width:200px;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 8px 26px #5a403033;opacity:0;pointer-events:none;transition:opacity .6s}
+.nav button{pointer-events:auto;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--rose);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 6px 20px rgba(90,64,48,.12)}
+.music{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:11;width:200px;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 8px 26px rgba(90,64,48,.22);opacity:0;pointer-events:none;transition:opacity .6s}
 .music.show{opacity:1;pointer-events:auto}
 .music iframe{display:block;width:200px;height:113px;border:0}
 .mlabel{position:absolute;left:0;right:0;bottom:calc(14px + 118px + env(safe-area-inset-bottom));text-align:center;font-size:11px;letter-spacing:2px;color:var(--muted);opacity:0;transition:opacity .6s;pointer-events:none;z-index:11}
 .mlabel.show{opacity:1}
-.heart,.tapheart{position:fixed;pointer-events:none;z-index:30;color:#c98787}
+.heart,.tapheart{position:fixed;pointer-events:none;z-index:30;color:#c77c80}
 .heart{bottom:-30px;animation:floatUp linear forwards}
 @keyframes floatUp{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
 .tapheart{animation:pop .9s ease-out forwards;font-size:22px}
@@ -77,40 +79,40 @@ p{margin:0 0 14px;font-size:18px}
 
   <section class="slide cover"><div class="in">
     <div class="gift">🎁</div>
-    <div class="kicker">Ada hadiah kecil buat kamu</div>
+    <div class="kicker">Sebuah ruang kecil penuh cinta untukmu</div>
     <h1>Selamat Ulang Tahun,<br><span class="script">Esayanggggg</span> 🎂</h1>
-    <p>Aku mungkin tidak selalu pandai mengungkapkan semuanya lewat kata-kata. Jadi hari ini, aku menyimpan sedikit rasa sayangku di halaman kecil ini.</p>
+    <p>Di antara begitu banyak cara untuk menyayangimu, aku merangkai halaman kecil ini agar setiap kali kamu membukanya, kamu tahu betapa berartinya kamu di hidupku.</p>
     <button class="btn" id="open-gift" type="button">Buka hadiahnya ♡</button>
-    <p class="small" style="margin-top:16px">Nyalakan suara HP-mu ya 🔊</p>
+    <p class="small" style="margin-top:16px">Nyalakan suara HP-mu ya, ada lagu yang kupilih khusus untukmu 🔊</p>
   </div></section>
 
   <section class="slide"><div class="in"><div class="card">
-    <div class="kicker">A letter from me 💌</div>
-    <h2>Untuk kamu, sayang.</h2>
+    <div class="kicker">A letter from my heart 💌</div>
+    <h2>Untuk kamu, rumah ternyamanku.</h2>
     <p>Hai, sayangggg.</p>
-    <p>Hari ini hari spesialmu, dan aku ingin jadi salah satu orang yang pertama bilang: selamat ulang tahun. ♡</p>
+    <p>Selamat bertambah usia, ya. Di hari ketika dunia merayakan hadirmu, aku ingin kamu tahu satu hal sederhana: bertemu denganmu adalah salah satu takdir paling lembut yang pernah singgah di hidupku. ♡</p>
     <p class="muted small">(ketuk layar untuk lanjut)</p>
   </div></div></section>
 
   <section class="slide"><div class="in"><div class="card">
-    <p>Terima kasih sudah hadir dan menjadi bagian dari hari-hariku. Terima kasih untuk setiap tawa, cerita, perhatian, dan hal-hal sederhana yang mungkin terlihat biasa, tetapi selalu punya arti buat aku. ✨</p>
+    <p>Terima kasih sudah menjadi alasan banyak hari biasa terasa begitu indah. Terima kasih atas tawamu yang menenangkan, perhatian kecilmu, dan caramu hadir apa adanya—hal-hal yang selalu membuatku jatuh cinta lagi dan lagi. ✨</p>
   </div></div></section>
 
   <section class="slide"><div class="in"><div class="card">
-    <p>Aku tahu hubungan bukan tentang hari-hari yang selalu sempurna. Akan ada saat kita lelah atau belum saling memahami. Tapi aku ingin kita tetap memilih untuk saling mendengarkan, saling menjaga, dan memperbaiki apa pun yang perlu diperbaiki.</p>
+    <p>Aku tahu perjalanan kita tidak selalu mulus dan akan selalu ada hari-hari saat kita lelah atau salah paham. Namun di setiap pasang surut itu, tanganku tetap ingin menggenggammu, mendengarkanmu dengan sabar, dan membangun kembali hangatnya kita.</p>
   </div></div></section>
 
   <section class="slide"><div class="in"><div class="card">
-    <p>Di usia barumu, semoga kamu selalu sehat, bahagia, dan dikelilingi hal-hal baik. Semoga satu per satu impianmu terwujud, dan semoga aku boleh terus ada di sampingmu untuk melihatnya. 🌸</p>
-    <p>Kalau suatu hari kamu merasa kurang disayang, buka lagi halaman ini. Ingat, ada Dimass yang selalu bersyukur pernah dipertemukan dengan kamu.</p>
-    <div class="sign">Dengan banyak sayang,<br>Dimass ♡</div>
+    <p>Di usia barumu ini, semoga hatimu selalu lapang, langkahmu selalu ringan, dan setiap doa yang kamu bisikkan pelan-pelan menemukan jalannya untuk terwujud. Aku ingin terus berada di dekatmu—merayakan bahagiamu sekaligus menemanimu di hari-hari berat. 🌸</p>
+    <p>Jika suatu hari kamu merasa lelah atau ragu seberapa besar kamu dicintai, bukalah kembali halaman ini. Selalu ada Dimass yang menyayangimu dengan tulus dan bersyukur memiliki kamu.</p>
+    <div class="sign">Dengan segenap cinta,<br>Dimass ♡</div>
   </div></div></section>
 
   <section class="slide"><div class="in">
     <div style="font-size:48px">📸</div>
     <div class="kicker">Our memories</div>
-    <h2>Potongan cerita kita</h2>
-    <p class="muted">Foto demi foto, cerita kecil demi cerita kecil, dan satu orang yang selalu ingin aku bahagiakan.</p>
+    <h2>Potongan cerita yang kujaga</h2>
+    <p class="muted">Setiap bingkai menyimpan tawa, hangatnya kebersamaan, dan alasan mengapa aku selalu ingin melangkah lebih jauh bersamamu.</p>
   </div></section>
 
   <!-- slide foto disisipkan di sini oleh JavaScript -->
@@ -118,16 +120,16 @@ p{margin:0 0 14px;font-size:18px}
   <section class="slide" id="surprise"><div class="in">
     <div style="font-size:48px">🎀</div>
     <div class="kicker">One little surprise</div>
-    <h2>Ada satu hal lagi...</h2>
-    <p class="muted">Aku menyimpan satu pesan kecil khusus buat kamu. Coba tekan tombol di bawah ini.</p>
+    <h2>Ada satu bisikan hati lagi...</h2>
+    <p class="muted">Satu pesan terakhir yang kusimpan di bagian terdalam halaman ini, khusus untukmu.</p>
     <button class="btn" id="open-secret" type="button">Buka kejutanmu ♡</button>
-    <div class="secret" id="secret"><strong>Esayanggggg,</strong><br>Kalau aku boleh mengulang satu hal, aku tetap ingin bertemu kamu dan mengenalmu lagi. Bukan karena perjalanan kita selalu mudah, tetapi karena kamu adalah seseorang yang ingin terus aku perjuangkan. Jangan lupa bahagia, ya. Aku sayang kamu. ♡<div class="sign">— Dimass</div></div>
+    <div class="secret" id="secret"><strong>Esayanggggg,</strong><br>Seandainya waktu bisa diulang berkali-kali, aku tetap akan memilih untuk mengenalku dan mencintaimu dengan cara yang sama—bahkan lebih dalam. Kamu bukan sekadar seseorang yang singgah, melainkan tujuan yang ingin terus kuperjuangkan. Jangan lupa jaga hatimu dan teruslah bahagia, ya. Aku sayang kamu, hari ini dan seterusnya. ♡<div class="sign">— Dimass</div></div>
   </div></section>
 
   <section class="slide" data-confetti="1"><div class="in">
     <div style="font-size:64px">🎂</div>
     <h1 style="font-size:clamp(34px,9vw,60px)">Selamat ulang tahun, <span class="script">sayang</span> ♡</h1>
-    <p class="muted">Semoga hari ini penuh senyum, tawa, dan hal-hal yang bikin kamu bahagia. 🎉</p>
+    <p class="muted">Semoga tahun ini memelukmu dengan penuh damai, cinta, tawa yang tak habis, dan segala hal baik yang pantas kamu dapatkan. 🎉</p>
     <button class="btn" id="replay" type="button">Ulangi dari awal</button>
   </div></section>
 
@@ -142,16 +144,16 @@ const SUPABASE_URL = "https://xzjgziedagdwpzkdeoui.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_4VZwO5Xvgv0mWzrAuE8hew_iqFHK8Dd";
 const VIDEO_ID = "ZmuI81Ld5cI";
 const PHOTOS = [
-  ["foto01.jpg","Selfie Kita","Di antara banyak hal yang bisa kulihat, senyummu tetap jadi salah satu pemandangan favoritku."],
-  ["foto02.jpg","Sore yang Sederhana","Aku suka momen sederhana seperti ini. Tidak harus pergi jauh atau melakukan hal istimewa, selama ada kamu, semuanya terasa berarti."],
-  ["foto03.jpg","Senyum Kecil","Semoga aku selalu punya alasan untuk tersenyum, dan salah satu alasan terbesarku adalah kamu."],
-  ["foto04.jpg","Photobox Pertama","Kita mungkin punya banyak tingkah lucu, tapi justru hal-hal kecil seperti ini yang ingin kusimpan lama."],
-  ["foto05.jpg","Dekat denganmu","Kalau boleh memilih tempat ternyaman, aku ingin selalu berada di dekatmu."],
-  ["foto06.jpg","Manis dengan Caramu","Ada banyak hal indah di dunia ini, tetapi melihatmu bahagia selalu punya tempat tersendiri di hatiku."],
-  ["foto07.jpg","Dunia Kecil Kita","Kita tidak harus selalu sempurna. Cukup saling menggenggam, saling memahami, dan terus belajar bersama."],
-  ["foto08.jpg","Paling Gemas","Aku ingin tetap punya banyak cerita konyol bersamamu, bahkan ketika waktu terus berjalan."],
-  ["foto09.jpg","Malam yang Hangat","Di bawah lampu malam sekalipun, kamu tetap punya cara sendiri untuk membuat hariku terasa hangat."],
-  ["foto10.jpg","Satu Cerita Lagi","Satu foto mungkin hanya beberapa detik, tetapi kenangan bersamamu ingin kusimpan selama mungkin."]
+  ["foto01.jpg","Selfie Kita","Di antara begitu banyak pemandangan indah di dunia, senyummu tetap menjadi satu-satunya yang selalu membuat hatiku teduh."],
+  ["foto02.jpg","Sore yang Sederhana","Aku jatuh cinta pada momen-momen sederhana seperti ini—tidak perlu mewah, cukup ada kamu di sisi dan segalanya terasa utuh."],
+  ["foto03.jpg","Senyum Kecil","Semoga aku selalu punya cara untuk membuatmu tersenyum, karena melihatmu bahagia adalah kebahagiaan pertamaku."],
+  ["foto04.jpg","Photobox Pertama","Dari bingkai kecil penuh canda ini, aku ingin menyimpan setiap detik hangatnya agar tak pernah pudar ditelan waktu."],
+  ["foto05.jpg","Dekat denganmu","Jika ada tempat paling menenangkan untuk pulang, bagiku tempat itu selalu berada di dekatmu."],
+  ["foto06.jpg","Manis dengan Caramu","Ada pesona lembut dari caramu bersikap dan tertawa yang selalu berhasil membuat hariku terasa lebih ringan."],
+  ["foto07.jpg","Dunia Kecil Kita","Kita tidak perlu selalu sempurna; cukup saling menggenggam erat, saling mengerti, dan bertumbuh bersama pelan-pelan."],
+  ["foto08.jpg","Paling Gemas","Aku ingin terus menyimpan sisi manja dan cerita-cerita konyol kita hingga masa depan yang panjang nanti."],
+  ["foto09.jpg","Malam yang Hangat","Bahkan di bawah temaram malam yang sepi, kehadiranmu selalu membawa kehangatan yang menenangkan jiwa."],
+  ["foto10.jpg","Satu Cerita Lagi","Satu foto mungkin hanya menangkap satu detik, tetapi rasa sayangku untukmu ingin kujaga selama mungkin."]
 ];
 const STICKERS = ["🎈","✨","🎀","💖","🌸","🎉","🧸","⭐"];
 const COLORS = ["#e8a5a5","#f2c7a8","#f2d388","#c9a9d9","#a9cdb9","#f0b6cf"];
@@ -190,6 +192,16 @@ function makeBalloons() {
     b.style.animationDuration = (16 + Math.random() * 12) + "s";
     b.style.animationDelay = (-Math.random() * 22) + "s";
     bg.appendChild(b);
+  }
+  for (let s = 0; s < 16; s++) {
+    const sp = document.createElement("div"); sp.className = "spark";
+    const sz = 4 + Math.random() * 5;
+    sp.style.width = sz + "px"; sp.style.height = sz + "px";
+    sp.style.left = (Math.random() * 100) + "%";
+    sp.style.top = (Math.random() * 100) + "%";
+    sp.style.animationDuration = (2.6 + Math.random() * 3.2) + "s";
+    sp.style.animationDelay = (-Math.random() * 4) + "s";
+    bg.appendChild(sp);
   }
 }
 function confetti(n) {
