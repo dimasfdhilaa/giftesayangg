@@ -64,52 +64,39 @@ button{font:inherit}
 
 .bg{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
 
-/* Dekorasi gambar ala emot/stiker melayang di semua slide */
-.all-slide-deco{
-  position:fixed;
+/* Lapisan gambar ala emot di dalam setiap slide & layar kunci */
+.slide-bg-emotes{
+  position:absolute;
   inset:0;
-  z-index:1;
+  z-index:0;
   pointer-events:none;
   overflow:hidden;
 }
 
-.bg-sprite{
+.slide-emote-img{
   position:absolute;
-  bottom:-76px;
-  width:52px;
-  height:52px;
+  width:clamp(44px,11vw,68px);
+  height:clamp(44px,11vw,68px);
   border-radius:16px;
-  overflow:hidden;
-  opacity:.72;
-  background:rgba(255,250,248,.88);
-  border:2px solid rgba(255,255,255,.92);
-  box-shadow:0 8px 20px rgba(112,67,82,.14);
-  animation:spriteRise linear infinite;
-  will-change:transform;
-}
-
-.bg-sprite img{
-  width:100%;
-  height:100%;
   object-fit:cover;
-  display:block;
+  opacity:.52;
+  background:rgba(255,250,248,.85);
+  border:2px solid rgba(255,255,255,.9);
+  box-shadow:0 8px 20px rgba(112,67,82,.12);
+  transform:rotate(var(--rot,0deg));
+  animation:emoteBob 4.8s ease-in-out infinite;
 }
 
-@keyframes spriteRise{
-  0%{
-    transform:translate3d(0,0,0) rotate(var(--r0,-8deg)) scale(.95);
-    opacity:0;
-  }
-  12%{opacity:.72}
-  50%{
-    transform:translate3d(calc(var(--dx) * .5),-58vh,0) rotate(0deg) scale(1.03);
-    opacity:.76;
-  }
-  88%{opacity:.68}
-  100%{
-    transform:translate3d(var(--dx),-118vh,0) rotate(var(--r1,10deg)) scale(.96);
-    opacity:0;
-  }
+.slide-emote-img.p1{top:9%;left:6%;--rot:-10deg;animation-delay:0s}
+.slide-emote-img.p2{top:14%;right:7%;--rot:9deg;animation-delay:.7s}
+.slide-emote-img.p3{top:46%;left:4%;--rot:7deg;animation-delay:1.4s}
+.slide-emote-img.p4{top:52%;right:5%;--rot:-8deg;animation-delay:2.1s}
+.slide-emote-img.p5{bottom:18%;left:9%;--rot:-6deg;animation-delay:2.8s}
+.slide-emote-img.p6{bottom:16%;right:10%;--rot:11deg;animation-delay:3.5s}
+
+@keyframes emoteBob{
+  0%,100%{transform:translateY(0) rotate(var(--rot,0deg))}
+  50%{transform:translateY(-8px) rotate(calc(var(--rot,0deg) * -0.6))}
 }
 
 .balloon{
@@ -221,7 +208,7 @@ button{font:inherit}
 .slide.before{transform:translateX(-24px) scale(.985)}
 .slide.active{opacity:1;visibility:visible;transform:none}
 
-.in{margin:auto;width:100%;max-width:560px;text-align:center}
+.in{position:relative;z-index:2;margin:auto;width:100%;max-width:560px;text-align:center}
 
 .slide.active .in>*,
 .slide.active .card>*,
@@ -1133,8 +1120,6 @@ p{margin:0 0 15px;font-size:18px}
 <div id="app">
 
   <div class="bg" id="bg"></div>
-  <!-- Elemen latar belakang ala emot yang muncul di semua slide -->
-  <div class="all-slide-deco" id="all-slide-deco" aria-hidden="true"></div>
 
   <div class="top">
     <div class="track"><div class="fill" id="fill"></div></div>
@@ -1509,12 +1494,12 @@ const VIDEO_ID = "ZmuI81Ld5cI";
 const INTRO_VIDEO = "VID-20261208-WA0175.mp4";
 
 // Jadwal buka (12 Desember 2026)
-const UNLOCK_AT = "2026-12-12T00:00:00+07:00";
+const UNLOCK_AT = "2026-12-08T00:00:00+07:00";
 const TIME_API_URL =
   "https://worldtimeapi.org/api/timezone/Asia/Jakarta";
 
 /* ========================================
-   GAMBAR DEKORASI LATAR (ALA EMOT DI SEMUA SLIDE)
+   GAMBAR DEKORASI LATAR DI TIAP SLIDE
 ======================================== */
 
 const SLIDE_BG_IMAGES = [
@@ -1527,54 +1512,39 @@ const SLIDE_BG_IMAGES = [
   "images.png"
 ];
 
-function mountAllSlideBackgroundDecos(){
-  const host = document.getElementById("all-slide-deco");
-  if(!host) return;
-  host.innerHTML = "";
+function injectEmoteDecorIntoAllSlides(){
+  const slots = ["p1","p2","p3","p4","p5","p6"];
+  const targets = [
+    document.getElementById("lock-screen"),
+    ...document.querySelectorAll(".slide")
+  ].filter(Boolean);
 
-  // Membuat 14 elemen melayang yang selalu ada di latar belakang semua slide
-  const count = 14;
-  for(let i = 0; i < count; i++){
-    const src = SLIDE_BG_IMAGES[i % SLIDE_BG_IMAGES.length];
-    const el = document.createElement("div");
-    el.className = "bg-sprite";
+  targets.forEach((container, sIdx) => {
+    if(container.querySelector(".slide-bg-emotes")) return;
 
-    const size = 44 + (i % 3) * 10;
-    const left = ((i * 7.3) % 88) + 4;
-    const dx = ((i % 2 === 0 ? 1 : -1) * (28 + (i % 4) * 18)) + "px";
-    const r0 = ((i % 2 === 0 ? -1 : 1) * (8 + (i % 3) * 5)) + "deg";
-    const r1 = ((i % 2 === 0 ? 1 : -1) * (10 + (i % 4) * 4)) + "deg";
-    const dur = 16 + (i % 5) * 3.5;
-    const delay = -(i * 2.1);
+    const wrap = document.createElement("div");
+    wrap.className = "slide-bg-emotes";
+    wrap.setAttribute("aria-hidden", "true");
 
-    el.style.width = size + "px";
-    el.style.height = size + "px";
-    el.style.left = left + "%";
-    el.style.setProperty("--dx", dx);
-    el.style.setProperty("--r0", r0);
-    el.style.setProperty("--r1", r1);
-    el.style.animationDuration = dur + "s";
-    el.style.animationDelay = delay + "s";
-
-    const img = document.createElement("img");
-    img.src = src;
-    img.alt = "";
-    img.loading = "lazy";
-    img.addEventListener("error", () => {
-      el.style.display = "none";
+    slots.forEach((posClass, idxPos) => {
+      const img = document.createElement("img");
+      const src = SLIDE_BG_IMAGES[(sIdx + idxPos) % SLIDE_BG_IMAGES.length];
+      img.className = "slide-emote-img " + posClass;
+      img.src = src;
+      img.alt = "";
+      img.loading = "lazy";
+      img.addEventListener("error", () => {
+        img.remove();
+      });
+      wrap.appendChild(img);
     });
 
-    el.appendChild(img);
-    host.appendChild(el);
-  }
+    container.prepend(wrap);
+  });
 }
 
 /* ========================================
    DAFTAR FOTO
-   Format: [nama file, judul, caption, putar?]
-   - Nama file harus sama persis dengan file di GitHub.
-   - Isi true di elemen ke-4 jika foto aslinya miring ke samping
-     (otomatis diputar 90 derajat berlawanan arah jarum jam).
 ======================================== */
 
 const PHOTOS = [
@@ -2264,6 +2234,7 @@ function refresh(){
   const cur = slides[idx];
 
   slides = [...document.querySelectorAll(".slide")];
+  injectEmoteDecorIntoAllSlides();
 
   const nextIndex =
     cur && slides.includes(cur)
@@ -2515,7 +2486,6 @@ if(vinylBtn){
    MULAI WEBSITE
 ======================================== */
 
-mountAllSlideBackgroundDecos();
 makeBalloons();
 makeFloaters();
 
