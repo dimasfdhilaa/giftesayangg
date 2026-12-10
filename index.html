@@ -64,6 +64,54 @@ button{font:inherit}
 
 .bg{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
 
+/* Dekorasi gambar ala emot/stiker melayang di semua slide */
+.all-slide-deco{
+  position:fixed;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.bg-sprite{
+  position:absolute;
+  bottom:-76px;
+  width:52px;
+  height:52px;
+  border-radius:16px;
+  overflow:hidden;
+  opacity:.72;
+  background:rgba(255,250,248,.88);
+  border:2px solid rgba(255,255,255,.92);
+  box-shadow:0 8px 20px rgba(112,67,82,.14);
+  animation:spriteRise linear infinite;
+  will-change:transform;
+}
+
+.bg-sprite img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+@keyframes spriteRise{
+  0%{
+    transform:translate3d(0,0,0) rotate(var(--r0,-8deg)) scale(.95);
+    opacity:0;
+  }
+  12%{opacity:.72}
+  50%{
+    transform:translate3d(calc(var(--dx) * .5),-58vh,0) rotate(0deg) scale(1.03);
+    opacity:.76;
+  }
+  88%{opacity:.68}
+  100%{
+    transform:translate3d(var(--dx),-118vh,0) rotate(var(--r1,10deg)) scale(.96);
+    opacity:0;
+  }
+}
+
 .balloon{
   position:absolute;
   bottom:-90px;
@@ -260,7 +308,7 @@ p{margin:0 0 15px;font-size:18px}
 
 .card{
   position:relative;
-  background:linear-gradient(160deg,rgba(255,253,250,.97),rgba(255,241,245,.95) 58%,rgba(246,241,255,.94));
+  background:linear-gradient(160deg,rgba(255,253,250,.96),rgba(255,241,245,.94) 58%,rgba(246,241,255,.93));
   border:1px solid rgba(239,217,220,.95);
   box-shadow:0 24px 70px rgba(112,67,82,.13),0 0 42px rgba(232,180,190,.18);
   padding:clamp(26px,6vw,42px);
@@ -380,6 +428,7 @@ p{margin:0 0 15px;font-size:18px}
   transition:opacity .75s ease,visibility .75s;
 }
 
+.lock-screen .in{position:relative;z-index:2}
 .lock-screen.unlocked{opacity:0;visibility:hidden;pointer-events:none}
 
 .lock-screen .card>div:first-child{display:inline-block;animation:floaty 3s ease-in-out infinite}
@@ -1084,6 +1133,8 @@ p{margin:0 0 15px;font-size:18px}
 <div id="app">
 
   <div class="bg" id="bg"></div>
+  <!-- Elemen latar belakang ala emot yang muncul di semua slide -->
+  <div class="all-slide-deco" id="all-slide-deco" aria-hidden="true"></div>
 
   <div class="top">
     <div class="track"><div class="fill" id="fill"></div></div>
@@ -1264,7 +1315,7 @@ p{margin:0 0 15px;font-size:18px}
         <span class="env-paper">
           <span class="p-title">Untuk kamu, sayang ♡</span>
           <span class="p-lines"></span>
-          <img class="p-polaroid" src="269821.jpg" alt="Boneka bebek berkacamata dan berkostum bunga">
+          <img class="p-polaroid" src="images (2).jpeg" alt="Stiker karakter menggemaskan">
           <span class="p-star">⭐</span>
           <span class="p-smile">😊</span>
         </span>
@@ -1458,9 +1509,65 @@ const VIDEO_ID = "ZmuI81Ld5cI";
 const INTRO_VIDEO = "VID-20261208-WA0175.mp4";
 
 // Jadwal buka (12 Desember 2026)
-const UNLOCK_AT = "2026-12-08T18:00:00+07:00";
+const UNLOCK_AT = "2026-12-12T00:00:00+07:00";
 const TIME_API_URL =
   "https://worldtimeapi.org/api/timezone/Asia/Jakarta";
+
+/* ========================================
+   GAMBAR DEKORASI LATAR (ALA EMOT DI SEMUA SLIDE)
+======================================== */
+
+const SLIDE_BG_IMAGES = [
+  "images (1).jpeg",
+  "images (2).jpeg",
+  "images (3).jpeg",
+  "images (4).jpeg",
+  "images (5).jpeg",
+  "images.jpeg",
+  "images.png"
+];
+
+function mountAllSlideBackgroundDecos(){
+  const host = document.getElementById("all-slide-deco");
+  if(!host) return;
+  host.innerHTML = "";
+
+  // Membuat 14 elemen melayang yang selalu ada di latar belakang semua slide
+  const count = 14;
+  for(let i = 0; i < count; i++){
+    const src = SLIDE_BG_IMAGES[i % SLIDE_BG_IMAGES.length];
+    const el = document.createElement("div");
+    el.className = "bg-sprite";
+
+    const size = 44 + (i % 3) * 10;
+    const left = ((i * 7.3) % 88) + 4;
+    const dx = ((i % 2 === 0 ? 1 : -1) * (28 + (i % 4) * 18)) + "px";
+    const r0 = ((i % 2 === 0 ? -1 : 1) * (8 + (i % 3) * 5)) + "deg";
+    const r1 = ((i % 2 === 0 ? 1 : -1) * (10 + (i % 4) * 4)) + "deg";
+    const dur = 16 + (i % 5) * 3.5;
+    const delay = -(i * 2.1);
+
+    el.style.width = size + "px";
+    el.style.height = size + "px";
+    el.style.left = left + "%";
+    el.style.setProperty("--dx", dx);
+    el.style.setProperty("--r0", r0);
+    el.style.setProperty("--r1", r1);
+    el.style.animationDuration = dur + "s";
+    el.style.animationDelay = delay + "s";
+
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "";
+    img.loading = "lazy";
+    img.addEventListener("error", () => {
+      el.style.display = "none";
+    });
+
+    el.appendChild(img);
+    host.appendChild(el);
+  }
+}
 
 /* ========================================
    DAFTAR FOTO
@@ -1491,13 +1598,13 @@ const PHOTOS = [
   ["IMG-20261208-WA0203.jpg","Manyun Manis","Manyunmu itu, ya ampun. Bikin aku lupa tadi mau ngomong apa."],
   ["IMG-20261208-WA0200.jpg","Duduk Berdua","Nggak ngapa-ngapain, cuma duduk berdua. Tapi buatku itu udah jadi salah satu hal terbaik."],
   ["IMG-20261208-WA0199.jpg","Semoga Banyak Lagi","Aku ketawa, kamu julurin lidah. Aku cuma minta satu: semoga foto kayak gini masih banyak lagi, sama kamu.",true],
-  ["269823.jpg","Gaya Andalan","Pakai kacamata hitam dan pasang gaya santai, gemes banget bikin suasana langsung ceria."],
-  ["269822.jpg","Senyum Penuh Semangat","Senyum lebarnya bikin hari-hari terasa penuh energi positif dan warna cerah."],
-  ["269821.jpg","Gemas Maksimal","Versi menggemaskan berkacamata dan berkostum bunga yang selalu sukses bikin senyum."],
-  ["269820.jpg","Melangkah Bersama","Jalan pelan tapi pasti dengan senyum ceria, sama seperti langkah kita ke depan."],
-  ["269819.png","Tawa Kecil yang Manis","Ketawa lepas ditemani bunga kecil, persis kayak tawa kamu yang selalu bikin hati lega."],
-  ["269818.jpg","Pelukan Hangat","Boneka lembut yang siap nemenin dan ngasih semangat kapan pun kamu butuh."],
-  ["269817.jpg","Ngambek Menggemaskan","Pipi memerah dan ekspresi ngambek lucu, bahkan pas lagi kesal pun tetap bikin gemas."]
+  ["images (1).jpeg","Gaya Andalan","Bikin suasana langsung ceria dengan ekspresi santai yang selalu bikin senyum."],
+  ["images (2).jpeg","Gemas Maksimal","Ekspresi menggemaskan yang selalu sukses bikin hari terasa lebih ringan."],
+  ["images (3).jpeg","Melangkah Bersama","Jalan pelan tapi pasti dengan semangat, sama seperti langkah kita ke depan."],
+  ["images (4).jpeg","Tawa Kecil yang Manis","Momen ceria yang bikin hati terasa hangat dan lega."],
+  ["images (5).jpeg","Pelukan Hangat","Teman setia yang siap nemenin kapan pun kamu butuh semangat."],
+  ["images.jpeg","Ngambek Menggemaskan","Ekspresi lucu yang bahkan pas lagi kesal pun tetap bikin gemas."],
+  ["images.png","Senyum Penuh Warna","Potongan gambar ceria yang memberi warna manis di tiap halaman."]
 ];
 
 const STICKERS = ["🎈","✨","🎀","💖","🌸","🎉","🧸","⭐"];
@@ -1681,10 +1788,6 @@ setInterval(updateTimer,1000);
 
 /* ========================================
    MUSIK YOUTUBE (tersembunyi, otomatis menyala)
-   - Pemutar berada di luar layar.
-   - Lagu langsung jalan dalam keadaan mute saat halaman dimuat.
-   - Suara dinyalakan pada ketukan/sentuhan pertama di mana pun,
-     karena browser memblokir suara otomatis sebelum ada interaksi.
 ======================================== */
 
 let ytPlayer = null;
@@ -1715,7 +1818,7 @@ function onYouTubeIframeAPIReady(){
 
         try{
           ytPlayer.mute();
-          ytPlayer.playVideo();   // jalan dulu dalam keadaan mute
+          ytPlayer.playVideo();
         }catch(_){}
 
         if(musicUnlocked) startMusic();
@@ -1727,7 +1830,6 @@ function onYouTubeIframeAPIReady(){
 function startMusic(){
   wantPlay = true;
 
-  // kalau video pembuka sedang diputar, biarkan suaranya sendiri
   if(introVid && !introVid.paused) return;
 
   if(ytReady && ytPlayer){
@@ -1739,7 +1841,6 @@ function startMusic(){
   }
 }
 
-// Ketukan/sentuhan pertama di mana pun -> nyalakan suara
 function unlockMusic(){
   musicUnlocked = true;
   startMusic();
@@ -1755,7 +1856,6 @@ function unlockMusic(){
   document.addEventListener(ev,unlockMusic,true);
 });
 
-// Lagu berhenti sementara saat video pembuka diputar, lanjut lagi setelahnya
 if(introVid){
   introVid.addEventListener("play",()=>{
     if(ytReady){
@@ -1986,7 +2086,6 @@ function tapHeart(x,y){
    MEMBUAT SLIDE FOTO
 ======================================== */
 
-// Warna pita dan cahaya di belakang tiap foto: [pita, cahaya]
 const PHOTO_TONES = [
   ["rgba(246,196,205,.80)","#f9c9d3"],
   ["rgba(255,224,170,.82)","#ffe3b0"],
@@ -1995,7 +2094,6 @@ const PHOTO_TONES = [
   ["rgba(176,210,238,.80)","#bcdcf5"]
 ];
 
-// Memutar foto 90 derajat berlawanan arah jarum jam (untuk foto yang miring)
 function rotateCCW(url,done){
   const probe = new Image();
 
@@ -2046,7 +2144,6 @@ function photoSlide(url,title,desc,label,turn){
 
   img.alt = title;
 
-  // Tampilkan informasi file jika gagal dimuat agar mudah dicek di GitHub
   img.addEventListener("error",()=>{
     img.style.display = "none";
     if(!frame.querySelector(".err-info")){
@@ -2180,7 +2277,6 @@ function refresh(){
    KALENDER, PERMOHONAN, DAN SEIKAT ALASAN
 ======================================== */
 
-// Tanggal ulang tahun (format: TAHUN-BULAN-TANGGAL)
 const BIRTHDAY = "2026-12-12";
 
 const MONTHS_ID = [
@@ -2190,7 +2286,6 @@ const MONTHS_ID = [
 
 const DOW_ID = ["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
 
-// Alasan-alasan: [judul daun, isi pesan]. Ganti sesukamu.
 const REASONS = [
   ["Tawa","Seberat apa pun hariku, kamu selalu punya cara bikin aku tersenyum. Kadang tanpa kamu sadar."],
   ["Tenang","Di dekatmu, kepalaku yang tadinya ramai jadi pelan. Kamu itu tempat paling tenang buatku."],
@@ -2343,8 +2438,6 @@ function makeFloaters(){
   });
 }
 
-/* ---------- amplop ---------- */
-
 const envBtn = document.getElementById("env");
 const envHint = document.getElementById("env-hint");
 const ENV_HINT_START = "(ketuk amplopnya untuk membukanya)";
@@ -2379,8 +2472,6 @@ if(envBtn){
     },750);
   });
 }
-
-/* ---------- piringan hitam ---------- */
 
 function onSongState(e){
   const playing = e.data === 1;
@@ -2424,6 +2515,7 @@ if(vinylBtn){
    MULAI WEBSITE
 ======================================== */
 
+mountAllSlideBackgroundDecos();
 makeBalloons();
 makeFloaters();
 
